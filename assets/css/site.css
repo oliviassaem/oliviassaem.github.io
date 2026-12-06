@@ -682,3 +682,62 @@ footer{
   .btn,.hall,.book,.ebook,.film .thumb,.art .ph,.media-card,.bgm{ transition:none; }
   .bgm[aria-pressed="true"] .dot{ animation:none; }
 }
+
+/* ---------- ⛪ 엠마오 · 동행의 작은 경당 바로가기 ---------- */
+.chapel-band{ padding:4px 0 30px; }
+.chapel-card{
+  position:relative; overflow:hidden;
+  display:flex; align-items:center; gap:20px;
+  padding:20px 26px;
+  border-radius:22px;
+  background:linear-gradient(112deg,#FFFDF6 0%,#FFF4DC 42%,#F9E4BC 100%);
+  border:1px solid rgba(200,162,90,.55);
+  box-shadow:0 14px 36px rgba(154,123,69,.14), inset 0 1px 0 #fff;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.chapel-card::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(58% 120% at 92% 0%, rgba(255,255,255,.85), transparent 62%);
+}
+.chapel-card:hover{ transform:translateY(-3px); box-shadow:0 20px 48px rgba(154,123,69,.22), inset 0 1px 0 #fff; }
+.chapel-icon{
+  flex:0 0 auto; display:grid; place-items:center;
+  width:58px; height:58px; border-radius:50%;
+  background:#FFFDF8; border:1px solid rgba(200,162,90,.5);
+  box-shadow:0 6px 16px rgba(154,123,69,.16);
+  font-size:28px; line-height:1;
+}
+.chapel-copy{ position:relative; display:flex; flex-direction:column; gap:3px; flex:1 1 auto; min-width:0; }
+.chapel-copy b{
+  font-family:var(--serif); font-size:23px; line-height:1.35;
+  letter-spacing:-.01em; color:var(--ink);
+}
+.chapel-sub{ font-size:14.5px; line-height:1.5; font-weight:700; color:var(--ink-3); }
+.chapel-go{
+  position:relative; flex:0 0 auto; display:inline-flex; align-items:center; gap:6px;
+  padding:14px 22px; border-radius:999px; white-space:nowrap;
+  background:var(--wine); color:#FBEFE4;
+  font-size:14.5px; font-weight:800; letter-spacing:.01em;
+  box-shadow:0 10px 22px rgba(107,35,51,.22);
+}
+.chapel-card:hover .chapel-go{ background:var(--wine-2); }
+
+@media (max-width:860px){
+  .chapel-band{ padding:2px 0 26px; }
+  .chapel-card{
+    display:grid; grid-template-columns:auto 1fr;
+    grid-template-areas:"icon copy" "go go";
+    align-items:center; column-gap:14px; row-gap:16px;
+    padding:18px 20px; border-radius:18px;
+  }
+  .chapel-icon{ grid-area:icon; width:46px; height:46px; font-size:23px; }
+  .chapel-copy{ grid-area:copy; }
+  .chapel-go{ grid-area:go; }
+  .chapel-copy b{ font-size:20px; }
+  .chapel-sub{ font-size:13.5px; }
+  .chapel-go{ width:100%; justify-content:center; white-space:normal; text-align:center; padding:13px 16px; font-size:14px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .chapel-card{ transition:none; }
+  .chapel-card:hover{ transform:none; }
+}

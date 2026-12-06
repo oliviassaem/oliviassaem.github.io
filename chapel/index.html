@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>엠마오 · 동행의 작은 경당 | 주님, 저희와 함께 묵으소서</title>
+<meta name="description" content="루카 24장 엠마오 길에서처럼, 종을 울리고 촛불을 켜며 말씀에 머무는 온라인 기도 쉼터. 올리비아의 스튜디오 · 바울라.">
+<meta name="theme-color" content="#F2C892">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6EE'/%3E%3Cpath d='M30 12h4v12h12v4H34v24h-4V28H18v-4h12z' fill='%23C8A25A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="time-sunset mode-overview">
+
+<div id="stage">
+  <canvas id="chapel-canvas" aria-hidden="true"></canvas>
+  <div class="stage-fallback" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+</div>
+
+<div id="fx-canvas-wrap" aria-hidden="true"><canvas id="fx-canvas"></canvas></div>
+
+<header class="top">
+  <div class="brand">
+    <span class="brand-cross" aria-hidden="true">✝</span>
+    <div class="brand-text">
+      <h1>엠마오 · 동행의 작은 경당</h1>
+      <p>주님, 저희와 함께 묵으소서 · 바울라의 기도 쉼터</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="time-toggle" role="group" aria-label="시간대 바꾸기">
+      <button type="button" data-time="day">낮</button>
+      <button type="button" data-time="sunset" class="on" aria-pressed="true">노을</button>
+      <button type="button" data-time="night">밤</button>
+    </div>
+    <button type="button" class="pill" id="soundBtn" aria-pressed="false">🔇 <span>자작 피아노</span></button>
+    <a class="pill link" href="https://oliviassaem.github.io/#library" target="_blank" rel="noopener">서재 ↗</a>
+    <button type="button" class="pill icon-only" id="infoBtn" aria-label="경당 안내 열기" title="경당 안내">ⓘ</button>
+  </div>
+</header>
+
+<p class="scene-note" id="sceneNote">노을 빛이 스며드는 작은 경당입니다.</p>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- 1. 초 켜기 -->
+<section class="sheet" id="sheet-candle" data-sheet="candle" aria-labelledby="h-candle" aria-hidden="true" role="dialog" aria-modal="false">
+  <div class="sheet-head">
+    <div>
+      <p class="eyebrow">봉헌초</p>
+      <h2 id="h-candle">🕯️ 초 켜기</h2>
+    </div>
+    <button type="button" class="close" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <p class="lead">마음에 담긴 뜻을 하나 골라 주세요. 초 하나가 촛대 위에서 조용히 타오릅니다.</p>
+    <div class="chips" id="intentionChips" role="group" aria-label="봉헌 뜻 고르기">
+      <button type="button" class="chip" data-intent="가족 건강">가족 건강</button>
+      <button type="button" class="chip" data-intent="마음의 평화">마음의 평화</button>
+      <button type="button" class="chip" data-intent="감사">감사</button>
+      <button type="button" class="chip" data-intent="치유">치유</button>
+    </div>
+    <label class="field">
+      <span>직접 적어도 좋아요 <em>(선택)</em></span>
+      <input id="intentInput" type="text" maxlength="24" placeholder="예: 딸의 건강, 남편의 평안" autocomplete="off">
+    </label>
+    <button type="button" class="primary" id="lightBtn">🕯️ 촛불 켜기</button>
+    <div class="candle-list" id="candleList" aria-live="polite"></div>
+    <p class="tiny">켜 둔 초와 뜻은 이 기기 안에만 남습니다. 기도는 하느님께 닿습니다.</p>
+  </div>
+</section>
+
+<!-- 2. 머무르기 -->
+<section class="sheet" id="sheet-stay" data-sheet="stay" aria-labelledby="h-stay" aria-hidden="true" role="dialog" aria-modal="false">
+  <div class="sheet-head">
+    <div>
+      <p class="eyebrow">호흡 &amp; 말씀</p>
+      <h2 id="h-stay">✨ 머무르기</h2>
+    </div>
+    <button type="button" class="close" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="breath" id="breathBox">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="breath-circle"><span id="breathText">천천히 들이쉬고…</span></div>
+    </div>
+    <div class="breath-row">
+      <button type="button" class="ghost" id="breathToggle">호흡 시작</button>
+      <span class="breath-count" id="breathCount">0 바퀴</span>
+    </div>
+
+    <div class="verse-card">
+      <div class="verse-mark" aria-hidden="true">✝</div>
+      <p class="verse-tag" id="verseTag">엠마오 길의 위로</p>
+      <p class="verse-text" id="verseText"></p>
+      <p class="verse-ref" id="verseRef"></p>
+      <p class="verse-src" id="verseSrc"></p>
+    </div>
+    <div class="verse-actions">
+      <button type="button" class="ghost" id="saveCardBtn">그림으로 저장</button>
+      <button type="button" class="ghost" id="copyBtn">복사</button>
+      <button type="button" class="ghost" id="nextVerseBtn">다른 말씀</button>
+    </div>
+    <p class="tiny" id="stayToast" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 3. 묵주 한 단 -->
+<section class="sheet" id="sheet-rosary" data-sheet="rosary" aria-labelledby="h-rosary" aria-hidden="true" role="dialog" aria-modal="false">
+  <div class="sheet-head">
+    <div>
+      <p class="eyebrow">묵주 기도</p>
+      <h2 id="h-rosary">📿 묵주 한 단</h2>
+    </div>
+    <button type="button" class="close" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="chips slim" id="mysteryChips" role="group" aria-label="신비 고르기">
+      <button type="button" class="chip on" data-mystery="joy">환희의 신비</button>
+      <button type="button" class="chip" data-mystery="light">빛의 신비</button>
+      <button type="button" class="chip" data-mystery="sorrow">고통의 신비</button>
+      <button type="button" class="chip" data-mystery="glory">영광의 신비</button>
+    </div>
+    <p class="mystery-line" id="mysteryLine"></p>
+
+    <div class="beads" id="beads" role="group" aria-label="묵주 알">
+      <button type="button" class="bead large" data-bead="0" aria-label="주님의 기도"><span></span></button>
+      <div class="bead-row" id="beadRow"></div>
+    </div>
+
+    <div class="prayer-box" id="prayerBox">
+      <p class="prayer-title" id="prayerTitle">첫 알을 눌러 주세요</p>
+      <p class="prayer-text" id="prayerText">큰 알에서 주님의 기도를, 이어서 작은 알 열 개에서 성모송을 바칩니다. 알이 하나씩 따뜻하게 밝아집니다.</p>
+      <p class="prayer-progress" id="prayerProgress"></p>
+    </div>
+    <div class="rosary-actions">
+      <button type="button" class="ghost" id="rosaryReset">처음부터</button>
+      <span class="tiny" id="rosaryToast" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 걱정 비움 -->
+<section class="sheet" id="sheet-worry" data-sheet="worry" aria-labelledby="h-worry" aria-hidden="true" role="dialog" aria-modal="false">
+  <div class="sheet-head">
+    <div>
+      <p class="eyebrow">촛불에 맡기기</p>
+      <h2 id="h-worry">💜 걱정 비움</h2>
+    </div>
+    <button type="button" class="close" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="worryBody">
+    <p class="lead">지금 마음에 걸리는 것을 하나 골라 주세요. 적은 글은 어디에도 저장되지 않습니다.</p>
+    <div class="chips" id="worryChips" role="group" aria-label="걱정 고르기">
+      <button type="button" class="chip" data-worry="몸의 아픔">몸의 아픔</button>
+      <button type="button" class="chip" data-worry="가족 걱정">가족 걱정</button>
+      <button type="button" class="chip" data-worry="외로움">외로움</button>
+      <button type="button" class="chip" data-worry="앞날의 불안">앞날의 불안</button>
+    </div>
+    <label class="field">
+      <span>직접 적어도 좋아요 <em>(저장되지 않아요)</em></span>
+      <input id="worryInput" type="text" maxlength="40" placeholder="예: 수술 날짜가 다가와 두렵습니다" autocomplete="off">
+    </label>
+    <button type="button" class="primary plum" id="releaseBtn">촛불에 맡기기</button>
+
+    <div class="release-done" id="releaseDone" hidden>
+      <p class="done-title">내려놓았습니다</p>
+      <p class="done-text">이 걱정은 어디에도 저장되지 않았어요. 이제 주님께서 돌보십니다.</p>
+      <p class="done-verse">“내려놓은 자리마다 가벼워진 가지에<br>내년의 새싹이 고요히 눈을 뜨습니다.”<br><span>《올리비아의 기도》 11편 「낙엽의 기도」</span></p>
+      <button type="button" class="ghost" id="worryAgain">다시 적기</button>
+    </div>
+
+    <p class="doctrine">이곳은 기도를 돕는 온라인 쉼터이며, 미사나 고해성사를 대신하지 않습니다. 실제 성사는 성당에서 신부님께 드릴 수 있어요.</p>
+  </div>
+</section>
+
+<!-- 5. 종 울리기 · 삼종기도 -->
+<section class="sheet" id="sheet-bell" data-sheet="bell" aria-labelledby="h-bell" aria-hidden="true" role="dialog" aria-modal="false">
+  <div class="sheet-head">
+    <div>
+      <p class="eyebrow">종소리 · 삼종기도</p>
+      <h2 id="h-bell">🔔 종 울리기</h2>
+    </div>
+    <button type="button" class="close" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <p class="lead">종을 한 번 울리면 경당에 맑은 울림이 가득합니다. 삼종기도를 청하면 종을 세 번씩 세 번 울립니다.</p>
+
+    <div class="bell-stage">
+      <button type="button" class="bell-btn" id="bellBtn" aria-label="성당 종 울리기">
+        <span class="bell-ring" aria-hidden="true"></span>
+        <span class="bell-ico" aria-hidden="true">🔔</span>
+      </button>
+      <p class="bell-note" id="bellNote">눌러 보세요. 맑고 따뜻한 종소리가 울립니다.</p>
+      <div class="bell-actions">
+        <button type="button" class="ghost" id="bellOne">한 번 울리기</button>
+        <button type="button" class="ghost" id="bellThree">세 번 울리기</button>
+      </div>
+    </div>
+
+    <div class="angelus">
+      <div class="angelus-head">
+        <p class="angelus-title">삼종기도 <em>아침 6시 · 낮 12시 · 저녁 6시</em></p>
+        <button type="button" class="ghost slim" id="angelusToggle">기도 시작</button>
+      </div>
+      <div class="angelus-box" id="angelusBox" hidden>
+        <p class="angelus-stepno" id="angelusStepNo">1 / 5</p>
+        <p class="angelus-text" id="angelusText"></p>
+        <p class="angelus-hint" id="angelusHint"></p>
+        <div class="angelus-nav">
+          <button type="button" class="ghost" id="angelusPrev">이전</button>
+          <button type="button" class="ghost" id="angelusNext">다음</button>
+        </div>
+        <div class="hailmary" id="hailmaryBox" hidden>
+          <p class="hailmary-title">성모송</p>
+          <p class="hailmary-text" id="hailmaryText"></p>
+        </div>
+        <button type="button" class="ghost tiny-btn" id="hailmaryToggle">성모송 전문 보기</button>
+      </div>
+    </div>
+
+    <div class="peace">
+      <p class="peace-title">평화의 인사</p>
+      <p class="peace-text">주님, 이 경당에 머무는 모든 이에게 평화를 주소서.<br>저도 오늘 만나는 사람들에게 평화를 전하게 하소서. 아멘.</p>
+      <p class="peace-hello" id="peaceHello">마음으로 “평화가 함께하기를” 인사를 건네 보세요.</p>
+    </div>
+
+    <p class="tiny">이곳의 종소리는 컴퓨터가 그 자리에서 만드는 소리입니다. 부활 시기에는 삼종기도 대신 「하늘의 모후님」을 바칩니다.</p>
+    <p class="doctrine">이곳은 기도와 쉼의 공간이며, 미사나 고해성사를 대신하지 않습니다.</p>
+  </div>
+</section>
+
+<!-- 6. 그리운 이 추모 초 -->
+<section class="sheet" id="sheet-memorial" data-sheet="memorial" aria-labelledby="h-memorial" aria-hidden="true" role="dialog" aria-modal="false">
+  <div class="sheet-head">
+    <div>
+      <p class="eyebrow">기억과 위로</p>
+      <h2 id="h-memorial">🤍 그리운 이 추모 초</h2>
+    </div>
+    <button type="button" class="close" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <p class="lead">먼저 떠난 가족과 지인을 기억하며 하얀 초를 켭니다. 이름을 적지 않아도 마음으로 기억하실 수 있어요.</p>
+
+    <div class="mem-list" id="memList" aria-live="polite"></div>
+
+    <label class="field">
+      <span>이름이나 부름 <em>(선택)</em></span>
+      <input id="memName" type="text" maxlength="20" placeholder="예: 어머니, 김 마리아" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>짧은 마음 <em>(선택)</em></span>
+      <input id="memNote" type="text" maxlength="30" placeholder="예: 늘 그립습니다" autocomplete="off">
+    </label>
+    <button type="button" class="primary" id="memLightBtn">🤍 하얀 초 켜기</button>
+
+    <div class="mem-prayer">
+      <p class="mem-prayer-title">짧은 위령 기도</p>
+      <p class="mem-prayer-text" id="memPrayerText">주님, (이름)에게 영원한 안식을 주소서.<br>영원한 빛을 그에게 비추소서.<br>(이름)과 세상을 떠난 모든 이가<br>하느님의 자비로 평화의 안식을 얻게 하소서. 아멘.</p>
+      <p class="mem-quote">“떠난 이들을 기억하는 시간,<br>사랑의 신비인 십일월 위령성월의 달.”<br><span>《올리비아의 묵주 에세이》</span></p>
+    </div>
+
+    <p class="tiny">이름과 마음은 이 기기(브라우저) 안에만 남고 어디에도 보내지 않습니다.</p>
+    <button type="button" class="ghost tiny-btn" id="memClear">이 기기의 추모 초 기록 지우기</button>
+    <p class="doctrine">이곳은 기도와 쉼의 공간이며, 장례 미사나 위령 미사를 대신하지 않습니다. 실제 예식은 성당에서 신부님과 함께하세요.</p>
+  </div>
+</section>
+
+<!-- 7. 신앙 한 줄 묵상 &amp; 서재 -->
+<section class="sheet" id="sheet-word" data-sheet="word" aria-labelledby="h-word" aria-hidden="true" role="dialog" aria-modal="false">
+  <div class="sheet-head">
+    <div>
+      <p class="eyebrow">오늘의 한 줄</p>
+      <h2 id="h-word">📖 신앙 한 줄 묵상</h2>
+    </div>
+    <button type="button" class="close" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="word-card">
+      <p class="word-src" id="wordSrc"></p>
+      <p class="word-text" id="wordText"></p>
+      <p class="word-ref" id="wordRef"></p>
+    </div>
+    <div class="verse-actions">
+      <button type="button" class="ghost" id="wordNext">다른 한 줄</button>
+      <button type="button" class="ghost" id="wordCopy">복사</button>
+      <button type="button" class="ghost" id="wordSave">그림으로 저장</button>
+    </div>
+
+    <div class="shelf">
+      <p class="shelf-title">올리비아의 스튜디오 서재</p>
+      <a class="shelf-btn" href="https://oliviassaem.github.io/#library" target="_blank" rel="noopener">📚 올리비아의 서재로 가기 ↗</a>
+      <a class="shelf-btn" href="https://oliviassaem.github.io/#poetry" target="_blank" rel="noopener">🌿 《올리비아의 기도》 시화전 ↗</a>
+      <a class="shelf-btn" href="https://oliviassaem.github.io/#rosary" target="_blank" rel="noopener">📿 《올리비아의 묵주 에세이》 전시실 ↗</a>
+    </div>
+
+    <p class="tiny">묵상은 올리비아 님이 쓴 《올리비아의 기도》와 《올리비아의 묵주 에세이》에서 짧게 옮겼고, 복음 요지는 성경 본문을 그대로 베끼지 않고 그 뜻만 풀어 썼습니다.</p>
+
+    <p class="signature">오늘, 당신의 동행은 누구였나요?<br>저는 주님을 선택합니다.<br>그리고 주님과 함께 동행합니다. 아멘!</p>
+  </div>
+</section>
+
+<!-- 경당 안내 -->
+<section class="sheet" id="sheet-info" data-sheet="info" aria-labelledby="h-info" aria-hidden="true" role="dialog" aria-modal="false">
+  <div class="sheet-head">
+    <div>
+      <p class="eyebrow">안내</p>
+      <h2 id="h-info">ⓘ 경당 안내</h2>
+    </div>
+    <button type="button" class="close" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <p class="info-p"><strong>엠마오 · 동행의 작은 경당</strong>은 루카 복음 24장의 엠마오 길에서 두 제자가 예수님과 함께 걸으며 마음이 뜨거워졌던 이야기에서 이름을 가져왔습니다. 바울라(이용란)가 하루의 소란을 잠시 내려놓고 기도할 수 있도록 올리비아의 스튜디오가 마련한 온라인 쉼터입니다.</p>
+    <p class="signature small">오늘, 당신의 동행은 누구였나요?<br>저는 주님을 선택합니다. 그리고 주님과 함께 동행합니다. 아멘!</p>
+    <p class="doctrine">이곳은 기도를 돕는 온라인 쉼터이며, 미사나 고해성사를 대신하지 않습니다. 실제 성사는 성당에서 신부님께 드릴 수 있어요.</p>
+    <h3>이렇게 쓰세요</h3>
+    <ul class="info-list">
+      <li><strong>🔔 종 울리기</strong> — 언제든 종을 울리고, 아침·낮·저녁의 삼종기도와 평화의 인사를 바칩니다.</li>
+      <li><strong>🕯️ 초 켜기</strong> — 마음의 뜻을 적어 봉헌초를 켭니다. 초의 뜻은 이 기기에만 남습니다.</li>
+      <li><strong>🤍 그리운 이 추모 초</strong> — 먼저 떠난 이를 기억하며 하얀 초를 켭니다. 이름과 마음은 이 기기 안에만 남습니다.</li>
+      <li><strong>✨ 머무르기</strong> — 천천히 숨을 쉬며 복음의 한 구절에 머뭅니다. 마음에 남으면 그림으로 저장할 수 있어요.</li>
+      <li><strong>📿 묵주 한 단</strong> — 주님의 기도와 성모송 열 번으로 한 단을 바칩니다.</li>
+      <li><strong>📖 신앙 한 줄 묵상</strong> — 올리비아 님의 책에서 옮긴 한 줄과 복음 요지를 읽고, 서재로 이어집니다.</li>
+      <li><strong>💜 걱정 비움</strong> — 적은 걱정은 어디에도 저장되지 않고 촛불에 맡겨집니다.</li>
+    </ul>
+    <h3>기록과 개인정보</h3>
+    <p class="info-p">봉헌초의 뜻과 추모 초의 이름·마음만 이 브라우저에 저장되고, 그 밖의 글은 서버로 보내지 않으며 어디에도 남기지 않습니다.</p>
+    <h3>음악과 글</h3>
+    <p class="info-p">배경 음악은 올리비아 님이 직접 지은 피아노 《Serenity》입니다. 종소리는 컴퓨터가 그 자리에서 합성하며 외부 음원을 쓰지 않습니다. 복음 구절은 성경 본문을 그대로 옮기지 않고 뜻을 풀어 쓴 요지이며, 묵상은 올리비아 님의 저서에서 짧게 인용했습니다.</p>
+    <p class="info-foot">올리비아의 스튜디오 · 바울라 · <a href="https://oliviassaem.github.io/" target="_blank" rel="noopener">대표 홈페이지 ↗</a></p>
+  </div>
+</section>
+
+<!-- 하단: 빠른 기도 + 큰 버튼 -->
+<div class="bottom-bar" id="bottomBar">
+  <nav class="quick" aria-label="빠른 기도">
+    <button type="button" data-act="bell">
+      <span class="qi" aria-hidden="true">🔔</span><span class="ql">종 울리기</span>
+    </button>
+    <button type="button" data-act="memorial">
+      <span class="qi" aria-hidden="true">🤍</span><span class="ql">추모 초</span>
+    </button>
+    <button type="button" data-act="word">
+      <span class="qi" aria-hidden="true">📖</span><span class="ql">한 줄 묵상</span>
+    </button>
+  </nav>
+  <nav class="dock" aria-label="경당에서 할 일">
+    <button type="button" class="act" data-act="candle">
+      <span class="ico" aria-hidden="true">🕯️</span>
+      <span class="lbl">초 켜기</span>
+      <span class="sub">봉헌초</span>
+    </button>
+    <button type="button" class="act" data-act="stay">
+      <span class="ico" aria-hidden="true">✨</span>
+      <span class="lbl">머무르기</span>
+      <span class="sub">호흡·말씀</span>
+    </button>
+    <button type="button" class="act" data-act="rosary">
+      <span class="ico" aria-hidden="true">📿</span>
+      <span class="lbl">묵주 한 단</span>
+      <span class="sub">10알 기도</span>
+    </button>
+    <button type="button" class="act" data-act="worry">
+      <span class="ico" aria-hidden="true">💜</span>
+      <span class="lbl">걱정 비움</span>
+      <span class="sub">마음 내려놓기</span>
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<audio id="bgm" src="assets/audio/serenity.ogg" loop preload="none"></audio>
+
+<script src="lib/three.min.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
