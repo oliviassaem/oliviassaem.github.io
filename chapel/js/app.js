@@ -496,13 +496,14 @@
     });
     activeSheet = name;
     document.body.classList.add("sheet-open");
+    document.body.classList.toggle("sheet-prayer", name === "named" || name === "examen");
     if (scrim) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add("show")); }
     Object.keys(actButtons).forEach((k) => actButtons[k].forEach((b) => b.classList.toggle("on", k === name)));
     if (name !== "stay") stopBreath();
 
     if (scene) {
       if (name === "candle" || name === "worry") scene.setPreset("candles");
-      else if (name === "stay" || name === "bell" || name === "word") scene.setPreset("altar");
+      else if (name === "stay" || name === "bell" || name === "word" || name === "named" || name === "examen") scene.setPreset("altar");
       else if (name === "rosary") scene.setPreset("rosary");
       else if (name === "memorial") scene.setPreset("memorial");
     }
@@ -516,14 +517,23 @@
     if (name === "today") { renderToday(); scene && scene.setPreset("rosary"); }
     if (name === "memorial") { renderMemList(); renderMemPrayer(); }
     if (name === "word") renderWord();
+    if (name === "named") renderNamed();
+    if (name === "examen") {
+      if (exDone && !exDone.hidden) resetExamen(true);
+      else showExStep(exStep);
+    }
   }
 
   function closeSheet() {
+    const wasSheet = activeSheet;
     Object.keys(sheets).forEach((k) => {
       sheets[k].classList.remove("open");
       sheets[k].setAttribute("aria-hidden", "true");
     });
     activeSheet = null;
+    document.body.classList.remove("sheet-prayer");
+    if (wasSheet === "named") clearNamedName();
+    if (wasSheet === "examen") resetExamen(true);
     document.body.classList.remove("sheet-open");
     if (scrim) {
       scrim.classList.remove("show");
@@ -531,6 +541,7 @@
     }
     Object.keys(actButtons).forEach((k) => actButtons[k].forEach((b) => b.classList.remove("on")));
     stopBreath();
+    releaseWake();
     if (scene) scene.setPreset("overview");
   }
 
@@ -1091,6 +1102,290 @@
   if (todayToRosary) todayToRosary.addEventListener("click", () => openSheet("rosary"));
   const rosaryToToday = $("#rosaryToToday");
   if (rosaryToToday) rosaryToToday.addEventListener("click", () => openSheet("today"));
+  const todayToNamed = $("#todayToNamed");
+  if (todayToNamed) todayToNamed.addEventListener("click", () => openSheet("named"));
+
+  /* ───────── 3-3. 이름을 담은 기도 (가족 · 환우 곁 큰 글씨 기도) ─────────
+     · 적은 이름은 이 화면 안에서만 쓰고 어디에도 보내지·저장하지 않습니다.
+  */
+  const NP_FALLBACK = "사랑하는 이";
+  const NP_NOTE = {
+    family: "주님의 기도·성모송을 그분의 이름으로 바립니다.",
+    sick: "병상 곁에서 천천히 소리 내어 읽어 보세요.",
+    legion: "회합·병문안에서 화면을 함께 보며 읽습니다."
+  };
+  const npState = { name: "", prayer: "family", big: false, wake: null };
+
+  /* 받침에 따라 을/를, 이/가를 골라 줍니다 (한글이 아니면 두 꼴을 함께 보임) */
+  function josaFor(word, kind) {
+    const pair = kind === "이" ? ["이", "가"] : ["을", "를"];
+    const s = String(word || "").replace(/\s+$/, "");
+    const ch = s.charCodeAt(s.length - 1);
+    if (ch >= 0xAC00 && ch <= 0xD7A3) return ((ch - 0xAC00) % 28 !== 0) ? pair[0] : pair[1];
+    return pair[0] + "(" + pair[1] + ")";
+  }
+
+  function buildNamedPrayer(key, rawName) {
+    const name = String(rawName || "").trim() || NP_FALLBACK;
+    const n = '<span class="np-name">' + escapeHtml(name) + "</span>";
+    const eul = josaFor(name, "을");
+    const i = josaFor(name, "이");
+    const intent = '<p class="np-intent">' + n + eul + " 위하여 이 기도를 바립니다.</p>";
+
+    if (key === "sick") {
+      return intent +
+        '<h3 class="np-title">병자를 위한 위로 기도</h3>' +
+        "<p>자비하신 주님,<br>병상에 있는 " + n + " 곁에 머무르소서.</p>" +
+        "<p>몸이 아플 때에도 마음이 주님의 평화 안에 쉬게 하시고,<br>두려운 순간마다 당신의 손을 붙들게 하소서.</p>" +
+        "<p>" + n + i + " 견디기 힘든 순간마다<br>주님의 위로가 가까이 있게 하시고,<br>돌보는 이들의 손길에 사랑과 지혜를 더하소서.</p>" +
+        "<p>치유하시는 주님이시니, 주님의 뜻대로<br>" + n + "에게 건강과 평안을 베풀어 주소서.</p>" +
+        "<p>성모 마리아님, 아드님의 어머니이시니<br>" + n + eul + " 위하여 빌어주소서.</p>" +
+        "<p>우리 주 그리스도를 통하여 비나이다. 아멘.</p>";
+    }
+
+    if (key === "legion") {
+      return intent +
+        '<h3 class="np-title">함께 바치는 짧은 기도</h3>' +
+        "<p>성령님, 지금 저희와 함께 계시니 감사합니다.<br>오늘 " + n + " 곁의 아픔과 저희 서로의 하루를 가만히 돌아봅니다.</p>" +
+        "<p>서로의 몫을 가볍게 여기지 않게 하시고,<br>말할 때도 침묵할 때도 사랑이 먼저이게 하소서.</p>" +
+        "<p>마리아님, 저희의 어머니이시여,<br>" + n + eul + " 위하여 빌어주소서.</p>" +
+        "<p>주님, 저희가 함께 바친 이 기도를 받으시고,<br>오늘 저희가 만나는 모든 이에게 평화를 전하게 하소서. 아멘.</p>";
+    }
+
+    // family — 보편 주님의 기도 · 성모송 · 영광송
+    const hm = HAIL_MARY.split("저희 죄인을 위하여 빌어주소서.");
+    const hail = escapeHtml(hm[0]) +
+      "저희 죄인을 위하여,<br>그리고 " + n + eul + " 위하여 빌어주소서." +
+      escapeHtml(hm[1] || "");
+    return intent +
+      '<h3 class="np-title">주님의 기도</h3>' +
+      "<p>" + escapeHtml(OUR_FATHER) + "</p>" +
+      '<h3 class="np-title">성모송</h3>' +
+      "<p>" + hail + "</p>" +
+      '<h3 class="np-title">영광송</h3>' +
+      "<p>" + escapeHtml(GLORIA) + "</p>" +
+      '<p class="np-close">주님, ' + n + eul + " 사랑으로 돌보아 주소서.</p>";
+  }
+
+  function renderNamed() {
+    const box = $("#npPrayer");
+    if (!box) return;
+    box.innerHTML = buildNamedPrayer(npState.prayer, npState.name);
+    box.classList.toggle("big", npState.big);
+    const note = $("#npPrayerNote");
+    if (note) note.textContent = NP_NOTE[npState.prayer] || "";
+  }
+
+  const npName = $("#npName");
+  function clearNamedName() {
+    npState.name = "";
+    if (npName) npName.value = "";
+    renderNamed();
+  }
+  if (npName) npName.addEventListener("input", () => {
+    npState.name = npName.value;
+    renderNamed();
+  });
+  $$("#npNameChips .tiny-chip").forEach((b) => b.addEventListener("click", () => {
+    npState.name = b.dataset.name || "";
+    if (npName) { npName.value = npState.name; npName.focus({ preventScroll: true }); }
+    renderNamed();
+  }));
+  $$("#npPrayerChips .chip").forEach((b) => b.addEventListener("click", () => {
+    npState.prayer = b.dataset.prayer || "family";
+    $$("#npPrayerChips .chip").forEach((c) => c.classList.toggle("on", c === b));
+    renderNamed();
+  }));
+  function setNpSize(big) {
+    npState.big = !!big;
+    const a = $("#npSizeNormal"), b = $("#npSizeBig");
+    if (a) { a.classList.toggle("on", !npState.big); a.setAttribute("aria-pressed", npState.big ? "false" : "true"); }
+    if (b) { b.classList.toggle("on", npState.big); b.setAttribute("aria-pressed", npState.big ? "true" : "false"); }
+    renderNamed();
+  }
+  const npSizeNormal = $("#npSizeNormal");
+  if (npSizeNormal) npSizeNormal.addEventListener("click", () => setNpSize(false));
+  const npSizeBig = $("#npSizeBig");
+  if (npSizeBig) npSizeBig.addEventListener("click", () => setNpSize(true));
+
+  /* 화면 꺼짐 방지 (지원하는 브라우저에서만, 기도하는 동안만) */
+  function wakeNote(msg) {
+    const el = $("#npWakeNote");
+    if (el) el.textContent = msg;
+  }
+  function setWakeBtn() {
+    const btn = $("#npWakeBtn");
+    if (!btn) return;
+    const on = !!npState.wake;
+    btn.textContent = on ? "💡 화면 꺼짐 방지 중" : "💡 화면 꺼짐 방지";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  async function releaseWake() {
+    if (!npState.wake) return;
+    try { await npState.wake.release(); } catch (e) { /* 무시 */ }
+    npState.wake = null;
+    setWakeBtn();
+  }
+  const npWakeBtn = $("#npWakeBtn");
+  if (npWakeBtn) npWakeBtn.addEventListener("click", async () => {
+    if (npState.wake) {
+      await releaseWake();
+      wakeNote("화면 꺼짐 방지를 껐습니다.");
+      return;
+    }
+    if (!("wakeLock" in navigator)) {
+      wakeNote("이 브라우저에서는 화면 꺼짐 방지를 켜지 못해요. 폰 설정에서 화면 꺼짐 시간을 늘려 주세요.");
+      return;
+    }
+    try {
+      npState.wake = await navigator.wakeLock.request("screen");
+      npState.wake.addEventListener("release", () => { npState.wake = null; setWakeBtn(); });
+      setWakeBtn();
+      wakeNote("기도하는 동안 화면이 꺼지지 않습니다.");
+    } catch (e) {
+      wakeNote("화면 꺼짐 방지를 켜지 못했어요. 폰 설정에서 화면 꺼짐 시간을 늘려 주세요.");
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && npState.wake) releaseWake();
+  });
+
+  /* ───────── 3-4. 잠들기 전 3분 하루 성찰 ─────────
+     · 적은 글은 어디에도 저장하지 않습니다(localStorage·서버 모두).
+     · [빛으로 보내기]를 누르면 화면에서만 빛이 되어 사라집니다.
+  */
+  const exSteps = $$("#sheet-examen .ex-step");
+  const exDots = $$("#sheet-examen .ex-dot");
+  const exWrap = $("#exWrap");
+  const exDone = $("#exDone");
+  const exVeil = $("#exDissolve");
+  let exStep = 0;
+  let exBusy = false;
+
+  function showExStep(i) {
+    if (!exSteps.length) return;
+    exStep = Math.max(0, Math.min(exSteps.length - 1, i));
+    exSteps.forEach((s, k) => { s.hidden = k !== exStep; });
+    exDots.forEach((d, k) => d.classList.toggle("on", k <= exStep));
+    const prev = $("#exPrev"), next = $("#exNext"), send = $("#exSend");
+    if (prev) prev.disabled = exStep === 0;
+    if (next) next.hidden = exStep === exSteps.length - 1;
+    if (send) send.hidden = exStep !== exSteps.length - 1;
+  }
+
+  function resetExamen(clearText) {
+    if (clearText) $$("#sheet-examen .ex-input").forEach((t) => { t.value = ""; });
+    if (exDone) exDone.hidden = true;
+    if (exWrap) exWrap.hidden = false;
+    showExStep(0);
+  }
+
+  /* 빛 입자 — 하루 성찰의 글을 금빛으로 흩날립니다 */
+  function lightBurst(rect, n) {
+    if (!fxCanvas || reduceMotion) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fxCanvas.width = Math.floor(window.innerWidth * dpr);
+    fxCanvas.height = Math.floor(window.innerHeight * dpr);
+    const ctx = fxCanvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (fxWrap) fxWrap.style.opacity = "1";
+    const r = (rect && rect.width) ? rect : { left: window.innerWidth / 2 - 120, top: window.innerHeight / 2, width: 240, height: 40 };
+    const parts = [];
+    for (let i = 0; i < (n || 130); i++) {
+      parts.push({
+        x: r.left + Math.random() * r.width,
+        y: r.top + Math.random() * r.height,
+        vx: (Math.random() - .5) * 28,
+        vy: -40 - Math.random() * 115,
+        r: 1.1 + Math.random() * 3.2,
+        life: 0,
+        max: 1.6 + Math.random() * 1.7
+      });
+    }
+    const t0 = performance.now();
+    let last = t0;
+    cancelAnimationFrame(fxRaf);
+    function frame(now) {
+      const dt = Math.min(.05, (now - last) / 1000);
+      last = now;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      let alive = 0;
+      parts.forEach((p) => {
+        p.life += dt;
+        if (p.life > p.max) return;
+        alive++;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy -= 9 * dt;
+        p.vx += Math.sin((p.y + p.life * 80) * .02) * 10 * dt;
+        const a = Math.max(0, 1 - p.life / p.max);
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.4);
+        g.addColorStop(0, "rgba(255,250,224," + (a * .95) + ")");
+        g.addColorStop(.42, "rgba(255,208,120," + (a * .58) + ")");
+        g.addColorStop(1, "rgba(255,176,66,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      if (alive > 0 && now - t0 < 5200) fxRaf = requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+    fxRaf = requestAnimationFrame(frame);
+  }
+
+  function releaseExamen() {
+    if (exBusy) return;
+    const inputs = $$("#sheet-examen .ex-input");
+    const texts = inputs.map((t) => t.value.trim()).filter(Boolean);
+    const finish = () => {
+      exBusy = false;
+      inputs.forEach((t) => { t.value = ""; });
+      if (exWrap) exWrap.hidden = true;
+      if (exDone) exDone.hidden = false;
+      const body = $("#sheet-examen .sheet-body");
+      if (body) body.scrollTop = 0;
+      toast("적으신 글은 어디에도 남지 않고 빛이 되어 사라졌습니다");
+    };
+    if (reduceMotion || !exVeil) { finish(); return; }
+
+    exBusy = true;
+    const inner = exVeil.querySelector(".ex-veil-inner");
+    if (inner) {
+      inner.innerHTML = texts.length
+        ? texts.map((t) => "<p>" + escapeHtml(t) + "</p>").join("")
+        : "<p>마음으로 읽은 오늘을<br>주님께 그대로 맡깁니다.</p>";
+    }
+    exVeil.hidden = false;
+    exVeil.classList.remove("fading");
+    exVeil.classList.add("show");
+    const rect = inner ? inner.getBoundingClientRect() : null;
+    lightBurst(rect, 90);
+    if (scene) scene.celebrateWorry();
+    setTimeout(() => exVeil.classList.add("fading"), 900);
+    setTimeout(() => {
+      if (inner) lightBurst(inner.getBoundingClientRect(), 120);
+    }, 1000);
+    setTimeout(() => {
+      exVeil.classList.remove("show", "fading");
+      exVeil.hidden = true;
+      if (inner) inner.innerHTML = "";
+      finish();
+    }, 2500);
+  }
+
+  const exPrev = $("#exPrev");
+  if (exPrev) exPrev.addEventListener("click", () => showExStep(exStep - 1));
+  const exNext = $("#exNext");
+  if (exNext) exNext.addEventListener("click", () => showExStep(exStep + 1));
+  const exSend = $("#exSend");
+  if (exSend) exSend.addEventListener("click", releaseExamen);
+  const exAgain = $("#exAgain");
+  if (exAgain) exAgain.addEventListener("click", () => resetExamen(true));
+  const exToEntrance = $("#exToEntrance");
+  if (exToEntrance) exToEntrance.addEventListener("click", showEntrance);
+  showExStep(0);
+  setNpSize(false);
 
   /* ───────── 4. 걱정 비움 ───────── */
   let worrySel = "";

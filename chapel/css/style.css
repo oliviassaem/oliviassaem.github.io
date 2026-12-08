@@ -169,6 +169,8 @@ body.time-night .stage-fallback{
 body.stage-entrance .top,
 body.stage-entrance .bottom-bar,
 body.stage-entrance .scene-note{opacity:0 !important;visibility:hidden;pointer-events:none}
+/* 시트(패널)를 열면 상단 헤더는 물러납니다 — 작은 화면에서 닫기 버튼을 가리지 않도록 */
+body.sheet-open .top{opacity:0;visibility:hidden;pointer-events:none}
 .top,.bottom-bar{transition:opacity .55s ease,visibility .55s}
 
 /* ── 상단 헤더 ── */
@@ -270,7 +272,7 @@ body.sheet-open .scene-note{opacity:0}
 .quick button.today:hover{background:linear-gradient(180deg,#FFF6DD,#FBE6B8)}
 .dock{
   width:100%;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  display:grid;grid-template-columns:repeat(6,1fr);gap:8px;
   padding:9px;border-radius:22px;
   background:rgba(250,246,238,.90);
   border:1px solid rgba(255,255,255,.6);
@@ -289,6 +291,13 @@ body.sheet-open .scene-note{opacity:0}
 .act:hover{background:linear-gradient(180deg,#fff 0%,#FBF2E1 100%)}
 .act:active{transform:scale(.975);box-shadow:0 1px 0 rgba(156,116,48,.18)}
 .act.on{border-color:#B98A33;background:linear-gradient(180deg,#FFF6E2,#F6DFB5);box-shadow:0 0 0 2px rgba(200,162,90,.35)}
+.act.named{
+  border-color:#D4A55E;
+  background:linear-gradient(180deg,#FFF8EC 0%,#FBE8C9 100%);
+}
+.act.named .ico{filter:drop-shadow(0 3px 7px rgba(196,132,42,.35))}
+.act.named.on{background:linear-gradient(180deg,#FFF3D6,#F3D49B);border-color:#B0801F}
+.act .lbl{white-space:nowrap}
 .act .ico{font-size:24px;line-height:1.1;filter:drop-shadow(0 2px 4px rgba(90,50,10,.18))}
 .act .lbl{font-size:19px;font-weight:700;letter-spacing:-.3px;line-height:1.25;margin-top:2px}
 .act .sub{font-size:11.5px;font-weight:400;color:#7a6244;line-height:1.2}
@@ -696,10 +705,11 @@ body.sheet-open .scene-note{opacity:0}
   .quick{gap:6px;width:100%}
   .quick button{min-height:42px;font-size:12.8px;gap:3px;padding:0 2px}
   .quick .qi{font-size:14px}
-  .dock{grid-template-columns:repeat(2,1fr);gap:7px;padding:8px}
+  .dock{grid-template-columns:repeat(3,1fr);gap:7px;padding:8px}
   .act{min-height:74px}
   .act .lbl{font-size:19px}
   .act .ico{font-size:22px}
+  .act .sub{font-size:11px}
   .sheet{max-height:86dvh;border-radius:22px 22px 0 0}
   .sheet-head{padding:14px 17px 11px;border-radius:22px 22px 0 0}
   .sheet-head h2{font-size:21px}
@@ -772,12 +782,14 @@ body.sheet-open .scene-note{opacity:0}
   .pill{height:30px;font-size:12px}
   .pill.icon-only{width:30px;height:30px}
   .time-toggle button{height:26px;font-size:12px}
-  .dock{padding:6px;gap:6px}
+  .dock{grid-template-columns:repeat(6,1fr);padding:6px;gap:6px}
   .act{min-height:60px}
   .act .ico{font-size:18px}
   .act .lbl{font-size:16px}
   .act .sub{display:none}
   .sheet{max-height:calc(100dvh - var(--dock-h) - 64px);bottom:calc(var(--dock-h) + 6px)}
+  body.sheet-open .bottom-bar{opacity:0;visibility:hidden;pointer-events:none}
+  body.sheet-open .sheet{bottom:6px;max-height:calc(100dvh - 12px)}
   .sheet-head{padding:10px 16px 8px}
   .sheet-head h2{font-size:18px}
   .sheet-body{padding:12px 16px 18px;font-size:15px}
@@ -799,6 +811,23 @@ body.sheet-open .scene-note{opacity:0}
   .ent-hint{font-size:11.5px}
 }
 
+/* 넓은 화면: 기도문이 더 많이 보이도록 — 이 두 시트만 조금 더 크게 */
+@media (min-width:1100px){
+  .sheet.sheet-named,.sheet.sheet-examen{
+    width:480px;
+    max-height:calc(100dvh - var(--dock-h) - 24px);
+  }
+  /* 넓은 화면에는 기도문이 길게 보이도록 하단 바를 비우고 시트를 키웁니다 */
+  body.sheet-prayer .bottom-bar{opacity:0;visibility:hidden;pointer-events:none}
+  body.sheet-prayer .sheet.sheet-named,
+  body.sheet-prayer .sheet.sheet-examen{
+    bottom:14px;
+    max-height:calc(100dvh - 28px);
+  }
+  /* 넓은 화면에는 키보드가 있으니 빠른 이름 칩은 숨겨 기도문 자리를 넓힙니다 */
+  .sheet-named .name-chips{display:none}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
@@ -806,3 +835,145 @@ body.sheet-open .scene-note{opacity:0}
 /* 스크롤바 */
 .sheet-body::-webkit-scrollbar{width:8px}
 .sheet-body::-webkit-scrollbar-thumb{background:rgba(200,162,90,.45);border-radius:8px}
+
+/* ── 🙏 이름을 담은 기도 ───────────────────────────── */
+.name-chips{display:flex;flex-wrap:wrap;gap:7px;margin:-6px 0 2px}
+.tiny-chip{
+  min-height:38px;padding:0 12px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--line);background:#FFFCF5;font-family:inherit;
+  font-size:14px;font-weight:700;color:#4a3823;
+}
+.tiny-chip:active{transform:scale(.96)}
+.np-lead{font-size:15px;line-height:1.55;margin-bottom:10px}
+.np-hint{margin:8px 0 10px;font-size:12.5px;line-height:1.55}
+.np-privacy{margin:6px 0 12px;font-size:12.5px}
+.np-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.sheet-named .field{margin-bottom:10px}
+.seg{
+  display:inline-flex;padding:3px;border-radius:999px;
+  border:1.5px solid var(--line);background:#FFFCF5;
+}
+.seg-btn{
+  border:0;background:transparent;font-family:inherit;font-size:14.5px;font-weight:700;
+  color:#6a5236;height:38px;padding:0 14px;border-radius:999px;cursor:pointer;
+  transition:background .2s,color .2s;
+}
+.seg-btn.on{background:linear-gradient(180deg,#FBE7C2,#F2D49B);color:#2c1d0b}
+.np-wake{min-height:44px;font-size:14px;padding:0 12px}
+.np-wake[aria-pressed="true"]{background:linear-gradient(180deg,#FFF3D6,#F6DFB5);border-color:#B98A33}
+.chips.prayer-pick{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 0}
+.prayer-pick .chip{min-height:44px;font-size:15px;padding:0 14px}
+.np-prayer-note{font-size:13.5px;line-height:1.55;color:#8a7357;margin:8px 0 12px}
+.np-prayer{
+  border-radius:18px;padding:20px 18px 16px;
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(255,246,224,.92),transparent 62%),
+    linear-gradient(180deg,#FFFDF7,#FBF3E2);
+  border:1px solid rgba(200,162,90,.55);
+  box-shadow:0 1px 0 #fff inset,0 8px 22px rgba(120,84,40,.12);
+  font-family:"NanumMyeongjo",serif;
+  font-size:21px;line-height:1.98;color:#170e05;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.np-prayer p{margin:0 0 14px}
+.np-prayer p:last-child{margin-bottom:0}
+.np-prayer .np-intent{
+  font-family:"NanumGothic",sans-serif;font-size:14.5px;line-height:1.6;font-weight:700;
+  color:#8a6118;background:#FFF6E2;border:1px solid rgba(200,162,90,.35);
+  border-radius:12px;padding:9px 12px;margin-bottom:18px;
+}
+.np-prayer .np-title{
+  font-family:"NanumGothic",sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;
+  color:#9C7430;margin:20px 0 8px;padding-top:12px;border-top:1px dashed rgba(200,162,90,.5);
+}
+.np-prayer .np-title:first-child{margin-top:0;padding-top:0;border-top:0}
+.np-prayer .np-close{font-size:.92em;color:#6b4b1f}
+.np-prayer .np-name{
+  color:#9C7430;font-weight:700;
+  background:linear-gradient(transparent 64%,rgba(255,214,140,.6) 64%);
+  padding:0 2px;
+}
+.np-prayer.big{font-size:26px;line-height:2.02}
+.np-prayer.big .np-intent{font-size:16px}
+.np-prayer.big .np-title{font-size:16px}
+
+/* ── 🌙 잠들기 전 3분 하루 성찰 ─────────────────────── */
+.ex-progress{display:flex;gap:6px;justify-content:center;margin:0 0 14px}
+.ex-dot{width:28px;height:5px;border-radius:999px;background:rgba(200,162,90,.26);transition:background .3s}
+.ex-dot.on{background:linear-gradient(90deg,#E9C27C,#C8A25A)}
+.ex-step{
+  border:1px solid rgba(200,162,90,.45);border-radius:18px;background:#FFFDF8;
+  padding:16px 16px 14px;margin-bottom:12px;
+  box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(120,84,40,.08);
+}
+.ex-no{font-size:12.5px;font-weight:700;letter-spacing:1.2px;color:#9C7430}
+.ex-q{
+  font-family:"NanumMyeongjo",serif;font-size:22px;line-height:1.62;color:#170e05;
+  margin:6px 0 8px;word-break:keep-all;
+}
+.ex-guide{font-size:14px;line-height:1.62;color:#7b6549;margin-bottom:13px;word-break:keep-all}
+.ex-input{
+  width:100%;border-radius:14px;border:1.5px solid var(--line);background:#FFFCF5;
+  padding:12px 14px;font-family:inherit;font-size:17px;line-height:1.6;color:var(--ink);
+  outline:none;resize:none;display:block;
+}
+.ex-input::placeholder{color:#a3907a}
+.ex-input:focus{border-color:#B98A33;box-shadow:0 0 0 3px rgba(200,162,90,.25)}
+.ex-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.ex-nav .ghost{min-height:52px;font-size:16px}
+.ex-send{margin-top:4px}
+.ex-done{text-align:center;padding:8px 2px 4px}
+.ex-done-ico{font-size:42px;line-height:1;filter:drop-shadow(0 6px 12px rgba(200,150,60,.35))}
+.ex-done-title{font-size:22px;font-weight:700;color:#5a3a05;margin-top:10px;line-height:1.42}
+.ex-done-text{font-size:14.5px;line-height:1.65;color:#6b4b1f;margin-top:8px}
+.ex-bless{
+  margin:18px 0 14px;padding:18px 16px;border-radius:16px;
+  background:linear-gradient(180deg,#FFFCF2,#FBF1DA);
+  border:1px solid rgba(200,162,90,.45);
+  font-family:"NanumMyeongjo",serif;font-size:18.5px;line-height:2.05;color:#20150c;
+  word-break:keep-all;
+}
+.ex-goodnight{font-size:15px;line-height:1.6;color:#6b4b1f;font-weight:700;margin-bottom:16px}
+.ex-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ex-actions .ghost{min-height:50px;font-size:15px}
+
+/* 하루 성찰: 글이 빛이 되어 사라지는 장면 */
+.ex-dissolve{
+  position:fixed;inset:0;z-index:56;display:none;
+  align-items:center;justify-content:center;padding:9vw;pointer-events:none;
+  background:
+    radial-gradient(56% 46% at 50% 46%,#FFFCF2 0%,#FFF6E2 46%,#FBEDD3 78%,#F7E6C8 100%);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+}
+.ex-dissolve.show{display:flex}
+.ex-dissolve::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(58% 48% at 50% 46%,rgba(255,226,160,.55),rgba(255,214,140,0) 70%);
+}
+.ex-dissolve .ex-veil-inner{
+  position:relative;max-width:min(92vw,520px);max-height:70vh;overflow:hidden;text-align:center;
+  font-family:"NanumMyeongjo",serif;font-size:19px;line-height:2.0;color:#8a6118;
+  word-break:keep-all;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .55s ease,transform .9s ease;
+}
+.ex-dissolve .ex-veil-inner p{margin:0 0 10px}
+.ex-dissolve.show .ex-veil-inner{opacity:1;transform:none}
+.ex-dissolve.fading .ex-veil-inner{
+  opacity:0;filter:blur(7px);transform:translateY(-32px);
+  transition:opacity 1.05s ease,filter 1.05s ease,transform 1.25s ease;
+}
+
+@media (max-width:720px){
+  .np-prayer{font-size:21px;padding:18px 15px 14px}
+  .np-prayer.big{font-size:25px}
+  .np-prayer.big .np-intent,.np-prayer.big .np-title{font-size:15px}
+  .chips.prayer-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:0}
+  .prayer-pick .chip{width:100%;min-height:44px;font-size:13.5px;padding:0 4px;white-space:nowrap}
+  .np-prayer-note{margin:8px 0 10px}
+  .ex-q{font-size:20.5px}
+  .ex-dissolve .ex-veil-inner{font-size:18px}
+}
+@media (max-height:560px){
+  .ex-dissolve .ex-veil-inner{font-size:16px;line-height:1.7;max-height:60vh}
+}
