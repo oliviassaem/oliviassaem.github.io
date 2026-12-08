@@ -209,6 +209,16 @@
   }
 
   const bottomBar = $("#bottomBar");
+  const enterGlow = $("#enterGlow");
+  let glowTimer = 0;
+  function playEnterGlow() {
+    if (!enterGlow) return;
+    enterGlow.classList.remove("run");
+    void enterGlow.offsetWidth;            // 애니메이션을 처음부터 다시 재생
+    enterGlow.classList.add("run");
+    clearTimeout(glowTimer);
+    glowTimer = setTimeout(() => enterGlow.classList.remove("run"), 2600);
+  }
   function measureDock() {
     const h = bottomBar ? bottomBar.getBoundingClientRect().height : 0;
     document.documentElement.style.setProperty("--dock-h", Math.round(h + 10) + "px");
@@ -229,6 +239,7 @@
   function enterChapel() {
     if (inside) return;
     inside = true;
+    playEnterGlow();
     document.body.classList.remove("stage-entrance");
     document.body.classList.add("stage-interior");
     if (entrance) {
@@ -242,13 +253,14 @@
       measureDock();
       const first = document.querySelector(".quick button");
       if (first && first.focus) first.focus({ preventScroll: true });
-    }, reduceMotion ? 240 : 1100);
+    }, reduceMotion ? 500 : 1250);
   }
 
   function showEntrance() {
     if (!entrance) return;
     closeSheet();
     inside = false;
+    if (enterGlow) { clearTimeout(glowTimer); enterGlow.classList.remove("run"); }
     entrance.classList.remove("entering", "done");
     entrance.removeAttribute("aria-hidden");
     document.body.classList.add("stage-entrance");
@@ -692,7 +704,7 @@
     } catch (e) { toast("복사가 되지 않았어요"); }
   }
   function copyWord(w) {
-    const full = w.text + "\n— " + w.ref + " —\n엠마오 · 동행의 작은 경당 · 올리비아의 스튜디오";
+    const full = w.text + "\n— " + w.ref + " —\n엠마오 · 동행의 작은 경당 · 바울라의 기도 쉼터";
     const done = () => toast("복사했어요");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(full).then(done).catch(() => fallbackCopy(full, done));
@@ -802,7 +814,7 @@
 
       ctx.fillStyle = "#B8A184";
       ctx.font = '400 22px "NanumGothic"';
-      ctx.fillText("올리비아의 스튜디오 · oliviassaem.github.io", W / 2, H - 112);
+      ctx.fillText("바울라의 기도 쉼터", W / 2, H - 112);
 
       const name = "묵상카드_" + (w.ref.replace(/[^\w가-힣]/g, "").slice(0, 22) || "엠마오") + ".png";
       c.toBlob((blob) => {
@@ -1704,7 +1716,7 @@
     toast("이 기기의 기록을 지웠어요. 화면의 초는 이번 방문 동안 그대로 남습니다.");
   });
 
-  /* ───────── 7. 신앙 한 줄 묵상 & 서재 ───────── */
+  /* ───────── 7. 신앙 한 줄 묵상 ───────── */
   let wordIdx = Math.floor(Math.random() * WORDS.length);
   function renderWord() {
     const w = WORDS[wordIdx % WORDS.length];

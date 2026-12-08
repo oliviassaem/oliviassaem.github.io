@@ -75,7 +75,8 @@ body.time-night .stage-fallback{
 .entrance{
   position:fixed;inset:0;z-index:90;overflow:hidden;
   display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
-  background:#20150c;
+  /* 검은 화면 금지 — 어떤 틈이 생겨도 따뜻한 아이보리·금빛이 보입니다 */
+  background:radial-gradient(circle at 51.2% 60%,#FFF8E7 0%,#FFF3D8 46%,#F7D78E 100%);
   transition:opacity .9s ease,visibility .9s;
 }
 .entrance-photo{
@@ -86,7 +87,7 @@ body.time-night .stage-fallback{
   height:max(100vh, calc(100vw * 1.2496));
   aspect-ratio:1122 / 1402;
   will-change:transform,opacity;
-  transition:transform 1.05s cubic-bezier(.38,0,.55,1),opacity .8s ease .3s,filter 1s ease;
+  transition:transform 1.05s cubic-bezier(.38,0,.55,1),opacity .7s ease .36s,filter 1s ease;
 }
 .entrance-photo img{width:100%;height:100%;display:block;object-fit:cover}
 .door-light{
@@ -120,15 +121,37 @@ body.time-night .stage-fallback{
   background:radial-gradient(62% 48% at 50% 60%,rgba(255,206,124,.16),transparent 70%);
   mix-blend-mode:screen;
 }
-.entrance-veil{
-  position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;
-  background:radial-gradient(circle at 51% 58%,rgba(255,248,226,.98),rgba(255,226,168,.82) 42%,rgba(255,206,130,.55) 100%);
-}
-.entrance.entering .entrance-photo{transform:translate(-50%,-50%) scale(2.35);opacity:0;filter:brightness(1.18) blur(2px)}
-.entrance.entering .entrance-veil{animation:veilFlash 1.02s ease-out forwards}
-@keyframes veilFlash{0%{opacity:0}38%{opacity:.85}100%{opacity:0}}
+.entrance.entering .entrance-photo{transform:translate(-50%,-50%) scale(2.35);opacity:0;filter:brightness(1.22) saturate(1.06) blur(1.5px)}
 .entrance.entering .entrance-card{transform:translateY(14px) scale(.98);opacity:0;transition:transform .5s ease,opacity .45s ease}
 .entrance.done{display:none}
+
+/* ── 입장 빛 연출: 문틈의 금빛·아이보리(#FFF8E7·#F7D78E)가 화면을 감싸 안았다가 걷힘 ── */
+#enterGlow{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:0;overflow:hidden}
+#enterGlow::before{
+  content:"";position:absolute;left:51.2%;top:60%;
+  width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;border-radius:50%;
+  transform:scale(.03);
+  background:radial-gradient(circle,#FFF8E7 0%,#FFF5DD 26%,#FCE8BA 50%,#F7D78E 72%,rgba(247,215,142,.80) 87%,rgba(247,215,142,0) 100%);
+  filter:blur(7px);
+  will-change:transform;
+}
+#enterGlow.run{animation:enterGlowFade 2.5s cubic-bezier(.33,.55,.35,1) forwards}
+#enterGlow.run::before{animation:enterGlowSpread 2.5s cubic-bezier(.3,.45,.3,1) forwards}
+@keyframes enterGlowSpread{
+  0%{transform:scale(.04)}
+  18%{transform:scale(.24)}
+  38%{transform:scale(.74)}
+  56%{transform:scale(1.02)}
+  100%{transform:scale(1.15)}
+}
+@keyframes enterGlowFade{
+  0%{opacity:0}
+  6%{opacity:.45}
+  16%{opacity:.92}
+  27%{opacity:1}
+  58%{opacity:1}
+  100%{opacity:0}
+}
 
 .entrance-card{
   position:relative;z-index:5;
@@ -209,7 +232,6 @@ body.sheet-open .top{opacity:0;visibility:hidden;pointer-events:none}
 .pill:hover{background:#fff}
 .pill:active{transform:scale(.96)}
 .pill.icon-only{width:36px;padding:0;justify-content:center;font-size:16px;font-weight:700}
-.pill.link{color:#3d2b14}
 .time-toggle{
   display:inline-flex;padding:3px;border-radius:999px;
   background:rgba(255,252,245,.93);box-shadow:0 3px 10px rgba(20,8,4,.22);
@@ -683,10 +705,8 @@ body.sheet-open .scene-note{opacity:0}
 .word-src{font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--gold-deep);margin-bottom:14px}
 .word-text{font-family:"NanumMyeongjo",serif;font-size:21px;line-height:1.95;color:#20150c;word-break:keep-all;text-wrap:pretty}
 .word-ref{font-family:"NanumMyeongjo",serif;font-size:14px;color:#7a5a2c;margin-top:14px}
-.shelf{margin:16px 0 6px}
-.shelf-title{font-size:13px;font-weight:700;letter-spacing:1px;color:#8a7357;margin-bottom:8px}
-.shelf-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:#FFFCF5;color:#3a2a18;font-family:inherit;font-size:15.5px;font-weight:700;text-decoration:none;margin-bottom:8px;text-align:center;word-break:keep-all}
-.shelf-btn:hover{background:#fff}
+.wide-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:#FFFCF5;color:#3a2a18;font-family:inherit;font-size:15.5px;font-weight:700;text-decoration:none;margin-bottom:8px;text-align:center;word-break:keep-all}
+.wide-btn:hover{background:#fff}
 .signature{margin-top:18px;text-align:center;font-family:"NanumMyeongjo",serif;font-size:16px;line-height:1.95;color:#7a5a2c;background:#FFF6EC;border:1px solid rgba(200,162,90,.35);border-radius:14px;padding:16px}
 .signature.small{font-size:14.5px;line-height:1.85;margin:0 0 14px;padding:12px}
 
