@@ -221,6 +221,47 @@
     return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
+  /* ──────── 0. 경당 입구 (돌성당 외관) ──────── */
+  const entrance = $("#entrance");
+  const enterBtn = $("#enterBtn");
+  let inside = false;
+
+  function enterChapel() {
+    if (inside) return;
+    inside = true;
+    document.body.classList.remove("stage-entrance");
+    document.body.classList.add("stage-interior");
+    if (entrance) {
+      entrance.classList.add("entering");
+      entrance.setAttribute("aria-hidden", "true");
+    }
+    if (scene && scene.enterWalk) scene.enterWalk(reduceMotion ? 500 : 2800);
+    if (!soundOn) toggleSound(true);
+    setTimeout(() => {
+      if (entrance) entrance.classList.add("done");
+      measureDock();
+      const first = document.querySelector(".quick button");
+      if (first && first.focus) first.focus({ preventScroll: true });
+    }, reduceMotion ? 240 : 1100);
+  }
+
+  function showEntrance() {
+    if (!entrance) return;
+    closeSheet();
+    inside = false;
+    entrance.classList.remove("entering", "done");
+    entrance.removeAttribute("aria-hidden");
+    document.body.classList.add("stage-entrance");
+    document.body.classList.remove("stage-interior");
+    if (scene) scene.setPreset("overview", false, 1200);
+    setTimeout(() => { if (enterBtn && enterBtn.focus) enterBtn.focus({ preventScroll: true }); }, 80);
+  }
+  if (enterBtn) enterBtn.addEventListener("click", enterChapel);
+  const toEntranceBtn = $("#toEntrance");
+  if (toEntranceBtn) toEntranceBtn.addEventListener("click", showEntrance);
+  const infoToEntranceBtn = $("#infoToEntrance");
+  if (infoToEntranceBtn) infoToEntranceBtn.addEventListener("click", showEntrance);
+
   /* ───────── 사운드 (자작 피아노) ───────── */
   const bgm = $("#bgm");
   const soundBtn = $("#soundBtn");
@@ -247,7 +288,7 @@
     }, 60);
   }
 
-  function toggleSound() {
+  function toggleSound(quiet) {
     if (!bgm) return;
     if (!soundOn) {
       soundOn = true; setSoundLabel();
@@ -256,7 +297,7 @@
       if (p && p.then) {
         p.then(() => {
           fadeTo(0.5, 1600);
-          toast("올리비아 님의 자작 피아노가 흐릅니다");
+          if (!quiet) toast("올리비아 님의 자작 피아노가 흐릅니다");
         }).catch(() => {
           soundOn = false; setSoundLabel();
           toast("음악을 켤 수 없어요. 다시 눌러 주세요.");
@@ -270,7 +311,7 @@
       setTimeout(() => { if (!soundOn) bgm.pause(); }, 760);
     }
   }
-  if (soundBtn) soundBtn.addEventListener("click", toggleSound);
+  if (soundBtn) soundBtn.addEventListener("click", () => toggleSound());
 
   /* 묵주 알의 작은 울림 (음악이 켜져 있을 때만) */
   let chimeCtx = null;
@@ -472,6 +513,7 @@
     if (name === "stay") { renderVerse(); startBreath(); }
     if (name === "worry") resetWorryPanel();
     if (name === "rosary") renderMysteryLine();
+    if (name === "today") { renderToday(); scene && scene.setPreset("rosary"); }
     if (name === "memorial") { renderMemList(); renderMemPrayer(); }
     if (name === "word") renderWord();
   }
@@ -879,6 +921,177 @@
   const rosaryReset = $("#rosaryReset");
   if (rosaryReset) rosaryReset.addEventListener("click", () => resetRosary(false));
 
+  /* ───────── 3-2. 오늘의 묵주기도 (큰 글씨 다섯 단) ───────── */
+  const TODAY_KEY = "chapel_today_rosary_v1";
+  const WEEKDAY_KO = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+  const MYSTERY_DAY_NOTE = {
+    joy: "월요일과 토요일에는 환희의 신비를 바칩니다.",
+    light: "목요일에는 빛의 신비를 바칩니다.",
+    sorrow: "화요일과 금요일에는 고통의 신비를 바칩니다.",
+    glory: "수요일과 일요일에는 영광의 신비를 바칩니다."
+  };
+  const decadesEl = $("#decades");
+  let todayKey = null;
+  let todayFilled = [0, 0, 0, 0, 0];
+
+  function todayStamp() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function loadToday() {
+    let next = [0, 0, 0, 0, 0];
+    try {
+      const raw = localStorage.getItem(TODAY_KEY);
+      const obj = raw ? JSON.parse(raw) : null;
+      if (obj && obj.date === todayStamp() && obj.key === todayKey && Array.isArray(obj.filled) && obj.filled.length === 5) {
+        next = obj.filled.map((n) => Math.max(0, Math.min(10, Number(n) || 0)));
+      }
+    } catch (e) { next = [0, 0, 0, 0, 0]; }
+    todayFilled = next;
+  }
+
+  function saveToday() {
+    try {
+      localStorage.setItem(TODAY_KEY, JSON.stringify({ date: todayStamp(), key: todayKey, filled: todayFilled }));
+    } catch (e) { /* 저장이 막혀도 화면은 계속 */ }
+  }
+
+  function buildDecades() {
+    if (!decadesEl || !MYSTERIES[todayKey]) return;
+    const m = MYSTERIES[todayKey];
+    decadesEl.innerHTML = "";
+    m.decades.forEach((text, i) => {
+      const card = document.createElement("article");
+      card.className = "decade";
+      card.dataset.d = String(i);
+
+      const head = document.createElement("div");
+      head.className = "dec-head";
+      const no = document.createElement("span");
+      no.className = "dec-no";
+      no.textContent = "제" + (i + 1) + "단";
+      const chk = document.createElement("span");
+      chk.className = "dec-check";
+      chk.setAttribute("aria-hidden", "true");
+      chk.textContent = "✓ 다 바쳤어요";
+      const undo = document.createElement("button");
+      undo.type = "button";
+      undo.className = "dec-undo";
+      undo.textContent = "↺ 되돌리기";
+      undo.setAttribute("aria-label", "제" + (i + 1) + "단 한 알 되돌리기");
+      undo.hidden = true;
+      undo.addEventListener("click", () => {
+        todayFilled[i] = 0;
+        saveToday();
+        paintDecades();
+      });
+      head.appendChild(no); head.appendChild(chk); head.appendChild(undo);
+
+      const p = document.createElement("p");
+      p.className = "dec-text";
+      p.textContent = text;
+
+      const row = document.createElement("div");
+      row.className = "dec-beads";
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", "제" + (i + 1) + "단 성모송 열 알");
+      for (let n = 1; n <= 10; n++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tbead";
+        b.dataset.bead = String(n);
+        b.setAttribute("aria-label", "제" + (i + 1) + "단 " + n + "번째 알");
+        b.textContent = String(n);
+        b.addEventListener("click", () => tapTodayBead(i, n));
+        row.appendChild(b);
+      }
+
+      card.appendChild(head);
+      card.appendChild(p);
+      card.appendChild(row);
+      decadesEl.appendChild(card);
+    });
+  }
+
+  function tapTodayBead(i, n) {
+    if (todayFilled[i] >= n) { toast("이미 바친 알이에요"); return; }
+    todayFilled[i] = n;
+    chime(n);
+    saveToday();
+    paintDecades();
+    if (n === 10) {
+      toast("제" + (i + 1) + "단 열 알을 바쳤어요 🙏");
+      if (scene && todayFilled.every((v) => v >= 10)) scene.celebrateWorry();
+    }
+  }
+
+  function paintDecades() {
+    if (!decadesEl) return;
+    let total = 0, doneCount = 0;
+    Array.prototype.forEach.call(decadesEl.children, (card, i) => {
+      const filled = todayFilled[i] || 0;
+      total += filled;
+      if (filled >= 10) doneCount += 1;
+      card.classList.toggle("done", filled >= 10);
+      Array.prototype.forEach.call(card.querySelectorAll(".tbead"), (b, idx) => {
+        b.classList.toggle("on", idx < filled);
+      });
+      const undo = card.querySelector(".dec-undo");
+      if (undo) undo.hidden = filled === 0;
+    });
+    const prog = $("#todayProgress");
+    if (prog) {
+      prog.textContent = doneCount >= 5
+        ? "오늘 다섯 단 50알을 모두 바쳤습니다. 감사합니다."
+        : "오늘 " + doneCount + "단 · " + total + "알 / 50알을 바쳤습니다." + (total > 0 ? " 이어서 바치실 수 있어요." : "");
+    }
+    const done = $("#todayDone");
+    if (done) done.hidden = doneCount < 5;
+  }
+
+  function renderToday() {
+    const k = weekdayMystery();
+    const changed = k !== todayKey;
+    todayKey = k;
+    if (changed || !decadesEl || !decadesEl.children.length) buildDecades();
+    loadToday();
+    const d = new Date();
+    const dateEl = $("#todayDate");
+    const myst = $("#todayMystery");
+    const why = $("#todayWhy");
+    if (dateEl) dateEl.textContent = d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WEEKDAY_KO[d.getDay()];
+    if (myst) myst.textContent = MYSTERIES[todayKey].name;
+    if (why) why.textContent = MYSTERY_DAY_NOTE[todayKey] || "";
+    paintDecades();
+  }
+
+  const todayReset = $("#todayReset");
+  let todayArmed = 0;
+  if (todayReset) todayReset.addEventListener("click", () => {
+    if (!todayFilled.some((v) => v > 0)) { toast("아직 바친 알이 없어요"); return; }
+    if (!todayArmed) {
+      todayArmed = Date.now();
+      todayReset.textContent = "정말 처음부터? 한 번 더 눌러 주세요";
+      setTimeout(() => {
+        todayArmed = 0;
+        if (todayReset) todayReset.textContent = "처음부터";
+      }, 4200);
+      return;
+    }
+    todayArmed = 0;
+    todayReset.textContent = "처음부터";
+    todayFilled = [0, 0, 0, 0, 0];
+    saveToday();
+    paintDecades();
+    toast("오늘의 묵주기도를 처음부터 다시 바칩니다");
+  });
+
+  const todayToRosary = $("#todayToRosary");
+  if (todayToRosary) todayToRosary.addEventListener("click", () => openSheet("rosary"));
+  const rosaryToToday = $("#rosaryToToday");
+  if (rosaryToToday) rosaryToToday.addEventListener("click", () => openSheet("today"));
+
   /* ───────── 4. 걱정 비움 ───────── */
   let worrySel = "";
   $$("#worryChips .chip").forEach((chip) => {
@@ -1231,6 +1444,7 @@
   loadMemorials();
   renderVerse();
   refreshBeads();
+  renderToday();
 
   window.addEventListener("load", measureDock);
   setTimeout(measureDock, 400);

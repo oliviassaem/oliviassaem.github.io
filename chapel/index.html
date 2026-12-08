@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6EE'/%3E%3Cpath d='M30 12h4v12h12v4H34v24h-4V28H18v-4h12z' fill='%23C8A25A'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="time-sunset mode-overview">
+<body class="time-sunset mode-overview stage-entrance">
 
 <div id="stage">
   <canvas id="chapel-canvas" aria-hidden="true"></canvas>
@@ -18,6 +18,34 @@
 </div>
 
 <div id="fx-canvas-wrap" aria-hidden="true"><canvas id="fx-canvas"></canvas></div>
+
+<!-- 0. 경당 입구 (돌성당 외관) -->
+<section class="entrance" id="entrance" aria-labelledby="entTitle">
+  <div class="entrance-photo" id="entrancePhoto">
+    <img id="entranceImg"
+         src="assets/chapel_exterior_stone_m.jpg"
+         srcset="assets/chapel_exterior_stone_m.jpg 780w, assets/chapel_exterior_stone.jpg 1122w"
+         sizes="100vw"
+         alt="따뜻한 돌담과 흰 꽃 사이로 문이 반쯤 열린, 종탑이 있는 작은 돌성당"
+         decoding="async" fetchpriority="high">
+    <span class="door-light" aria-hidden="true"></span>
+    <span class="door-spill" aria-hidden="true"></span>
+    <span class="entrance-warm" aria-hidden="true"></span>
+  </div>
+  <span class="entrance-veil" aria-hidden="true"></span>
+
+  <div class="entrance-card">
+    <p class="ent-eyebrow">올리비아의 스튜디오 · 바울라의 기도 쉼터</p>
+    <h1 class="ent-title" id="entTitle">엠마오 · 동행의 작은 경당</h1>
+    <p class="ent-sub">주님, 저희와 함께 머무소서</p>
+    <p class="ent-lead">문틈으로 따뜻한 빛이 새어 나옵니다.</p>
+    <button type="button" class="ent-btn" id="enterBtn">
+      <span class="ent-btn-ico" aria-hidden="true">🚪</span>
+      <span class="ent-btn-text">경당 문 열고 들어가기</span>
+    </button>
+    <p class="ent-hint">🎵 들어가면 자작 피아노가 흐릅니다 · 🔇 버튼으로 끌 수 있어요</p>
+  </div>
+</section>
 
 <header class="top">
   <div class="brand">
@@ -137,6 +165,49 @@
       <button type="button" class="ghost" id="rosaryReset">처음부터</button>
       <span class="tiny" id="rosaryToast" aria-live="polite"></span>
     </div>
+    <button type="button" class="ghost rosary-more" id="rosaryToToday">📿 오늘의 묵주기도 — 다섯 단으로 이어 바치기</button>
+  </div>
+</section>
+
+<!-- 3-2. 오늘의 묵주기도 (큰 글씨 다섯 단) -->
+<section class="sheet sheet-today" id="sheet-today" data-sheet="today" aria-labelledby="h-today" aria-hidden="true" role="dialog" aria-modal="false">
+  <div class="sheet-head">
+    <div>
+      <p class="eyebrow">매일 묵주기도</p>
+      <h2 id="h-today">📿 오늘의 묵주기도</h2>
+    </div>
+    <button type="button" class="close" data-close aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="today-hero">
+      <p class="today-date" id="todayDate"></p>
+      <p class="today-mystery" id="todayMystery"></p>
+      <p class="today-why" id="todayWhy"></p>
+    </div>
+    <p class="today-guide">단마다 큰 글씨로 적힌 신비를 마음에 새기고, 알을 톡톡 눌러 열 알씩 바쳐 보세요. 누른 알은 이 기기에만 남고, 날이 바뀌면 새로 시작합니다.</p>
+
+    <div class="decades" id="decades"></div>
+
+    <p class="today-progress" id="todayProgress" aria-live="polite">아직 바친 알이 없어요. 첫 알을 눌러 주세요.</p>
+    <div class="today-actions">
+      <button type="button" class="ghost" id="todayReset">처음부터</button>
+      <button type="button" class="ghost" id="todayToRosary">한 단만 바치기</button>
+    </div>
+
+    <div class="today-done" id="todayDone" hidden>
+      <p class="today-done-title">오늘의 다섯 단을 다 바치셨습니다</p>
+      <p class="today-done-text">수고하셨어요. 잠시 조용히, 오늘 함께 걸어 주신 주님께 마음을 머물러 보세요.</p>
+    </div>
+
+    <p class="today-quote">“알 하나 넘길 때마다 마음이 조용해지고,<br>알 하나 넘길 때마다 평화가 쌓입니다.”<br><span>《올리비아의 기도》 14편 「묵주의 달」</span></p>
+
+    <div class="today-links">
+      <button type="button" class="shelf-btn" id="toEntrance">⛪ 엠마오 경당 입구로 돌아가기</button>
+      <a class="shelf-btn" href="https://oliviassaem.github.io/#rosary" target="_blank" rel="noopener">📿 《올리비아의 묵주 에세이》 전시실 ↗</a>
+      <a class="shelf-btn" href="https://oliviassaem.github.io/#library" target="_blank" rel="noopener">📚 올리비아의 서재 ↗</a>
+    </div>
+
+    <p class="tiny">이곳은 기도를 돕는 온라인 쉼터이며, 미사나 고해성사를 대신하지 않습니다. 실제 성사는 성당에서 신부님께 드릴 수 있어요.</p>
   </div>
 </section>
 
@@ -319,6 +390,7 @@
       <li><strong>🕯️ 초 켜기</strong> — 마음의 뜻을 적어 봉헌초를 켭니다. 초의 뜻은 이 기기에만 남습니다.</li>
       <li><strong>🤍 그리운 이 추모 초</strong> — 먼저 떠난 이를 기억하며 하얀 초를 켭니다. 이름과 마음은 이 기기 안에만 남습니다.</li>
       <li><strong>✨ 머무르기</strong> — 천천히 숨을 쉬며 복음의 한 구절에 머뭅니다. 마음에 남으면 그림으로 저장할 수 있어요.</li>
+      <li><strong>📿 오늘의 묵주기도</strong> — 오늘 요일의 신비 다섯 단을 큰 글씨로 보며, 알을 톡톡 눌러 바칩니다.</li>
       <li><strong>📿 묵주 한 단</strong> — 주님의 기도와 성모송 열 번으로 한 단을 바칩니다.</li>
       <li><strong>📖 신앙 한 줄 묵상</strong> — 올리비아 님의 책에서 옮긴 한 줄과 복음 요지를 읽고, 서재로 이어집니다.</li>
       <li><strong>💜 걱정 비움</strong> — 적은 걱정은 어디에도 저장되지 않고 촛불에 맡겨집니다.</li>
@@ -327,6 +399,7 @@
     <p class="info-p">봉헌초의 뜻과 추모 초의 이름·마음만 이 브라우저에 저장되고, 그 밖의 글은 서버로 보내지 않으며 어디에도 남기지 않습니다.</p>
     <h3>음악과 글</h3>
     <p class="info-p">배경 음악은 올리비아 님이 직접 지은 피아노 《Serenity》입니다. 종소리는 컴퓨터가 그 자리에서 합성하며 외부 음원을 쓰지 않습니다. 복음 구절은 성경 본문을 그대로 옮기지 않고 뜻을 풀어 쓴 요지이며, 묵상은 올리비아 님의 저서에서 짧게 인용했습니다.</p>
+    <button type="button" class="ghost tiny-btn" id="infoToEntrance">🚪 경당 입구(돌성당 외관) 다시 보기</button>
     <p class="info-foot">올리비아의 스튜디오 · 바울라 · <a href="https://oliviassaem.github.io/" target="_blank" rel="noopener">대표 홈페이지 ↗</a></p>
   </div>
 </section>
@@ -342,6 +415,9 @@
     </button>
     <button type="button" data-act="word">
       <span class="qi" aria-hidden="true">📖</span><span class="ql">한 줄 묵상</span>
+    </button>
+    <button type="button" class="today" data-act="today">
+      <span class="qi" aria-hidden="true">📿</span><span class="ql">오늘 묵주</span>
     </button>
   </nav>
   <nav class="dock" aria-label="경당에서 할 일">
