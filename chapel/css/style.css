@@ -433,7 +433,7 @@ body.sheet-open .visitor-steps{opacity:0}
   font-size:15.5px;font-weight:700;color:#2B211A;
 }
 .ghost:active{transform:scale(.97)}
-.ghost:disabled{opacity:.68;cursor:default}
+.ghost:disabled{opacity:1;color:#7A6A5A;border-color:rgba(150,120,80,.45);cursor:default}
 
 /* 초 목록 */
 .candle-list{display:flex;flex-direction:column;gap:8px}
@@ -496,7 +496,7 @@ body.sheet-open .visitor-steps{opacity:0}
 .verse-ref{
   font-family:"NanumMyeongjo",serif;font-size:16px;color:#4A3117;margin-top:14px;font-weight:700;
 }
-.verse-src{font-size:13px;font-weight:700;color:#42342A;margin-top:5px}
+.verse-src{font-size:13px;font-weight:700;color:#42342A;margin-top:5px;text-wrap:balance}
 .verse-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 .verse-actions .ghost{flex:1 1 auto}
 
