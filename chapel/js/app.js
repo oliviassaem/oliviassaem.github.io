@@ -1743,6 +1743,54 @@
   const wordSave = $("#wordSave");
   if (wordSave) wordSave.addEventListener("click", () => saveWordCard(WORDS[wordIdx % WORDS.length]));
 
+  /* ───────── 발걸음 수 (익명 방문 횟수) ─────────
+     · 로그인·개인정보·기도 내용과 전혀 무관하게, 다녀간 횟수만 하나 더합니다.
+     · 같은 탭(세션)에서는 새로고침해도 한 번만 셉니다(sessionStorage).
+     · 서비스가 응답하지 않으면 숫자만 조용히 감춥니다 — 경당 기능에는 영향이 없습니다.
+  */
+  const STEPS_NS = "oliviassaem-chapel";
+  const STEPS_NAME = "visits";
+  const STEPS_FLAG = "chapel_steps_counted_v1";
+  const STEPS_TIMEOUT = 6000;
+
+  function stepsRequest(kind) {
+    const url = "https://abacus.jasoncameron.dev/" + kind + "/" + STEPS_NS + "/" + STEPS_NAME;
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, STEPS_TIMEOUT) : 0;
+    const opts = { cache: "no-store", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts).then(function (res) {
+      if (timer) clearTimeout(timer);
+      return res && res.ok ? res.json() : null;
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      return null;
+    });
+  }
+
+  function countFootsteps() {
+    const box = $("#visitorSteps");
+    const label = $("#visitorStepsText");
+    if (!box || !label) return;
+
+    let counted = false;
+    try { counted = sessionStorage.getItem(STEPS_FLAG) === "1"; } catch (e) { counted = false; }
+
+    (counted ? stepsRequest("get") : stepsRequest("hit")).then(function (data) {
+      // 세는 데 실패해도 보여 줄 숫자가 있으면 조용히 읽어 옵니다.
+      if (data || counted) return data;
+      return stepsRequest("get");
+    }).then(function (data) {
+      const num = data ? Number(data.value) : NaN;
+      if (!isFinite(num) || num <= 0) { box.hidden = true; return; }
+      if (!counted) { try { sessionStorage.setItem(STEPS_FLAG, "1"); } catch (e) { /* 무시 */ } }
+      label.textContent = "지금까지 " + Math.floor(num).toLocaleString("ko-KR") + "번의 발걸음이 머물렀어요";
+      box.hidden = false;
+    }).catch(function () {
+      box.hidden = true;
+    });
+  }
+
   /* ───────── 시작 ───────── */
   buildBeads();
   setMystery(weekdayMystery());
@@ -1755,4 +1803,5 @@
 
   window.addEventListener("load", measureDock);
   setTimeout(measureDock, 400);
+  countFootsteps();
 })();
