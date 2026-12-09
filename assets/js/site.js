@@ -86,7 +86,7 @@
   function setBgm(state) {
     if (!bgmBtn) return;
     bgmBtn.setAttribute('aria-pressed', state ? 'true' : 'false');
-    if (bgmLabel) bgmLabel.textContent = state ? '자작 피아노 · 묵상 (끄기)' : '자작 피아노 · 묵상 (켜기)';
+    if (bgmLabel) bgmLabel.textContent = state ? '바흐 · G선상의 아리아 (끄기)' : '바흐 · G선상의 아리아 (켜기)';
   }
 
   function pauseBgm() {
