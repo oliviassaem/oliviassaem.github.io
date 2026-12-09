@@ -264,9 +264,9 @@ body.sheet-open .scene-note{opacity:0}
 /* ── 하단 발걸음 수 (익명 방문 횟수) ── */
 .visitor-steps{
   position:fixed;z-index:11;left:50%;transform:translateX(-50%);
-  bottom:calc(var(--dock-h) + 48px);
-  margin:0;font-size:12.5px;line-height:1.45;letter-spacing:.1px;
-  color:rgba(255,247,232,.92);text-align:center;
+  bottom:calc(var(--dock-h) + 56px);
+  margin:0;font-size:13.5px;line-height:1.45;letter-spacing:.1px;
+  color:rgba(255,247,232,.95);text-align:center;
   text-shadow:0 1px 5px rgba(20,8,4,.72);
   max-width:min(92vw,560px);width:max-content;pointer-events:none;word-break:keep-all;
   transition:opacity .3s;
@@ -763,7 +763,7 @@ body.sheet-open .visitor-steps{opacity:0}
   .chip{width:100%}
   .chips.slim{gap:7px}
   .scene-note{font-size:12.5px;bottom:calc(var(--dock-h) + 10px)}
-  .visitor-steps{font-size:12px;bottom:calc(var(--dock-h) + 46px)}
+  .visitor-steps{font-size:13px;bottom:calc(var(--dock-h) + 54px)}
   .toast{bottom:calc(var(--dock-h) + 18px);font-size:14px;padding:11px 17px}
   .entrance-card{width:min(100% - 22px,460px);margin:0 11px calc(14px + env(safe-area-inset-bottom));padding:15px 15px 12px;border-radius:22px}
   .ent-eyebrow{display:none}
