@@ -26,7 +26,7 @@
       <span class="brand-mark" aria-hidden="true">올</span>
       <span class="brand-text"><b>올리비아의 스튜디오</b><i>Olivia’s Studio</i></span>
     </a>
-    <nav class="nav" aria-label="전시실 안내"><a href="#author">작가 소개</a><a href="#library">서재</a><a href="#gospel">복음 3D</a><a href="#poetry">시화전</a><a href="#rosary">묵주 에세이</a><a href="#moonlight">달빛 아래</a><a href="#media">미디어 아트</a><a href="#goods">굿즈·문의</a></nav>
+    <nav class="nav" aria-label="전시실 안내"><a href="#author">작가 소개</a><a href="#library">서재</a><a href="#gospel">복음 3D</a><a href="#poetry">시화전</a><a href="#rosary">묵주 에세이</a><a href="#moonlight">달빛 아래</a><a href="#media">미디어 아트</a><a href="#goods">굿즈·문의</a><a href="#guestbook">방명록</a></nav>
   </div>
 </header>
 
@@ -870,6 +870,37 @@
         </div>
       </div>
     </div>
+  <!-- ⑤ 방명록 -->
+  <section class="guestbook" id="guestbook">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Guestbook</p>
+        <h2>방명록</h2>
+        <p class="desc">이 스튜디오에 들르신 마음을 한 줄 남겨 주세요. 남겨 주신 글은 이 페이지에 그대로 걸립니다.</p>
+        <div class="rule">◆</div>
+      </div>
+      <div class="gb-grid">
+        <form class="gb-form" id="gbForm" novalidate>
+          <label class="gb-label" for="gbName">이름 <span>(20자까지)</span></label>
+          <input id="gbName" name="name" type="text" maxlength="20" autocomplete="name" placeholder="이름을 적어 주세요" required>
+          <label class="gb-label" for="gbMessage">남기실 글 <span>(500자까지)</span></label>
+          <textarea id="gbMessage" name="message" rows="5" maxlength="500" placeholder="따뜻한 한 줄을 남겨 주세요" required></textarea>
+          <div class="gb-row">
+            <button class="btn btn-solid" id="gbSubmit" type="submit">방명록 남기기</button>
+            <span class="gb-count" id="gbCount">0 / 500</span>
+          </div>
+          <p class="gb-msg" id="gbMsg" role="status" aria-live="polite"></p>
+          <p class="gb-note">링크(인터넷 주소)와 전화번호, 광고·도박 글은 저절로 걸러집니다. 개인정보는 적지 마세요.</p>
+        </form>
+        <div class="gb-board">
+          <div class="gb-list-head"><b>남겨 주신 마음</b><span id="gbTotal"></span></div>
+          <ul class="gb-list" id="gbList" aria-live="polite">
+            <li class="gb-empty">방명록을 불러오는 중입니다…</li>
+          </ul>
+          <button class="gb-more" id="gbRefresh" type="button">새로 고침</button>
+        </div>
+      </div>
+    </div>
   </section>
 
 </main>
@@ -887,7 +918,7 @@
     <div class="foot-meta">
       <a href="https://blog.naver.com/lyrran0407" target="_blank" rel="noopener">blog.naver.com/lyrran0407</a><br>
       복음 원문 출처 · 한국천주교주교회의 매일미사<br>
-      마지막 손질 · 2026년 11월 30일
+      마지막 손질 · 2026년 12월 9일
     </div>
   </div>
 </footer>
@@ -918,5 +949,6 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/guestbook.js"></script>
 </body>
 </html>
