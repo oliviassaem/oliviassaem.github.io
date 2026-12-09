@@ -7,7 +7,7 @@
 <meta name="description" content="루카 24장 엠마오 길에서처럼, 종을 울리고 촛불을 켜며 말씀에 머무는 온라인 기도 쉼터. 올리비아의 스튜디오 · 바울라.">
 <meta name="theme-color" content="#F2C892">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF6EE'/%3E%3Cpath d='M30 12h4v12h12v4H34v24h-4V28H18v-4h12z' fill='%23C8A25A'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=20261209b">
+<link rel="stylesheet" href="css/style.css?v=20261209c">
 </head>
 <body class="time-sunset mode-overview stage-entrance">
 
@@ -47,7 +47,7 @@
       <span class="ent-btn-ico" aria-hidden="true">🚪</span>
       <span class="ent-btn-text">경당 문 열고 들어가기</span>
     </button>
-    <p class="ent-hint">🎵 들어가면 자작 피아노가 흐릅니다 · 🔇 버튼으로 끌 수 있어요</p>
+    <p class="ent-hint">🎵 들어가면 바흐 〈G선상의 아리아〉가 흐릅니다<br>🔇 버튼으로 끌 수 있어요</p>
   </div>
 </section>
 
@@ -65,7 +65,7 @@
       <button type="button" data-time="sunset" class="on" aria-pressed="true">노을</button>
       <button type="button" data-time="night">밤</button>
     </div>
-    <button type="button" class="pill" id="soundBtn" aria-pressed="false">🔇 <span>자작 피아노</span></button>
+    <button type="button" class="pill" id="soundBtn" aria-pressed="false">🔇 <span>G선상의 아리아</span></button>
     <button type="button" class="pill icon-only" id="infoBtn" aria-label="경당 안내 열기" title="경당 안내">ⓘ</button>
   </div>
 </header>
@@ -515,7 +515,7 @@
     <p class="info-p">봉헌초의 뜻과 추모 초의 이름·마음만 이 브라우저에 저장되고, 그 밖의 글은 서버로 보내지 않으며 어디에도 남기지 않습니다. <strong>이름을 담은 기도</strong>에 적은 이름과 <strong>하루 성찰</strong>에 적은 글은 어디에도 저장되지 않고, 화면을 닫거나 빛으로 보내면 그 자리에서 사라집니다.</p>
     <p class="info-p">하단의 <strong>발걸음 수</strong>는 경당에 다녀간 횟수만 익명으로 더한 숫자입니다. 누가·언제·무엇을 기도했는지는 세지 않고 남기지도 않습니다.</p>
     <h3>음악과 글</h3>
-    <p class="info-p">배경 음악은 올리비아 님이 직접 지은 피아노 《Serenity》입니다. 종소리는 컴퓨터가 그 자리에서 합성하며 외부 음원을 쓰지 않습니다. 복음 구절은 성경 본문을 그대로 옮기지 않고 뜻을 풀어 쓴 요지이며, 묵상은 올리비아 님의 저서에서 짧게 인용했습니다.</p>
+    <p class="info-p">배경 음악은 바흐의 〈G선상의 아리아〉(관현악 모음곡 3번 중 에어, BWV 1068)를 현악 앙상블로 연주한 녹음입니다. 종소리는 컴퓨터가 그 자리에서 합성하며 외부 음원을 쓰지 않습니다. 복음 구절은 성경 본문을 그대로 옮기지 않고 뜻을 풀어 쓴 요지이며, 묵상은 올리비아 님의 저서에서 짧게 인용했습니다.</p>
     <button type="button" class="ghost tiny-btn" id="infoToEntrance">🚪 경당 입구(돌성당 외관) 다시 보기</button>
     <p class="info-foot">바울라 · 엠마오 · 동행의 작은 경당</p>
   </div>
@@ -576,10 +576,10 @@
 <!-- 입장 빛 연출: 문틀의 따뜻한 빛이 화면 전체로 번졌다가 걷히며 내부를 드러냅니다 (검은 화면 없음) -->
 <div id="enterGlow" aria-hidden="true"></div>
 
-<audio id="bgm" src="assets/audio/serenity.ogg" loop preload="none"></audio>
+<audio id="bgm" src="assets/audio/chapel_air_bwv1068.mp3" loop preload="none"></audio>
 
 <script src="lib/three.min.js"></script>
 <script src="js/scene.js"></script>
-<script src="js/app.js?v=20261209b"></script>
+<script src="js/app.js?v=20261209c"></script>
 </body>
 </html>

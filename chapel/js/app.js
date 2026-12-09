@@ -274,7 +274,7 @@
   const infoToEntranceBtn = $("#infoToEntrance");
   if (infoToEntranceBtn) infoToEntranceBtn.addEventListener("click", showEntrance);
 
-  /* ───────── 사운드 (자작 피아노) ───────── */
+  /* ───────── 사운드 (현악 앙상블 · 바흐 〈G선상의 아리아〉 BWV 1068) ───────── */
   const bgm = $("#bgm");
   const soundBtn = $("#soundBtn");
   let soundOn = false;
@@ -282,7 +282,7 @@
 
   function setSoundLabel() {
     if (!soundBtn) return;
-    soundBtn.innerHTML = (soundOn ? "🔊 " : "🔇 ") + "<span>자작 피아노</span>";
+    soundBtn.innerHTML = (soundOn ? "🔊 " : "🔇 ") + "<span>G선상의 아리아</span>";
     soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
     soundBtn.title = soundOn ? "음악 끄기" : "음악 켜기";
   }
@@ -309,7 +309,7 @@
       if (p && p.then) {
         p.then(() => {
           fadeTo(0.5, 1600);
-          if (!quiet) toast("올리비아 님의 자작 피아노가 흐릅니다");
+          if (!quiet) toast("바흐 〈G선상의 아리아〉가 흐릅니다");
         }).catch(() => {
           soundOn = false; setSoundLabel();
           toast("음악을 켤 수 없어요. 다시 눌러 주세요.");
@@ -1122,7 +1122,7 @@
   */
   const NP_FALLBACK = "사랑하는 이";
   const NP_NOTE = {
-    family: "주님의 기도·성모송을 그분의 이름으로 바립니다.",
+    family: "주님의 기도·성모송을 그분의 이름으로 바칩니다.",
     sick: "병상 곁에서 천천히 소리 내어 읽어 보세요.",
     legion: "회합·병문안에서 화면을 함께 보며 읽습니다."
   };
@@ -1142,7 +1142,7 @@
     const n = '<span class="np-name">' + escapeHtml(name) + "</span>";
     const eul = josaFor(name, "을");
     const i = josaFor(name, "이");
-    const intent = '<p class="np-intent">' + n + eul + " 위하여 이 기도를 바립니다.</p>";
+    const intent = '<p class="np-intent">' + n + eul + " 위하여 이 기도를 바칩니다.</p>";
 
     if (key === "sick") {
       return intent +
