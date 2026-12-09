@@ -1772,6 +1772,8 @@
     const box = $("#visitorSteps");
     const label = $("#visitorStepsText");
     if (!box || !label) return;
+    // 자동 캡처·봇(promo_capture.py 등)은 사람의 발걸음이 아니므로 세지도 보여 주지도 않습니다.
+    if (navigator.webdriver) return;
 
     let counted = false;
     try { counted = sessionStorage.getItem(STEPS_FLAG) === "1"; } catch (e) { counted = false; }
