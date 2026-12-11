@@ -27,16 +27,27 @@
     modal.classList.add(data.kind === 'video' ? 'ver' : 'img');
 
     if (data.kind === 'video') {
-      var v = document.createElement('video');
-      v.controls = true;
-      v.playsInline = true;
-      v.setAttribute('playsinline', '');
-      v.preload = 'metadata';
-      if (data.poster) v.poster = data.poster;
-      v.src = data.src;
-      v.setAttribute('aria-label', data.title || '영상');
-      media.appendChild(v);
-      pauseBgm();
+      if (data.youtube) {
+        /* 유튜브에 올린 영상은 파일 대신 임베드로 재생 (data.youtube = 영상 ID) */
+        var fr = document.createElement('iframe');
+        fr.src = 'https://www.youtube-nocookie.com/embed/' + data.youtube + '?autoplay=1&playsinline=1&rel=0';
+        fr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        fr.setAttribute('allowfullscreen', '');
+        fr.setAttribute('title', data.title || '영상');
+        media.appendChild(fr);
+        pauseBgm();
+      } else {
+        var v = document.createElement('video');
+        v.controls = true;
+        v.playsInline = true;
+        v.setAttribute('playsinline', '');
+        v.preload = 'metadata';
+        if (data.poster) v.poster = data.poster;
+        v.src = data.src;
+        v.setAttribute('aria-label', data.title || '영상');
+        media.appendChild(v);
+        pauseBgm();
+      }
     } else {
       var img = document.createElement('img');
       img.src = data.src;

@@ -21,15 +21,15 @@ images/                        표지·시화·포스터 (모두 1,000px 이하�
   ebook_*.jpg                  리디북스 표지 11종
   poems/poem_01~20.jpg         사계절 시화 20점
   rosary/rosary_01~20.jpg      묵주 에세이 20점
-  gospel/{id}.jpg              복음 영상 포스터 16장
+  gospel/{id}.jpg              복음 영상 포스터 22장
   media/*.jpg                  미디어 아트 포스터 7장
-videos/gospel/{id}.mp4         복음 3D 영상 16편 (합계 약 16MB)
+videos/gospel/{id}.mp4         복음 3D 영상 21편 (합계 약 40MB) — 2026.12.07 루카 5,17-26은 유튜브 임베드
 videos/media/*.mp4             미디어 아트 영상 7편 (합계 약 14MB)
 videos/moonlight_flip_34.mp4   《달빛 아래 노란 드레스》 3:4 책넘김 (11.6MB)
 .nojekyll                      GitHub Pages가 Jekyll 처리를 하지 않도록
 ```
 
-전체 약 **59MB**, 가장 큰 파일 11.6MB — GitHub Pages의 파일당 100MB 제한 안에 넉넉히 들어옵니다.
+전체 약 **177MB**, 가장 큰 파일 11.6MB — GitHub Pages의 파일당 100MB 제한 안에 넉넉히 들어옵니다.
 영상은 `preload="none"` + 포스터 방식이라 첫 화면에서 내려받는 양은 이미지 몇 장뿐입니다.
 
 ## 새 복음 영상 추가하기
@@ -67,6 +67,23 @@ videos/moonlight_flip_34.mp4   《달빛 아래 노란 드레스》 3:4 책넘�
 
 4. 오늘의 복음(`.today`)을 새 영상으로 바꾸려면 `#todayVideo`의 `poster`·`<source src>`와
    제목·절·설명을 함께 고칩니다.
+
+## 유튜브에 올린 영상으로 바꾸기 (파일 대신 임베드)
+
+영상을 유튜브 쇼츠에 올리면 `videos/gospel/*.mp4` 를 저장소에 두지 않고 임베드로 재생할 수 있습니다.
+`assets/js/data.js` 항목에서 `src` 대신 `youtube` 에 영상 ID를 넣으면 됩니다. (`poster` 는 그대로 카드 그림으로 씁니다)
+
+```js
+"luke51726": {
+  "kind": "video",
+  "youtube": "4RuC-pAeMSI",          // https://youtube.com/shorts/4RuC-pAeMSI → ID
+  "poster": "images/gospel/luke51726.jpg",
+  ...
+}
+```
+
+감상 창에는 `youtube-nocookie.com/embed/{ID}` 가 자동 재생으로 열리고, `text` 안의 링크로 유튜브 원본도 열 수 있습니다.
+mp4 파일을 지우면 저장소 용량도 그만큼 줄어듭니다.
 
 ## 배포 (사용자 승인 뒤에)
 

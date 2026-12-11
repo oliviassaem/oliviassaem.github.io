@@ -563,6 +563,9 @@ footer{
 .modal-media{ background:#0d0906; display:grid; place-items:center; padding:18px; }
 .modal-media img{ width:100%; max-height:70vh; object-fit:contain; border-radius:8px; }
 .modal-media video{ width:100%; max-height:70vh; border-radius:8px; background:#000; }
+.modal-media iframe{ height:70vh; width:auto; max-width:100%; aspect-ratio:9/16; border:0; border-radius:8px; background:#000; }
+.modal-text a.yt{ display:inline-block; margin-top:4px; padding:8px 14px; border-radius:999px; border:1px solid var(--line-gold); background:rgba(200,162,90,.12); color:var(--wine); font-family:var(--sans); font-size:13.5px; font-weight:700; text-decoration:none; }
+.modal-text a.yt:hover{ background:rgba(200,162,90,.22); }
 .modal-body{ padding:30px 30px 34px; }
 .modal-body .kicker{ margin-bottom:10px; }
 .modal-body h3{ font-size:23px; line-height:1.45; margin-bottom:14px; word-break:keep-all; }
@@ -671,6 +674,7 @@ footer{
   .modal-media{ padding:12px; }
   .modal-media img{ max-height:44vh; }
   .modal-media video{ max-height:48vh; }
+  .modal-media iframe{ height:48vh; }
   .modal-body{ padding:22px 20px 26px; }
   .modal-body h3{ font-size:20px; }
   .modal-text{ font-size:15.5px; }
