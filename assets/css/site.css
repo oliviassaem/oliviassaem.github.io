@@ -454,8 +454,8 @@ p{ margin:0; }
 .mary-card b{ font-size:17.5px; margin:14px 2px 3px; }
 .mary-card small{ font-size:11.5px; color:var(--gold-deep); font-weight:800; letter-spacing:.06em; }
 .mary-card .mine{
-  display:block; margin:7px 2px 0;
-  font-family:var(--serif); font-size:13.5px; line-height:1.8; color:var(--ink-3);
+  display:block; margin:8px 2px 0;
+  font-family:var(--serif); font-size:14.5px; line-height:1.85; color:var(--ink-2);
   word-break:keep-all;
 }
 .mary-note{
@@ -694,7 +694,7 @@ footer{
   .mary-grid{ grid-template-columns:repeat(2,1fr); gap:20px 14px; }
   .mary-card .ph{ padding:6px; }
   .mary-card b{ font-size:15.5px; margin-top:11px; }
-  .mary-card .mine{ font-size:12.5px; }
+  .mary-card .mine{ font-size:13.5px; }
   .mary-note{ margin-top:26px; padding:20px 18px; font-size:13.5px; }
   .moon-box{ padding:22px 18px; }
   .moon-box h3{ font-size:22px; }
