@@ -421,7 +421,7 @@ p{ margin:0; }
 .sig .cross{ display:block; font-size:17px; color:var(--gold-deep); margin-bottom:8px; }
 
 /* ---------- poetry / rosary ---------- */
-.poetry,.rosary,.moonlight,.media,.goods{ padding:66px 0 26px; }
+.poetry,.rosary,.mary,.moonlight,.media,.goods{ padding:66px 0 26px; }
 .season{ margin:0 0 34px; }
 .season-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:16px; }
 .season-head h3{ font-size:18px; }
@@ -440,6 +440,32 @@ p{ margin:0; }
 .art img{ width:100%; aspect-ratio:3/4; object-fit:cover; }
 .art b{ font-family:var(--serif); font-size:14.5px; line-height:1.5; margin:10px 2px 2px; word-break:keep-all; }
 .art small{ font-size:11px; color:var(--ink-3); margin:0 2px; }
+
+/* ---------- 성모 재해석 특별전 ---------- */
+.mary-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px 24px; }
+.mary-card .ph{
+  border-radius:14px; padding:8px;
+  background:linear-gradient(160deg,#FFFDF8,#F6EFE2);
+  border:1px solid var(--line-gold);
+  box-shadow:0 10px 26px rgba(74,52,22,.10);
+}
+.mary-card .ph img{ border-radius:8px; }
+.mary-card:hover .ph{ transform:translateY(-4px); box-shadow:0 18px 40px rgba(74,52,22,.16); border-color:var(--gold); }
+.mary-card b{ font-size:17.5px; margin:14px 2px 3px; }
+.mary-card small{ font-size:11.5px; color:var(--gold-deep); font-weight:800; letter-spacing:.06em; }
+.mary-card .mine{
+  display:block; margin:7px 2px 0;
+  font-family:var(--serif); font-size:13.5px; line-height:1.8; color:var(--ink-3);
+  word-break:keep-all;
+}
+.mary-note{
+  margin-top:34px; padding:26px 30px; border-radius:20px;
+  background:linear-gradient(180deg, rgba(200,162,90,.12), rgba(200,162,90,.03));
+  border:1px solid var(--line-gold);
+  font-size:14.5px; line-height:1.9; color:var(--ink-2); word-break:keep-all;
+}
+.mary-note p + p{ margin-top:12px; color:var(--ink-3); }
+.mary-note b{ color:var(--wine); }
 
 /* ---------- moonlight ---------- */
 .moon-box{
@@ -607,6 +633,7 @@ footer{
   .books{ grid-template-columns:repeat(3,1fr); }
   .ebooks{ grid-template-columns:repeat(4,1fr); }
   .cards5{ grid-template-columns:repeat(3,1fr); }
+  .mary-grid{ grid-template-columns:repeat(3,1fr); gap:24px 18px; }
   .films{ grid-template-columns:repeat(3,1fr); }
   .mediagrid{ grid-template-columns:repeat(2,1fr); }
   .today{ grid-template-columns:280px 1fr; gap:28px; }
@@ -662,8 +689,13 @@ footer{
   .today h3{ font-size:22px; }
   .films{ grid-template-columns:repeat(2,1fr); gap:14px; }
 
-  .poetry,.rosary,.moonlight,.media,.goods{ padding:46px 0 18px; }
+  .poetry,.rosary,.mary,.moonlight,.media,.goods{ padding:46px 0 18px; }
   .cards5{ grid-template-columns:repeat(2,1fr); gap:12px; }
+  .mary-grid{ grid-template-columns:repeat(2,1fr); gap:20px 14px; }
+  .mary-card .ph{ padding:6px; }
+  .mary-card b{ font-size:15.5px; margin-top:11px; }
+  .mary-card .mine{ font-size:12.5px; }
+  .mary-note{ margin-top:26px; padding:20px 18px; font-size:13.5px; }
   .moon-box{ padding:22px 18px; }
   .moon-box h3{ font-size:22px; }
   .mediagrid{ grid-template-columns:repeat(2,1fr); gap:14px; }
