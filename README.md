@@ -22,14 +22,14 @@ images/                        표지·시화·포스터 (모두 1,000px 이하�
   poems/poem_01~20.jpg         사계절 시화 20점
   rosary/rosary_01~20.jpg      묵주 에세이 20점
   gospel/{id}.jpg              복음 영상 포스터 22장
-  media/*.jpg                  미디어 아트 포스터 7장
-videos/gospel/{id}.mp4         복음 3D 영상 21편 (합계 약 40MB) — 2026.12.07 루카 5,17-26은 유튜브 임베드
+  media/*.jpg                  미디어 아트 포스터 11장
+videos/gospel/{id}.mp4         복음 3D 영상 19편 (합계 약 30MB) — 2026.12.07 루카 5,17-26 · 12.11 마태오 11,16-19 · 12.12 마태오 17,10-13은 유튜브 임베드
 videos/media/*.mp4             미디어 아트 영상 7편 (합계 약 14MB)
 videos/moonlight_flip_34.mp4   《달빛 아래 노란 드레스》 3:4 책넘김 (11.6MB)
 .nojekyll                      GitHub Pages가 Jekyll 처리를 하지 않도록
 ```
 
-전체 약 **177MB**, 가장 큰 파일 11.6MB — GitHub Pages의 파일당 100MB 제한 안에 넉넉히 들어옵니다.
+전체 약 **191MB**, 가장 큰 파일 11.6MB — GitHub Pages의 파일당 100MB 제한 안에 넉넉히 들어옵니다.
 영상은 `preload="none"` + 포스터 방식이라 첫 화면에서 내려받는 양은 이미지 몇 장뿐입니다.
 
 ## 새 복음 영상 추가하기
@@ -65,8 +65,8 @@ videos/moonlight_flip_34.mp4   《달빛 아래 노란 드레스》 3:4 책넘�
 </button>
 ```
 
-4. 오늘의 복음(`.today`)을 새 영상으로 바꾸려면 `#todayVideo`의 `poster`·`<source src>`와
-   제목·절·설명을 함께 고칩니다.
+4. 오늘의 복음(`.today`)을 바꾸려면 플레이어(`#todayVideo`)의 `src`(유튜브 ID)와
+   제목·절·설명, 그리고 ‘▶ 유튜브에서 크게 보기’ 링크를 함께 고칩니다.
 
 ## 유튜브에 올린 영상으로 바꾸기 (파일 대신 임베드)
 
@@ -83,6 +83,7 @@ videos/moonlight_flip_34.mp4   《달빛 아래 노란 드레스》 3:4 책넘�
 ```
 
 감상 창에는 `youtube-nocookie.com/embed/{ID}` 가 자동 재생으로 열리고, `text` 안의 링크로 유튜브 원본도 열 수 있습니다.
+오늘의 복음 자리(`.today`)는 `#todayVideo` iframe의 `src`에 같은 주소를 넣습니다.
 mp4 파일을 지우면 저장소 용량도 그만큼 줄어듭니다.
 
 ## 배포 (사용자 승인 뒤에)

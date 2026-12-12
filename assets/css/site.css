@@ -370,6 +370,14 @@ p{ margin:0; }
   display:inline-block; margin-top:16px; font-size:13px; font-weight:800; color:var(--wine);
   border-bottom:1px solid var(--line-gold); padding-bottom:2px;
 }
+.today .player iframe{ width:100%; aspect-ratio:9/16; display:block; border:0; background:#0d0906; }
+.today .yt-open{
+  display:inline-block; margin-top:12px; padding:9px 16px; border-radius:999px;
+  border:1px solid var(--line-gold); background:rgba(200,162,90,.12); color:var(--wine);
+  font-family:var(--sans); font-size:13.5px; font-weight:700; text-decoration:none;
+  transition:background .2s;
+}
+.today .yt-open:hover{ background:rgba(200,162,90,.24); }
 
 .films{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
 .film{
