@@ -371,6 +371,7 @@ p{ margin:0; }
   border-bottom:1px solid var(--line-gold); padding-bottom:2px;
 }
 .today .player iframe{ width:100%; aspect-ratio:9/16; display:block; border:0; background:#0d0906; }
+.today .player video{ width:100%; aspect-ratio:9/16; display:block; object-fit:cover; border:0; background:#0d0906; }
 .today .yt-open{
   display:inline-block; margin-top:12px; padding:9px 16px; border-radius:999px;
   border:1px solid var(--line-gold); background:rgba(200,162,90,.12); color:var(--wine);
