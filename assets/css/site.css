@@ -443,6 +443,32 @@ p{ margin:0; }
 .art small{ font-size:11px; color:var(--ink-3); margin:0 2px; }
 
 /* ---------- 성모 재해석 특별전 ---------- */
+.mary-film{
+  display:grid; grid-template-columns:280px minmax(0,1fr); gap:34px; align-items:center;
+  margin:0 0 38px; padding:26px 30px 24px; border-radius:20px;
+  background:linear-gradient(160deg,#FFFDF8,#F6EFE2);
+  border:1px solid var(--line-gold);
+  box-shadow:0 10px 26px rgba(74,52,22,.10);
+}
+.mary-film .player{
+  border-radius:14px; overflow:hidden; background:#0d0906;
+  box-shadow:0 12px 30px rgba(74,52,22,.20);
+}
+.mary-film .player iframe{ width:100%; aspect-ratio:9/16; display:block; border:0; background:#0d0906; }
+.mary-film .yt-open{
+  display:block; margin:12px auto 0; padding:9px 14px; border-radius:999px; text-align:center;
+  border:1px solid var(--line-gold); background:rgba(200,162,90,.12); color:var(--wine);
+  font-family:var(--sans); font-size:13px; font-weight:700; text-decoration:none;
+  transition:background .2s;
+}
+.mary-film .yt-open:hover{ background:rgba(200,162,90,.24); }
+.mary-film .kicker{ margin-bottom:0; }
+.mary-film h3{ font-family:var(--serif); font-size:25px; line-height:1.45; margin:10px 0 12px; color:var(--ink); word-break:keep-all; }
+.mary-film .mf-desc{ font-size:15.5px; line-height:1.9; color:var(--ink-2); word-break:keep-all; }
+.mary-film .mf-flow{
+  margin-top:14px; padding-top:12px; border-top:1px dashed var(--line-gold);
+  font-size:12.5px; color:var(--ink-3); line-height:1.8; word-break:keep-all;
+}
 .mary-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px 24px; }
 .mary-card .ph{
   border-radius:14px; padding:8px;
@@ -635,6 +661,7 @@ footer{
   .ebooks{ grid-template-columns:repeat(4,1fr); }
   .cards5{ grid-template-columns:repeat(3,1fr); }
   .mary-grid{ grid-template-columns:repeat(3,1fr); gap:24px 18px; }
+  .mary-film{ grid-template-columns:240px minmax(0,1fr); gap:26px; padding:22px 24px; }
   .films{ grid-template-columns:repeat(3,1fr); }
   .mediagrid{ grid-template-columns:repeat(2,1fr); }
   .today{ grid-template-columns:280px 1fr; gap:28px; }
@@ -693,6 +720,11 @@ footer{
   .poetry,.rosary,.mary,.moonlight,.media,.goods{ padding:46px 0 18px; }
   .cards5{ grid-template-columns:repeat(2,1fr); gap:12px; }
   .mary-grid{ grid-template-columns:repeat(2,1fr); gap:20px 14px; }
+  .mary-film{ grid-template-columns:1fr; gap:22px; padding:18px; margin-bottom:28px; }
+  .mary-film .player{ max-width:280px; margin:0 auto; }
+  .mary-film .yt-open{ max-width:280px; }
+  .mary-film h3{ font-size:21px; }
+  .mary-film .mf-desc{ font-size:14.5px; }
   .mary-card .ph{ padding:6px; }
   .mary-card b{ font-size:15.5px; margin-top:11px; }
   .mary-card .mine{ font-size:13.5px; }
