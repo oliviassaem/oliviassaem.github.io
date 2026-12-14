@@ -485,7 +485,7 @@ canvas#card{
       bodyText = "전하고 싶은 말씀을 적어 주세요";
     }
 
-    var headSizes = [60, 56, 52, 48, 44, 40, 36, 32];
+    var headSizes = [76, 72, 68, 64, 60, 56, 52, 48, 44, 40, 36, 32];
     var bodySizes = [42, 40, 38, 36, 34, 32, 30, 28, 26, 24];
     var pick = null, lastPick = null;
 
@@ -496,7 +496,8 @@ canvas#card{
       if (head){
         ctx.font = "800 " + hs + "px " + FONT;
         hLines = wrapLines(head, maxW);
-        if (hLines.length > 2 && hi < headSizes.length - 1){ continue; }   // 한 줄 인사말이 두 줄을 넘으면 한 단계 작게
+        if (hLines.length > 1 && hs > 52){ continue; }                    // 큰 글씨는 한 줄로
+        if (hLines.length > 2 && hi < headSizes.length - 1){ continue; }  // 두 줄을 넘으면 한 단계 작게
       }
       for (var bi = 0; bi < bodySizes.length; bi++){
         var bs = head ? Math.min(bodySizes[bi], hs - 10) : bodySizes[bi];
