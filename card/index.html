@@ -317,17 +317,17 @@ canvas#card{
   ];
 
   var WISHES = {
-    newyear: "새해 복 많이 받으세요.\n온 집안에 웃음꽃이 피고\n하는 일마다 복되시기를 바랍니다.",
-    xmas:    "성탄의 기쁨이 가득하기를 바랍니다.\n아기 예수님의 따뜻한 사랑이\n늘 함께하시기를 기도합니다.",
-    thanks:  "늘 마음 써 주셔서 고맙습니다.\n덕분에 제 하루가 참 든든합니다.\n고마운 마음을 이렇게 전합니다.",
-    health:  "요즘 어떻게 지내시는지요.\n무리하지 마시고 건강 잘 챙기세요.\n하루하루 평안하시기를 바랍니다."
+    newyear: "새해 복 많이 받으세요!\n온 집안에 웃음꽃이 피고\n하는 일마다 복되시기를 바랍니다.",
+    xmas:    "메리 크리스마스!\n아기 예수님의 따뜻한 사랑이\n늘 함께하시기를 기도합니다.",
+    thanks:  "올 한 해도 고마웠습니다\n마음 써 주신 덕분에\n제 하루가 참 든든했습니다.",
+    health:  "늘 건강하시고 평안하세요\n무리하지 마시고 잘 챙기시어\n하루하루 편안하시기를 바랍니다."
   };
 
   var W = 1080, H = 1350;
   var IN = 48;                 // 사진 안쪽 여백
   var BAND_RATIO = 0.37;       // 사진 아래 크림 띠 높이 비율
   var FONT = '"Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-  var CREAM = "#FAF6EE", DARK = "#4E2F1B", GOLD = "#C8A25A", INK = "#1A0F07";
+  var CREAM = "#FAF6EE", DARK = "#4E2F1B", GOLD = "#C8A25A", INK = "#1A0F07", HEAD = "#3E2723";
 
   var cv = document.getElementById("card");
   var ctx = cv.getContext("2d");
@@ -456,7 +456,7 @@ canvas#card{
     ctx.fillStyle = "rgba(250,246,238,.97)";
     ctx.fillRect(ix, bandTop + 40, iw, ih - bandH - 40);
 
-    // ⑤ 글씨 배치
+    // ⑤ 글씨 배치 — 첫 줄은 큰 인사말, 나머지는 본문
     var to = toEl.value.trim();
     var from = fromEl.value.trim();
     var msg = msgEl.value.trim();
@@ -467,30 +467,81 @@ canvas#card{
     var regionBottom = iy + ih - 104;  // 아래에 보내는 사람·출처 자리
     var regionH = regionBottom - regionTop;
 
-    var sizes = [58, 54, 50, 46, 42, 38, 34];
-    var chosen = null;
-    for (var s = 0; s < sizes.length; s++){
-      var size = sizes[s], lh = Math.round(size * 1.44);
-      ctx.font = "800 " + size + "px " + FONT;
-      var lines = wrapLines(msg || "전하고 싶은 말씀을 적어 주세요", maxW);
-      var h = 0;
-      if (to) h += 34 + 18;
-      h += 22;
-      h += lines.length * lh + 16;
-      if (from) h += 32;
-      chosen = { size:size, lh:lh, lines:lines, h:h };
-      if (h <= regionH) break;
-    }
-    // 넘치면 마지막 줄 정리
-    var maxLines = Math.max(1, Math.floor((regionH - (to ? 52 : 0) - 22 - 16 - (from ? 32 : 0)) / chosen.lh));
-    if (chosen.lines.length > maxLines){
-      chosen.lines = chosen.lines.slice(0, maxLines);
-      var last = chosen.lines[maxLines - 1];
-      chosen.lines[maxLines - 1] = last.replace(/.$/, "…");
-      chosen.h = (to ? 52 : 0) + 22 + chosen.lines.length * chosen.lh + 16 + (from ? 32 : 0);
+    // 첫 단락은 큰 인사말, 나머지 줄은 본문으로 나눈다
+    var head = "", bodyText = "";
+    if (msg){
+      var pp = msg.split("\n").map(function(x){ return x.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+      if (pp.length >= 2){
+        head = pp[0];
+        bodyText = pp.slice(1).join("\n");
+      } else if (pp.length === 1){
+        var one = pp[0];
+        var sm = one.match(/^(.{1,26}?[.!?])\s*(.+)$/);
+        if (sm){ head = sm[1]; bodyText = sm[2]; }
+        else if (one.length <= 18){ head = one; bodyText = ""; }
+        else { bodyText = one; }
+      }
+    } else {
+      bodyText = "전하고 싶은 말씀을 적어 주세요";
     }
 
-    var y = regionTop + Math.max(0, (regionH - chosen.h) / 2);
+    var headSizes = [60, 56, 52, 48, 44, 40, 36, 32];
+    var bodySizes = [42, 40, 38, 36, 34, 32, 30, 28, 26, 24];
+    var pick = null, lastPick = null;
+
+    for (var hi = 0; hi < headSizes.length && !pick; hi++){
+      var hs = headSizes[hi];
+      var hlh = Math.round(hs * 1.26);
+      var hLines = [];
+      if (head){
+        ctx.font = "800 " + hs + "px " + FONT;
+        hLines = wrapLines(head, maxW);
+        if (hLines.length > 2 && hi < headSizes.length - 1){ continue; }   // 한 줄 인사말이 두 줄을 넘으면 한 단계 작게
+      }
+      for (var bi = 0; bi < bodySizes.length; bi++){
+        var bs = head ? Math.min(bodySizes[bi], hs - 10) : bodySizes[bi];
+        if (bs < 22){ continue; }
+        var blh = Math.round(bs * 1.46);
+        var bLines = [];
+        if (bodyText){
+          ctx.font = "800 " + bs + "px " + FONT;
+          bLines = wrapLines(bodyText, maxW);
+        }
+        var h = 0;
+        if (to) h += 52;
+        h += 22;
+        if (head) h += hLines.length * hlh;
+        if (head && bodyText) h += 20;
+        if (bodyText) h += bLines.length * blh;
+        h += 16;
+        if (from) h += 32;
+
+        var cand = { hs:hs, hlh:hlh, hLines:hLines, bs:bs, blh:blh, bLines:bLines, h:h };
+        lastPick = cand;
+        if (h <= regionH){ pick = cand; break; }
+      }
+    }
+    if (!pick){ pick = lastPick; }
+
+    // 첫 줄이 두 줄을 넘으면 자른다
+    if (pick.hLines.length > 2){
+      pick.hLines = pick.hLines.slice(0, 2);
+      pick.hLines[1] = pick.hLines[1].replace(/.$/, "…");
+      pick.h = (to ? 52 : 0) + 22 + pick.hLines.length * pick.hlh + (bodyText ? 20 : 0) + pick.bLines.length * pick.blh + 16 + (from ? 32 : 0);
+    }
+
+    // 그래도 넘치면 본문 마지막 줄을 …로 정리
+    var fixed = (to ? 52 : 0) + 22 + (pick.hLines.length * pick.hlh) + (head && bodyText ? 20 : 0) + 16 + (from ? 32 : 0);
+    var room = regionH - fixed;
+    var maxBodyLines = Math.max(1, Math.floor(room / pick.blh));
+    if (pick.bLines.length > maxBodyLines){
+      pick.bLines = pick.bLines.slice(0, maxBodyLines);
+      var last = pick.bLines[maxBodyLines - 1];
+      pick.bLines[maxBodyLines - 1] = last.replace(/.$/, "…");
+      pick.h = fixed + pick.bLines.length * pick.blh;
+    }
+
+    var y = regionTop + Math.max(0, (regionH - pick.h) / 2);
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -499,20 +550,34 @@ canvas#card{
       ctx.font = "400 32px " + FONT;
       ctx.fillStyle = "#8A5A32";
       ctx.fillText(to, W / 2, y + 17);
-      y += 34 + 18;
+      y += 52;
     }
 
     ctx.fillStyle = GOLD;
     ctx.fillRect(W / 2 - 45, y + 8, 90, 3);
     y += 22;
 
-    ctx.font = "800 " + chosen.size + "px " + FONT;
-    ctx.fillStyle = msg ? INK : "rgba(17,11,7,.38)";
-    for (var i = 0; i < chosen.lines.length; i++){
-      ctx.fillText(chosen.lines[i], W / 2, y + chosen.lh / 2);
-      y += chosen.lh;
+    // 큰 인사말 (첫 줄)
+    if (head){
+      ctx.font = "800 " + pick.hs + "px " + FONT;
+      ctx.fillStyle = msg ? HEAD : "rgba(17,11,7,.38)";
+      for (var i = 0; i < pick.hLines.length; i++){
+        ctx.fillText(pick.hLines[i], W / 2, y + pick.hlh / 2);
+        y += pick.hlh;
+      }
+      if (bodyText) y += 20;
     }
-    y += 16;
+
+    // 본문
+    if (bodyText){
+      ctx.font = "800 " + pick.bs + "px " + FONT;
+      ctx.fillStyle = msg ? INK : "rgba(17,11,7,.38)";
+      for (var j = 0; j < pick.bLines.length; j++){
+        ctx.fillText(pick.bLines[j], W / 2, y + pick.blh / 2);
+        y += pick.blh;
+      }
+      y += 16;
+    }
 
     if (from){
       ctx.font = "400 30px " + FONT;
