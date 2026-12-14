@@ -582,6 +582,11 @@ canvas#card{
 
   document.getElementById("saveBtn").addEventListener("click", function(){
     draw();
+    if (!msgEl.value.trim()){
+      statusEl.textContent = "전하고 싶은 말씀을 먼저 적어 주세요.";
+      msgEl.focus({ preventScroll: true });
+      return;
+    }
     toBlob().then(function(blob){
       if (!blob){ statusEl.textContent = "이 브라우저에서는 저장이 어려워요. 화면을 길게 눌러 저장해 주세요."; return; }
       download(blob);
@@ -591,6 +596,11 @@ canvas#card{
 
   document.getElementById("shareBtn").addEventListener("click", function(){
     draw();
+    if (!msgEl.value.trim()){
+      statusEl.textContent = "전하고 싶은 말씀을 먼저 적어 주세요.";
+      msgEl.focus({ preventScroll: true });
+      return;
+    }
     toBlob().then(function(blob){
       if (!blob){ statusEl.textContent = "이 브라우저에서는 바로 보내기가 어려워요. ‘그림 카드로 저장하기’를 눌러 주세요."; return; }
       var file = new File([blob], fileName(), { type:"image/png" });
