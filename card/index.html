@@ -308,12 +308,12 @@ canvas#card{
   "use strict";
 
   var CARDS = [
-    { id:"xmas_tree",      label:"성탄 트리",     src:"images/xmas_tree.jpg" },
-    { id:"nativity",       label:"아기 예수님 구유", src:"images/nativity.jpg" },
-    { id:"newyear_sunrise",label:"새해 첫 해",    src:"images/newyear_sunrise.jpg" },
-    { id:"plum_hanji",     label:"홍매화 한지",    src:"images/plum_hanji.jpg" },
-    { id:"flowers_tea",    label:"꽃다발과 찻잔",  src:"images/flowers_tea.jpg" },
-    { id:"snowy_cabin",    label:"겨울 오두막",    src:"images/snowy_cabin.jpg" }
+    { id:"xmas_tree",      label:"성탄 트리",     sub:"햇살 드는 거실의 기쁜 성탄 트리", src:"images/xmas_tree.jpg" },
+    { id:"nativity",       label:"아기 예수님 구유", sub:"베들레헴 별빛 아래 고요한 구유",   src:"images/nativity.jpg" },
+    { id:"newyear_sunrise",label:"새해 첫 해",    sub:"황금빛 일출과 기품 있는 소나무",   src:"images/newyear_sunrise.jpg" },
+    { id:"plum_hanji",     label:"홍매화 한지",    sub:"아침 햇살 머금은 붉은 매화",      src:"images/plum_hanji.jpg" },
+    { id:"flowers_tea",    label:"꽃다발과 찻잔",  sub:"햇살 드는 창가의 다정한 안부",     src:"images/flowers_tea.jpg" },
+    { id:"snowy_cabin",    label:"겨울 오두막",    sub:"눈 내리는 숲속의 따뜻한 불빛",     src:"images/snowy_cabin.jpg" }
   ];
 
   var WISHES = {
@@ -349,6 +349,7 @@ canvas#card{
     b.setAttribute("role", "radio");
     b.setAttribute("aria-checked", i === 0 ? "true" : "false");
     b.setAttribute("aria-label", c.label + " 그림");
+    b.title = (c.sub ? c.label + " — " + c.sub : c.label);
     b.dataset.id = c.id;
     var im = new Image();
     im.src = c.src;
