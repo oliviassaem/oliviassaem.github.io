@@ -693,15 +693,6 @@ footer{
   .stats dt{ font-size:23px; }
   .hero-actions .btn{ flex:1 1 auto; }
 
-  .quicknav{ padding:6px 0 26px; }
-  .quicknav .qn-title{ font-size:13.5px; margin-bottom:12px; }
-  .qn-grid{ grid-template-columns:repeat(2,1fr); gap:10px; }
-  .qn{ min-height:132px; padding:18px 10px 16px; border-radius:18px; gap:7px; }
-  .qn .qn-ic{ font-size:30px; }
-  .qn b{ font-size:17px; }
-  .qn .qn-sub{ font-size:11.5px; }
-  .qn-badge{ top:-9px; right:10px; font-size:10.5px; padding:4px 10px; }
-
   .author{ padding:30px 0 10px; }
   .author-grid{ padding:24px 20px; }
   .halls{ padding:34px 0 6px; }
@@ -796,6 +787,16 @@ footer{
   position:absolute; top:-11px; right:14px; padding:5px 12px; border-radius:999px;
   background:var(--coral); color:#fff; font-size:11.5px; font-weight:800; letter-spacing:.1em;
   box-shadow:0 6px 14px rgba(217,107,67,.34);
+}
+@media (max-width:760px){
+  .quicknav{ padding:6px 0 26px; }
+  .quicknav .qn-title{ font-size:13.5px; margin-bottom:12px; }
+  .qn-grid{ grid-template-columns:repeat(2,1fr); gap:10px; }
+  .qn{ min-height:134px; padding:18px 10px 16px; border-radius:18px; gap:7px; }
+  .qn .qn-ic{ font-size:30px; }
+  .qn b{ font-size:17px; }
+  .qn .qn-sub{ font-size:11.5px; }
+  .qn-badge{ top:-9px; right:10px; font-size:10.5px; padding:4px 10px; }
 }
 
 /* ---------- ⛪ 엠마오 · 동행의 작은 경당 바로가기 ---------- */
