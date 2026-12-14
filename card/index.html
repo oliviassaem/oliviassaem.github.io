@@ -454,7 +454,7 @@ canvas#card{
     var padX = 62;
     var maxW = iw - padX * 2;
     var regionTop = bandTop + 26;
-    var regionBottom = iy + ih - 72;   // 아래에 출처 한 줄 자리
+    var regionBottom = iy + ih - 104;  // 아래에 보내는 사람·출처 자리
     var regionH = regionBottom - regionTop;
 
     var sizes = [58, 54, 50, 46, 42, 38, 34];
@@ -508,14 +508,14 @@ canvas#card{
       ctx.font = "400 30px " + FONT;
       ctx.fillStyle = "#6B4A2E";
       ctx.textAlign = "right";
-      ctx.fillText("— " + from, W - IN - 40, y + 16);
+      ctx.fillText("— " + from, W - IN - 40, y + 18);
       ctx.textAlign = "center";
     }
 
     // ⑥ 출처
     ctx.font = "400 19px " + FONT;
     ctx.fillStyle = "rgba(78,47,27,.55)";
-    ctx.fillText("올리비아의 스튜디오 · oliviassaem.github.io/card", W / 2, iy + ih - 24);
+    ctx.fillText("올리비아의 스튜디오 · oliviassaem.github.io/card", W / 2, iy + ih - 32);
 
     countEl.textContent = msgEl.value.length;
   }
@@ -586,18 +586,22 @@ canvas#card{
       if (!blob){ statusEl.textContent = "이 브라우저에서는 바로 보내기가 어려워요. ‘그림 카드로 저장하기’를 눌러 주세요."; return; }
       var file = new File([blob], fileName(), { type:"image/png" });
       var text = msgEl.value.trim() || "올리비아의 스튜디오에서 만든 그림 카드예요.";
-      if (navigator.canShare && navigator.canShare({ files:[file] }) && navigator.share){
+      var phone = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      if (phone && navigator.canShare && navigator.share && navigator.canShare({ files:[file] })){
         navigator.share({ files:[file], title:"💌 안부 그림 카드", text:text })
           .then(function(){ statusEl.textContent = "공유 창을 열었어요. 카톡을 골라 보내 주세요."; })
           .catch(function(err){
-            if (err && err.name === "AbortError") return;
+            if (err && err.name === "AbortError"){
+              statusEl.textContent = "보내기를 멈추셨어요. ‘그림 카드로 저장하기’로 사진첩에 저장한 뒤 카톡에 보내실 수 있어요.";
+              return;
+            }
             download(blob);
             statusEl.textContent = "그림을 저장했어요. 카톡에서 사진첩의 그림을 골라 보내 주세요.";
           });
       } else {
         download(blob);
         var done = function(){
-          statusEl.textContent = "휴대폰에서는 카톡을 바로 열 수 없어 그림을 저장했어요. 카톡에서 사진첩의 그림을 골라 보내 주세요.";
+          statusEl.textContent = "그림을 사진첩에 저장했어요. 카톡에서 사진첩의 그림을 골라 보내 주세요.";
         };
         if (navigator.clipboard && navigator.clipboard.writeText){
           navigator.clipboard.writeText("https://oliviassaem.github.io/card/").then(function(){
