@@ -376,21 +376,30 @@ canvas#card{
     img.src = c.src;
   });
 
-  /* ---------- 글자 줄바꿈 ---------- */
+  /* ---------- 글자 줄바꿈 (단어 단위로 끊고, 한 단어가 길면 글자 단위) ---------- */
   function wrapLines(text, maxW){
     var out = [];
     var paras = String(text).split("\n");
     for (var p = 0; p < paras.length; p++){
-      var s = paras[p].trim();
+      var s = paras[p].replace(/\s+/g, " ").trim();
       if (!s){ continue; }
+      var words = s.split(" ");
       var line = "";
-      for (var i = 0; i < s.length; i++){
-        var ch = s.charAt(i);
-        if (ctx.measureText(line + ch).width > maxW && line){
-          out.push(line);
-          line = ch;
+      for (var i = 0; i < words.length; i++){
+        var w = words[i];
+        var cand = line ? line + " " + w : w;
+        if (ctx.measureText(cand).width <= maxW){ line = cand; continue; }
+        if (line){ out.push(line); line = ""; }
+        if (ctx.measureText(w).width > maxW){
+          var cur = "";
+          for (var k = 0; k < w.length; k++){
+            var ch = w.charAt(k);
+            if (cur && ctx.measureText(cur + ch).width > maxW){ out.push(cur); cur = ch; }
+            else cur += ch;
+          }
+          line = cur;
         } else {
-          line += ch;
+          line = w;
         }
       }
       if (line) out.push(line);
