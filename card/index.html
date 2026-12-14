@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💌 큰 글씨 안부·새해 그림 카드 만들기 · 올리비아의 스튜디오</title>
+<meta name="description" content="올리비아의 스튜디오 그림으로 큰 글씨 안부·새해 카드를 무료로 만들어 보세요. 그림 고르고, 덕담 단추 한 번 누르고, 카톡으로 바로 보내면 됩니다. 가입·로그인 없이 1분이면 충분합니다.">
+<meta name="author" content="이용란 바울라 (올리비아)">
+<meta name="theme-color" content="#FAF6EE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="💌 큰 글씨 안부·새해 그림 카드 만들기">
+<meta property="og:description" content="올리비아의 그림으로 큰 글씨 안부 카드를 무료로. 가입 없이 1분이면 카톡으로 보낼 수 있어요.">
+<meta property="og:image" content="https://oliviassaem.github.io/card/images/nativity.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAF6EE'/%3E%3Ctext x='32' y='46' font-size='34' text-anchor='middle'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF6EE; --cream-2:#FFFCF6; --cream-3:#F4EDE0;
+  --ink:#110B07; --ink-2:#3B2E23; --ink-3:#6C5A47;
+  --gold:#C8A25A; --gold-deep:#9A7B45; --gold-soft:#EBDCBE;
+  --brown:#4E2F1B; --coral:#D96B43; --coral-2:#C0562F;
+  --line:rgba(17,11,7,.10); --line-gold:rgba(200,162,90,.45);
+  --shadow-sm:0 6px 18px rgba(74,52,22,.07);
+  --shadow-md:0 14px 38px rgba(74,52,22,.12);
+  --serif:'Gowun Batang','MaruBuri','KoPub Batang','Nanum Myeongjo',serif;
+  --sans:'Nanum Gothic','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:var(--sans); font-size:18px; line-height:1.75;
+  -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(58% 42% at 84% 0%, rgba(200,162,90,.16), transparent 70%),
+             radial-gradient(50% 36% at 6% 8%, rgba(217,107,67,.08), transparent 70%);
+}
+a{ color:inherit; }
+.wrap{ position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:0 18px; }
+
+/* ---------- 머리말 ---------- */
+.chead{ position:relative; z-index:1; padding:26px 0 10px; text-align:center; }
+.back{
+  display:inline-flex; align-items:center; gap:7px;
+  padding:9px 16px; border-radius:999px; border:1px solid var(--line-gold);
+  background:var(--cream-2); color:var(--ink-2);
+  font-size:14px; font-weight:700; text-decoration:none; box-shadow:var(--shadow-sm);
+}
+.back:hover{ background:#fff; border-color:var(--gold); }
+.chead h1{
+  font-family:var(--sans); font-weight:800;
+  font-size:clamp(25px,5.4vw,40px); line-height:1.34; letter-spacing:-.025em;
+  margin:18px auto 12px; max-width:16em; word-break:keep-all; color:var(--ink);
+}
+.chead .sub{
+  margin:0 auto; font-family:var(--serif); font-weight:700;
+  font-size:clamp(16px,3.6vw,20px); color:var(--gold-deep); word-break:keep-all;
+}
+.chead .note{
+  margin:12px auto 0; max-width:30em; font-size:15px; line-height:1.7;
+  color:var(--ink-3); word-break:keep-all;
+}
+
+/* ---------- 본문 2단 ---------- */
+.tool{
+  position:relative; z-index:1;
+  max-width:1120px; margin:0 auto; padding:24px 18px 40px;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(330px,420px);
+  gap:34px; align-items:start;
+}
+.steps{ display:grid; gap:20px; min-width:0; }
+
+.step{
+  background:var(--cream-2); border:1px solid var(--line-gold);
+  border-radius:22px; padding:24px 24px 26px; box-shadow:var(--shadow-sm);
+}
+.step h2{
+  display:flex; align-items:center; gap:12px;
+  margin:0 0 6px; font-family:var(--sans); font-weight:800;
+  font-size:22px; letter-spacing:-.02em; color:var(--ink);
+}
+.step h2 .num{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:38px; height:38px; border-radius:50%; flex:0 0 auto;
+  background:linear-gradient(150deg,#FFF3DC,#F2D9A9);
+  border:1px solid rgba(200,162,90,.6);
+  color:#6B4A1E; font-size:19px; font-weight:800;
+}
+.step .hint{ margin:0 0 16px; font-size:15.5px; color:var(--ink-3); line-height:1.7; word-break:keep-all; }
+
+/* 그림 6종 */
+.pics{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.pic{
+  position:relative; display:block; padding:0; cursor:pointer;
+  background:var(--cream-3); border:3px solid transparent; border-radius:16px;
+  overflow:hidden; box-shadow:var(--shadow-sm); transition:transform .16s, border-color .16s, box-shadow .16s;
+}
+.pic img{ display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
+.pic span{
+  position:absolute; left:0; right:0; bottom:0;
+  padding:20px 6px 7px; text-align:center;
+  font-size:13.5px; font-weight:800; color:#FFFCF6; letter-spacing:-.01em;
+  background:linear-gradient(180deg, rgba(20,12,4,0) 0%, rgba(20,12,4,.62) 70%);
+}
+.pic:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); }
+.pic[aria-checked="true"]{ border-color:var(--coral); box-shadow:0 0 0 3px rgba(217,107,67,.20), var(--shadow-md); }
+.pic[aria-checked="true"]::after{
+  content:"✓ 고름"; position:absolute; top:8px; right:8px;
+  padding:4px 9px; border-radius:999px; background:var(--coral); color:#fff;
+  font-size:12.5px; font-weight:800; box-shadow:0 4px 10px rgba(0,0,0,.18);
+}
+.pic:focus-visible{ outline:3px solid var(--gold-deep); outline-offset:2px; }
+
+/* 덕담 단추 */
+.wishes{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0 0 20px; }
+.wish{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:56px; padding:12px 10px; cursor:pointer;
+  border:2px solid rgba(200,162,90,.55); border-radius:14px;
+  background:linear-gradient(150deg,#FFFAF0,#FBEFD8);
+  color:var(--ink); font-family:var(--sans); font-size:17px; font-weight:800;
+  letter-spacing:-.01em; transition:transform .14s, background .14s, border-color .14s;
+}
+.wish:hover{ transform:translateY(-2px); background:#FFF3DC; border-color:var(--gold); }
+.wish:active{ transform:translateY(0) scale(.99); }
+.wish:focus-visible{ outline:3px solid var(--gold-deep); outline-offset:2px; }
+
+/* 입력칸 */
+.field{ display:block; margin:0 0 16px; }
+.field > b{ display:block; font-size:16.5px; font-weight:800; color:var(--ink); margin-bottom:8px; }
+.field > b em{ font-style:normal; font-weight:700; font-size:13.5px; color:var(--ink-3); margin-left:4px; }
+.field input, .field textarea{
+  display:block; width:100%; padding:15px 16px;
+  font-family:var(--sans); font-size:19px; line-height:1.6; font-weight:700; color:var(--ink);
+  background:#fff; border:2px solid rgba(17,11,7,.14); border-radius:14px;
+  transition:border-color .15s, box-shadow .15s; resize:vertical;
+}
+.field input::placeholder, .field textarea::placeholder{ color:#9C8B79; font-weight:400; }
+.field input:focus, .field textarea:focus{
+  outline:none; border-color:var(--gold); box-shadow:0 0 0 4px rgba(200,162,90,.22);
+}
+.field textarea{ min-height:150px; }
+.row-actions{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:4px; }
+.mini{
+  min-height:44px; padding:9px 16px; cursor:pointer;
+  border:1px solid var(--line-gold); border-radius:999px; background:transparent;
+  color:var(--ink-2); font-family:var(--sans); font-size:14.5px; font-weight:800;
+}
+.mini:hover{ background:rgba(200,162,90,.12); }
+.count{ font-size:13.5px; font-weight:700; color:var(--ink-3); }
+
+/* ---------- 미리보기 · 저장 ---------- */
+.preview-col{ position:sticky; top:16px; display:grid; gap:14px; min-width:0; }
+.pv-label{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.pv-label b{ font-size:15.5px; font-weight:800; color:var(--gold-deep); letter-spacing:.02em; }
+.pv-label span{ font-size:12.5px; font-weight:700; color:var(--ink-3); }
+.card-hold{
+  position:relative; padding:0; background:transparent; border-radius:20px;
+  filter:drop-shadow(0 18px 40px rgba(74,52,22,.22));
+}
+canvas#card{
+  display:block; width:100%; height:auto; border-radius:6px; background:var(--cream);
+}
+.save{ display:grid; gap:10px; }
+.save .big{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  min-height:60px; padding:16px 18px; cursor:pointer;
+  border:0; border-radius:16px; font-family:var(--sans); font-size:19px; font-weight:800;
+  letter-spacing:-.01em; transition:transform .15s, box-shadow .15s, background .15s;
+}
+.save .big:active{ transform:scale(.99); }
+.save .primary{ background:var(--coral); color:#fff; box-shadow:0 10px 24px rgba(217,107,67,.30); }
+.save .primary:hover{ background:var(--coral-2); transform:translateY(-2px); }
+.save .secondary{ background:#F6E7C8; color:#4E2F1B; border:2px solid rgba(200,162,90,.6); }
+.save .secondary:hover{ background:#F1DDB4; transform:translateY(-2px); }
+.status{
+  margin:2px 0 0; min-height:1.5em; text-align:center;
+  font-size:14.5px; font-weight:700; line-height:1.6; color:var(--gold-deep); word-break:keep-all;
+}
+.tip{
+  margin:0; padding:12px 14px; border-radius:14px; background:rgba(200,162,90,.12);
+  font-size:13.5px; line-height:1.65; color:var(--ink-2); word-break:keep-all;
+}
+.tip b{ color:var(--ink); }
+
+/* ---------- 꼬리 ---------- */
+.cfoot{ position:relative; z-index:1; padding:6px 18px 54px; text-align:center; }
+.golink{
+  display:inline-flex; align-items:center; gap:8px; padding:13px 22px;
+  border-radius:999px; border:1px solid var(--line-gold); background:var(--cream-2);
+  font-size:15.5px; font-weight:800; color:var(--ink-2); text-decoration:none;
+  box-shadow:var(--shadow-sm);
+}
+.golink:hover{ background:#fff; border-color:var(--gold); }
+.copy{ margin:22px 0 0; font-size:12.5px; line-height:1.7; color:#8E7B66; }
+
+@media (max-width:900px){
+  .tool{ grid-template-columns:1fr; gap:22px; padding-top:18px; }
+  .preview-col{ position:static; }
+  .pic span{ font-size:12.5px; }
+}
+@media (max-width:560px){
+  body{ font-size:17.5px; }
+  .chead{ padding:18px 0 6px; }
+  .chead h1{ font-size:25px; margin-top:14px; }
+  .chead .note{ font-size:14px; }
+  .tool{ padding:16px 14px 32px; }
+  .step{ padding:19px 16px 22px; border-radius:18px; }
+  .step h2{ font-size:20px; }
+  .pics{ gap:9px; }
+  .pic span{ font-size:11.5px; padding:18px 4px 6px; }
+  .wishes{ gap:8px; }
+  .wish{ font-size:16px; min-height:56px; padding:10px 6px; }
+  .field input, .field textarea{ font-size:18px; padding:14px; }
+  .save .big{ font-size:18px; min-height:58px; }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ transition:none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="chead">
+  <div class="wrap">
+    <a class="back" href="../index.html">← 올리비아의 스튜디오</a>
+    <h1>💌 큰 글씨 안부·새해 그림 카드 만들기</h1>
+    <p class="sub">올리비아의 스튜디오에서 무료로 만들어 드려요</p>
+    <p class="note">가입도 로그인도 없이, 그림 고르고 글씨만 적으면 1분 만에 완성 — 카톡·문자·블로그 어디에나 보낼 수 있어요.</p>
+  </div>
+</header>
+
+<main class="tool">
+  <div class="steps">
+
+    <section class="step" aria-labelledby="s1">
+      <h2 id="s1"><span class="num" aria-hidden="true">1</span> 그림 고르기</h2>
+      <p class="hint">마음에 드는 그림을 눌러 주세요. (6장)</p>
+      <div class="pics" id="pics" role="radiogroup" aria-label="카드에 넣을 그림 고르기"></div>
+    </section>
+
+    <section class="step" aria-labelledby="s2">
+      <h2 id="s2"><span class="num" aria-hidden="true">2</span> 큰 글씨로 적기</h2>
+      <p class="hint">아래 덕담 단추를 누르면 다정한 문구가 저절로 채워집니다. 그대로 보내셔도 되고, 고치셔도 됩니다.</p>
+      <div class="wishes" id="wishes">
+        <button class="wish" type="button" data-wish="newyear">🎍 새해 인사</button>
+        <button class="wish" type="button" data-wish="xmas">🎄 성탄 축하</button>
+        <button class="wish" type="button" data-wish="thanks">💛 감사 안부</button>
+        <button class="wish" type="button" data-wish="health">🌿 건강 기원</button>
+      </div>
+
+      <label class="field" for="to">
+        <b>받는 분 <em>(선택)</em></b>
+        <input id="to" type="text" maxlength="24" autocomplete="off" placeholder="예: 사랑하는 언니께">
+      </label>
+
+      <label class="field" for="msg">
+        <b>전하고 싶은 말씀 <em>(2~4줄)</em></b>
+        <textarea id="msg" maxlength="200" placeholder="예: 새해 복 많이 받으세요. 온 집안에 웃음꽃이 피고 하는 일마다 복되시기를 바랍니다."></textarea>
+      </label>
+
+      <label class="field" for="from">
+        <b>보내는 사람 <em>(선택)</em></b>
+        <input id="from" type="text" maxlength="24" autocomplete="off" placeholder="예: 올리비아 드림">
+      </label>
+
+      <div class="row-actions">
+        <button class="mini" id="clearBtn" type="button">🧹 글씨 지우기</button>
+        <span class="count"><span id="msgCount">0</span> / 200자</span>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="s3">
+      <h2 id="s3"><span class="num" aria-hidden="true">3</span> 미리 보기 &amp; 저장</h2>
+      <p class="hint">적으신 그대로 카드가 만들어집니다. 아래 <b>그림 카드로 저장하기</b>를 누르면 사진첩에 큰 그림(PNG)으로 저장돼요.</p>
+      <p class="tip">📱 휴대폰에서는 <b>카톡·지인에게 바로 보내기</b>를 누르면 카톡을 고를 수 있는 공유 창이 열립니다. 컴퓨터에서는 저장한 그림 파일을 카톡에 끌어다 놓으면 됩니다.</p>
+    </section>
+
+  </div>
+
+  <aside class="preview-col" aria-label="카드 미리 보기와 저장">
+    <div class="pv-label"><b>지금 만드는 카드</b><span>실시간 미리 보기</span></div>
+    <div class="card-hold">
+      <canvas id="card" width="1080" height="1350" role="img" aria-label="만들고 있는 안부 그림 카드 미리 보기"></canvas>
+    </div>
+    <div class="save">
+      <button class="big primary" id="saveBtn" type="button">📥 그림 카드로 저장하기</button>
+      <button class="big secondary" id="shareBtn" type="button">📤 카톡·지인에게 바로 보내기</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+</main>
+
+<footer class="cfoot">
+  <div class="wrap">
+    <a class="golink" href="../index.html">📚 올리비아의 스튜디오 구경하기 →</a>
+    <p class="copy">그림과 글 © 이용란 바울라(올리비아) · 이 카드는 개인 안부 인사에 자유롭게 쓰실 수 있어요.<br>올리비아의 스튜디오 · oliviassaem.github.io/card</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var CARDS = [
+    { id:"nativity",      label:"성탄의 밤",   src:"images/nativity.jpg" },
+    { id:"newyear_sky",   label:"새해의 하늘", src:"images/newyear_sky.jpg" },
+    { id:"spring_blossom",label:"봄의 안부",   src:"images/spring_blossom.jpg" },
+    { id:"mary_joy",      label:"성모 · 기쁨", src:"images/mary_joy.jpg" },
+    { id:"mary_peace",    label:"성모 · 평안", src:"images/mary_peace.jpg" },
+    { id:"couple_bridge", label:"은발 부부",   src:"images/couple_bridge.jpg" }
+  ];
+
+  var WISHES = {
+    newyear: "새해 복 많이 받으세요.\n온 집안에 웃음꽃이 피고\n하는 일마다 복되시기를 바랍니다.",
+    xmas:    "성탄의 기쁨이 가득하기를 바랍니다.\n아기 예수님의 따뜻한 사랑이\n늘 함께하시기를 기도합니다.",
+    thanks:  "늘 마음 써 주셔서 고맙습니다.\n덕분에 제 하루가 참 든든합니다.\n고마운 마음을 이렇게 전합니다.",
+    health:  "요즘 어떻게 지내시는지요.\n무리하지 마시고 건강 잘 챙기세요.\n하루하루 평안하시기를 바랍니다."
+  };
+
+  var W = 1080, H = 1350;
+  var IN = 48;                 // 사진 안쪽 여백
+  var BAND_RATIO = 0.37;       // 사진 아래 크림 띠 높이 비율
+  var FONT = '"Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var CREAM = "#FAF6EE", DARK = "#4E2F1B", GOLD = "#C8A25A", INK = "#1A0F07";
+
+  var cv = document.getElementById("card");
+  var ctx = cv.getContext("2d");
+  var statusEl = document.getElementById("status");
+  var msgEl = document.getElementById("msg");
+  var toEl = document.getElementById("to");
+  var fromEl = document.getElementById("from");
+  var countEl = document.getElementById("msgCount");
+
+  var images = {};
+  var picked = CARDS[0].id;
+
+  /* ---------- 그림 단추 만들기 ---------- */
+  var picsBox = document.getElementById("pics");
+  CARDS.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "pic";
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-checked", i === 0 ? "true" : "false");
+    b.setAttribute("aria-label", c.label + " 그림");
+    b.dataset.id = c.id;
+    var im = new Image();
+    im.src = c.src;
+    im.alt = "";
+    im.loading = i < 3 ? "eager" : "lazy";
+    var nm = document.createElement("span");
+    nm.textContent = c.label;
+    b.appendChild(im);
+    b.appendChild(nm);
+    b.addEventListener("click", function(){
+      picked = c.id;
+      Array.prototype.forEach.call(picsBox.children, function(el){
+        el.setAttribute("aria-checked", el === b ? "true" : "false");
+      });
+      draw();
+      statusEl.textContent = "";
+    });
+    picsBox.appendChild(b);
+  });
+
+  /* ---------- 그림 미리 불러오기 (캔버스용, 같은 출처) ---------- */
+  CARDS.forEach(function(c){
+    var img = new Image();
+    img.onload = function(){ images[c.id] = img; draw(); };
+    img.onerror = function(){ images[c.id] = null; };
+    img.src = c.src;
+  });
+
+  /* ---------- 글자 줄바꿈 ---------- */
+  function wrapLines(text, maxW){
+    var out = [];
+    var paras = String(text).split("\n");
+    for (var p = 0; p < paras.length; p++){
+      var s = paras[p].trim();
+      if (!s){ continue; }
+      var line = "";
+      for (var i = 0; i < s.length; i++){
+        var ch = s.charAt(i);
+        if (ctx.measureText(line + ch).width > maxW && line){
+          out.push(line);
+          line = ch;
+        } else {
+          line += ch;
+        }
+      }
+      if (line) out.push(line);
+    }
+    return out;
+  }
+
+  function drawCover(img, x, y, w, h){
+    var sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+    if (!sw || !sh) return;
+    var s = Math.max(w / sw, h / sh);
+    var dw = sw * s, dh = sh * s;
+    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  }
+
+  /* ---------- 카드 그리기 ---------- */
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+
+    // ① 바탕
+    ctx.fillStyle = CREAM;
+    ctx.fillRect(0, 0, W, H);
+
+    // ② 바깥 진갈색 테두리 + 안쪽 금빛 테두리
+    ctx.strokeStyle = DARK;
+    ctx.lineWidth = 20;
+    ctx.strokeRect(10, 10, W - 20, H - 20);
+    ctx.strokeStyle = GOLD;
+    ctx.lineWidth = 6;
+    ctx.strokeRect(32, 32, W - 64, H - 64);
+
+    var ix = IN, iy = IN, iw = W - IN * 2, ih = H - IN * 2;
+
+    // ③ 그림
+    var img = images[picked];
+    if (img){
+      drawCover(img, ix, iy, iw, ih);
+    } else {
+      ctx.fillStyle = "#EFE4CE";
+      ctx.fillRect(ix, iy, iw, ih);
+    }
+
+    // ④ 크림 띠 (사진 위에 얹혀 글씨 자리를 만든다)
+    var bandH = Math.round(ih * BAND_RATIO);
+    var bandTop = iy + ih - bandH;
+    var fadeH = 96;
+    var g = ctx.createLinearGradient(0, bandTop - fadeH, 0, bandTop + 40);
+    g.addColorStop(0, "rgba(250,246,238,0)");
+    g.addColorStop(0.65, "rgba(250,246,238,.86)");
+    g.addColorStop(1, "rgba(250,246,238,.97)");
+    ctx.fillStyle = g;
+    ctx.fillRect(ix, bandTop - fadeH, iw, fadeH + 40);
+    ctx.fillStyle = "rgba(250,246,238,.97)";
+    ctx.fillRect(ix, bandTop + 40, iw, ih - bandH - 40);
+
+    // ⑤ 글씨 배치
+    var to = toEl.value.trim();
+    var from = fromEl.value.trim();
+    var msg = msgEl.value.trim();
+
+    var padX = 62;
+    var maxW = iw - padX * 2;
+    var regionTop = bandTop + 26;
+    var regionBottom = iy + ih - 72;   // 아래에 출처 한 줄 자리
+    var regionH = regionBottom - regionTop;
+
+    var sizes = [58, 54, 50, 46, 42, 38, 34];
+    var chosen = null;
+    for (var s = 0; s < sizes.length; s++){
+      var size = sizes[s], lh = Math.round(size * 1.44);
+      ctx.font = "800 " + size + "px " + FONT;
+      var lines = wrapLines(msg || "전하고 싶은 말씀을 적어 주세요", maxW);
+      var h = 0;
+      if (to) h += 34 + 18;
+      h += 22;
+      h += lines.length * lh + 16;
+      if (from) h += 32;
+      chosen = { size:size, lh:lh, lines:lines, h:h };
+      if (h <= regionH) break;
+    }
+    // 넘치면 마지막 줄 정리
+    var maxLines = Math.max(1, Math.floor((regionH - (to ? 52 : 0) - 22 - 16 - (from ? 32 : 0)) / chosen.lh));
+    if (chosen.lines.length > maxLines){
+      chosen.lines = chosen.lines.slice(0, maxLines);
+      var last = chosen.lines[maxLines - 1];
+      chosen.lines[maxLines - 1] = last.replace(/.$/, "…");
+      chosen.h = (to ? 52 : 0) + 22 + chosen.lines.length * chosen.lh + 16 + (from ? 32 : 0);
+    }
+
+    var y = regionTop + Math.max(0, (regionH - chosen.h) / 2);
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    if (to){
+      ctx.font = "400 32px " + FONT;
+      ctx.fillStyle = "#8A5A32";
+      ctx.fillText(to, W / 2, y + 17);
+      y += 34 + 18;
+    }
+
+    ctx.fillStyle = GOLD;
+    ctx.fillRect(W / 2 - 45, y + 8, 90, 3);
+    y += 22;
+
+    ctx.font = "800 " + chosen.size + "px " + FONT;
+    ctx.fillStyle = msg ? INK : "rgba(17,11,7,.38)";
+    for (var i = 0; i < chosen.lines.length; i++){
+      ctx.fillText(chosen.lines[i], W / 2, y + chosen.lh / 2);
+      y += chosen.lh;
+    }
+    y += 16;
+
+    if (from){
+      ctx.font = "400 30px " + FONT;
+      ctx.fillStyle = "#6B4A2E";
+      ctx.textAlign = "right";
+      ctx.fillText("— " + from, W - IN - 40, y + 16);
+      ctx.textAlign = "center";
+    }
+
+    // ⑥ 출처
+    ctx.font = "400 19px " + FONT;
+    ctx.fillStyle = "rgba(78,47,27,.55)";
+    ctx.fillText("올리비아의 스튜디오 · oliviassaem.github.io/card", W / 2, iy + ih - 24);
+
+    countEl.textContent = msgEl.value.length;
+  }
+
+  /* ---------- 입력 반응 ---------- */
+  var raf = 0;
+  function queueDraw(){
+    if (raf) return;
+    raf = requestAnimationFrame(function(){ raf = 0; draw(); });
+  }
+  [toEl, fromEl, msgEl].forEach(function(el){
+    el.addEventListener("input", queueDraw);
+  });
+
+  document.getElementById("wishes").addEventListener("click", function(e){
+    var b = e.target.closest(".wish");
+    if (!b) return;
+    msgEl.value = WISHES[b.dataset.wish] || "";
+    draw();
+    statusEl.textContent = "";
+    msgEl.focus({ preventScroll: true });
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    toEl.value = ""; msgEl.value = ""; fromEl.value = "";
+    draw();
+    statusEl.textContent = "글씨를 지웠어요. 다시 적어 보세요.";
+  });
+
+  /* ---------- 저장 ---------- */
+  function stamp(){
+    var d = new Date();
+    var mm = ("0" + (d.getMonth() + 1)).slice(-2), dd = ("0" + d.getDate()).slice(-2);
+    return "" + d.getFullYear() + mm + dd;
+  }
+  function fileName(){ return "올리비아_그림카드_" + stamp() + ".png"; }
+
+  function toBlob(){
+    return new Promise(function(resolve){
+      if (cv.toBlob) cv.toBlob(function(b){ resolve(b); }, "image/png");
+      else resolve(null);
+    });
+  }
+
+  function download(blob){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fileName();
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+
+  document.getElementById("saveBtn").addEventListener("click", function(){
+    draw();
+    toBlob().then(function(blob){
+      if (!blob){ statusEl.textContent = "이 브라우저에서는 저장이 어려워요. 화면을 길게 눌러 저장해 주세요."; return; }
+      download(blob);
+      statusEl.textContent = "그림 카드를 저장했어요. 사진첩에서 카톡으로 보내 보세요.";
+    });
+  });
+
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    draw();
+    toBlob().then(function(blob){
+      if (!blob){ statusEl.textContent = "이 브라우저에서는 바로 보내기가 어려워요. ‘그림 카드로 저장하기’를 눌러 주세요."; return; }
+      var file = new File([blob], fileName(), { type:"image/png" });
+      var text = msgEl.value.trim() || "올리비아의 스튜디오에서 만든 그림 카드예요.";
+      if (navigator.canShare && navigator.canShare({ files:[file] }) && navigator.share){
+        navigator.share({ files:[file], title:"💌 안부 그림 카드", text:text })
+          .then(function(){ statusEl.textContent = "공유 창을 열었어요. 카톡을 골라 보내 주세요."; })
+          .catch(function(err){
+            if (err && err.name === "AbortError") return;
+            download(blob);
+            statusEl.textContent = "그림을 저장했어요. 카톡에서 사진첩의 그림을 골라 보내 주세요.";
+          });
+      } else {
+        download(blob);
+        var done = function(){
+          statusEl.textContent = "휴대폰에서는 카톡을 바로 열 수 없어 그림을 저장했어요. 카톡에서 사진첩의 그림을 골라 보내 주세요.";
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText("https://oliviassaem.github.io/card/").then(function(){
+            statusEl.textContent = "그림을 저장하고 카드 주소도 복사했어요. 카톡에 붙여 넣어 함께 보내 보세요.";
+          }).catch(done);
+        } else done();
+      }
+    });
+  });
+
+  /* ---------- 시작 ---------- */
+  msgEl.value = WISHES.xmas;
+  if (document.fonts && document.fonts.load){
+    Promise.all([
+      document.fonts.load('800 58px "Nanum Gothic"'),
+      document.fonts.load('400 32px "Nanum Gothic"'),
+      document.fonts.load('400 30px "Nanum Gothic"'),
+      document.fonts.load('400 19px "Nanum Gothic"')
+    ]).then(function(){ draw(); }).catch(function(){ draw(); });
+  }
+  draw();
+  setTimeout(draw, 600);
+})();
+</script>
+</body>
+</html>
