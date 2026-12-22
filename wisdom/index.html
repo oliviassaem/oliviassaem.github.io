@@ -105,7 +105,7 @@
   }
 
   /* ---------- 머리 ---------- */
-  .head{text-align:center;padding:0 2px 12px;}
+  .head{text-align:center;padding:0 2px 8px;}
   .masthead{
     display:grid;
     grid-template-columns:1fr auto 1fr;
@@ -151,6 +151,39 @@
     word-break:keep-all;
   }
 
+  /* ---------- 연속 일수 배지 ---------- */
+  .streak-wrap{display:flex;justify-content:center;margin:8px auto 10px;min-width:0;}
+  .streak{
+    display:inline-flex;align-items:center;gap:9px;
+    max-width:100%;
+    min-height:46px;
+    padding:8px 18px 8px 14px;
+    border-radius:999px;
+    background:linear-gradient(180deg,#FFFDF4 0%,#F6EDD6 100%);
+    border:1.3px solid rgba(160,128,62,.66);
+    box-shadow:inset 0 0 0 1px rgba(255,250,232,.85),0 8px 16px -12px rgba(52,46,22,.5);
+    color:#3B3720;
+    font-family:'Hahmlet','Pretendard',serif;
+    font-weight:700;
+    font-size:16px;
+    line-height:1.3;
+  }
+  .streak-ic{width:21px;height:21px;flex:0 0 auto;display:block;}
+  .streak-text{display:flex;flex-direction:column;align-items:flex-start;min-width:0;text-align:left;}
+  .streak-main{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;}
+  .streak-n{font-family:'Bodoni Moda','Pretendard',serif;font-size:21px;font-weight:600;color:#8A5E1C;line-height:1;}
+  .streak-sub{font-family:'Pretendard',sans-serif;font-weight:600;font-size:13px;line-height:1.4;color:#5B5644;word-break:keep-all;}
+  .streak.is-today{
+    background:linear-gradient(180deg,#615B39 0%,#474226 100%);
+    border-color:#3E3A22;
+    color:#FBF7E8;
+    box-shadow:inset 0 0 0 1px rgba(233,214,164,.32),0 8px 16px -12px rgba(52,46,22,.55);
+  }
+  .streak.is-today .streak-n{color:#F3D99B;}
+  .streak.is-today .streak-sub{color:#EDE3C6;}
+  .streak.pop{animation:streakPop .6s cubic-bezier(.2,.8,.3,1);}
+  @keyframes streakPop{0%{transform:scale(.9);}55%{transform:scale(1.08);}100%{transform:scale(1);}}
+
   /* ---------- 탭 (시대 탭처럼 밑줄) ---------- */
   .tabs{
     display:flex;
@@ -188,13 +221,13 @@
     border-bottom-color:var(--olive);
   }
   .tab:active{color:#2A2614;}
-  .tab:focus-visible,.chip:focus-visible,.act:focus-visible,.draw-btn:focus-visible,.blog-link:focus-visible,.saved-remove:focus-visible,.sheet-close:focus-visible{
+  .tab:focus-visible,.chip:focus-visible,.act:focus-visible,.draw-btn:focus-visible,.saved-remove:focus-visible,.sheet-close:focus-visible{
     outline:3px solid var(--focus);
     outline-offset:2px;
   }
 
   /* ---------- 주제 필터 칩 ---------- */
-  .chips-box{min-width:0;max-width:100%;margin:4px 0 12px;}
+  .chips-box{min-width:0;max-width:100%;margin:2px 0 10px;}
   .chips{
     display:flex;
     gap:8px;
@@ -232,8 +265,26 @@
   .panel{min-width:0;}
   .panel[hidden]{display:none;}
 
-  /* ---------- 지혜 카드 = 이중 액자 + 매트 보드 ---------- */
-  .stage{perspective:1100px;min-width:0;}
+  /* ---------- 지혜 카드 = 이중 액자 + 매트 보드 · 3D 뒤집기 ---------- */
+  .stage{perspective:1500px;min-width:0;}
+  .flip{position:relative;min-width:0;}
+  .flip-inner{
+    display:grid;
+    transform-style:preserve-3d;
+    transition:transform .82s cubic-bezier(.22,.72,.24,1);
+    will-change:transform;
+  }
+  .flip.is-revealed .flip-inner{transform:rotateY(180deg);}
+  .flip.no-anim .flip-inner{transition:none;}
+  .face{
+    grid-area:1/1;
+    min-width:0;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+  }
+  .face-front{transform:rotateY(180deg);}
+  .flip:not(.is-revealed) .face-front{pointer-events:none;}
+  .flip.is-revealed .face-back{pointer-events:none;}
   .card{
     position:relative;
     display:block;
@@ -245,8 +296,6 @@
       0 6px 16px -8px rgba(52,46,22,.28),
       inset 0 1px 0 rgba(255,248,220,.35);
     cursor:pointer;
-    transform-style:preserve-3d;
-    will-change:transform,opacity;
     -webkit-tap-highlight-color:transparent;
   }
   /* 안쪽 금빛 필레트(이중 프레임) — 장식이며 클릭을 가로채지 않는다 */
@@ -272,6 +321,97 @@
       inset 0 0 0 1px rgba(86,80,51,.22),
       inset 0 3px 8px rgba(70,60,30,.12),
       inset 0 -1px 0 rgba(255,255,255,.7);
+  }
+
+  /* ---------- 카드 뒷면 = 미술관 봉투 (뒤집기 전 화면) ---------- */
+  .mat.mat--back{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:392px;
+    padding:26px 22px 22px;
+    border-radius:16px;
+    background:
+      repeating-linear-gradient(45deg, rgba(160,140,90,.075) 0 1.5px, transparent 1.5px 15px),
+      repeating-linear-gradient(-45deg, rgba(160,140,90,.075) 0 1.5px, transparent 1.5px 15px),
+      linear-gradient(180deg,#FDFBF2 0%,#F8F4E6 58%,#F4EFDD 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(86,80,51,.22),
+      inset 0 3px 8px rgba(70,60,30,.12),
+      inset 0 -1px 0 rgba(255,255,255,.7);
+    overflow:hidden;
+    text-align:center;
+  }
+  .mat--back::before{
+    content:"";
+    position:absolute;
+    inset:11px;
+    border-radius:11px;
+    border:1px solid rgba(160,128,62,.5);
+    pointer-events:none;
+  }
+  .mat--back::after{
+    content:"";
+    position:absolute;
+    inset:15px;
+    border-radius:8px;
+    border:1px solid rgba(86,80,51,.2);
+    pointer-events:none;
+  }
+  .back-flap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .back-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;min-width:0;}
+  .back-oval{
+    width:104px;height:130px;padding:4px;border-radius:50%;
+    background:linear-gradient(150deg,#E6CB8C 0%,#8F7C4C 26%,#565033 54%,#BCA268 78%,#6C5D38 100%);
+    box-shadow:0 10px 18px -10px rgba(60,50,20,.55),0 1px 3px rgba(60,50,20,.25);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .back-oval::after{
+    content:"";position:absolute;inset:2px;border-radius:50%;
+    border:1px solid rgba(246,231,186,.7);
+    box-shadow:inset 0 0 12px rgba(46,40,18,.34);
+    pointer-events:none;
+  }
+  .back-oval .seal{width:56px;height:56px;transform:rotate(-4deg);filter:drop-shadow(0 2px 3px rgba(92,32,20,.35));}
+  .back-title{
+    margin:16px 0 0;
+    font-family:'Hahmlet','Pretendard',serif;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:-.01em;
+    color:var(--ink);
+    line-height:1.35;
+  }
+  .back-rule{width:86px;height:1.5px;margin:12px 0;background:linear-gradient(90deg,transparent,rgba(160,128,62,.75),transparent);}
+  .back-hint{
+    margin:0;
+    font-size:15px;
+    font-weight:600;
+    line-height:1.62;
+    color:#514C39;
+    word-break:keep-all;
+  }
+  .back-tap{
+    display:inline-flex;align-items:center;justify-content:center;
+    margin-top:16px;
+    min-height:44px;
+    padding:8px 22px;
+    border-radius:999px;
+    border:1.3px solid rgba(86,80,51,.5);
+    background:rgba(255,253,244,.86);
+    font-family:'Hahmlet','Pretendard',serif;
+    font-size:15.5px;
+    font-weight:700;
+    color:#3B3720;
+    white-space:nowrap;
+    animation:backPulse 2.8s ease-in-out infinite;
+  }
+  @keyframes backPulse{
+    0%,100%{box-shadow:inset 0 0 0 1px rgba(255,250,232,.8),0 0 0 0 rgba(201,169,97,0);}
+    50%{box-shadow:inset 0 0 0 1px rgba(255,250,232,.8),0 0 0 6px rgba(201,169,97,.2);}
   }
 
   /* 타원형 명화 메달리온 */
@@ -450,7 +590,7 @@
     gap:8px;
     width:100%;
     min-height:58px;
-    margin-top:16px;
+    margin-top:12px;
     padding:12px 18px;
     border:0;
     border-radius:999px;
@@ -473,7 +613,7 @@
   .draw-btn:active{transform:translateY(2px) scale(.99);box-shadow:0 4px 12px -8px rgba(59,55,32,.6),inset 0 0 0 1.3px rgba(233,214,164,.34);}
   .draw-btn:active .spark{transform:rotate(28deg) scale(1.15);}
   .hint{
-    margin:10px 0 0;
+    margin:8px 0 0;
     text-align:center;
     font-size:13px;
     color:#5B5644;
@@ -573,8 +713,32 @@
     overflow-wrap:anywhere;
   }
   .saved-src-row .seal{width:28px;height:28px;}
-  .saved-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:10px;border-top:1px solid var(--line);}
+  .saved-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-top:10px;border-top:1px solid var(--line);}
   .saved-acts .act{min-height:44px;font-size:13.5px;}
+  .saved-date{
+    font-family:'Pretendard',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:.01em;
+    color:#5B5644;
+    line-height:1.45;
+  }
+  .act--danger{color:#8A2F22;border-color:rgba(178,58,44,.5);background:rgba(255,251,244,.86);}
+  .act--danger-solid{
+    background:linear-gradient(180deg,#B23A2C 0%,#8E2C21 100%);
+    border-color:#7C251B;
+    color:#FFF6E8;
+    box-shadow:inset 0 0 0 1px rgba(255,220,200,.28);
+  }
+  .saved-acts .act--danger-solid{grid-column:auto;}
+  .saved-confirm{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding-top:10px;border-top:1px solid var(--line);min-width:0;
+  }
+  .saved-confirm[hidden]{display:none;}
+  .saved-confirm p{margin:0;flex:1 1 150px;min-width:0;font-size:14px;font-weight:700;color:#3B3720;line-height:1.45;word-break:keep-all;}
+  .saved-confirm-btns{display:flex;gap:6px;flex:0 0 auto;}
+  .saved-confirm-btns .act{min-width:76px;padding:8px 12px;min-height:44px;font-size:13.5px;}
   .saved-empty{
     display:flex;
     flex-direction:column;
@@ -597,48 +761,12 @@
     font-size:16px;
   }
 
-  /* ---------- 블로그 링크 ---------- */
+  /* ---------- 꼬리말 ---------- */
   .foot{margin-top:24px;text-align:center;}
-  .blog-link{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    min-height:60px;
-    padding:12px 18px;
-    border-radius:16px;
-    background:rgba(253,251,242,.8);
-    border:1.2px solid rgba(86,80,51,.36);
-    box-shadow:inset 0 0 0 3px rgba(253,251,242,.5),0 8px 16px -12px rgba(52,46,22,.3);
-    text-decoration:none;
-    text-align:left;
-    transition:background .16s ease,border-color .16s ease,transform .12s ease;
-  }
-  .blog-link:active{transform:scale(.99);background:var(--mat);}
-  .blog-text{display:flex;flex-direction:column;gap:2px;min-width:0;}
-  .blog-title{
-    font-family:'Hahmlet','Pretendard',serif;
-    font-size:16px;
-    font-weight:700;
-    color:var(--ink);
-    line-height:1.4;
-  }
-  .blog-sub{
-    font-size:13px;
-    color:#565033;
-    font-weight:600;
-    line-height:1.45;
-  }
-  .blog-arrow{
-    flex:0 0 auto;
-    font-size:18px;
-    color:var(--olive);
-    font-weight:700;
-  }
   .foot-note{
-    margin:12px 0 0;
+    margin:0;
     font-size:12.5px;
-    line-height:1.6;
+    line-height:1.65;
     color:#66604A;
     word-break:keep-all;
   }
@@ -780,6 +908,43 @@
     overflow-wrap:anywhere;
   }
 
+  /* ---------- 보관한 지혜 크게 보기 시트 ---------- */
+  #viewSheet{z-index:65;}
+  .view-card{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:420px;
+    max-height:calc(100dvh - 24px);
+    padding:16px 14px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#FDFBF2,#F7F2E2);
+    border-radius:22px;
+    border:1px solid rgba(86,80,51,.28);
+    box-shadow:0 18px 44px -18px rgba(31,25,20,.55),inset 0 0 0 4px rgba(253,251,242,.5);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  .view-head{flex:0 0 auto;text-align:center;margin:0 0 12px;}
+  .view-head h2{
+    margin:0 0 3px;
+    font-family:'Hahmlet','Pretendard',serif;
+    font-size:19px;
+    font-weight:700;
+    line-height:1.4;
+    color:var(--ink);
+  }
+  .view-frame{flex:0 0 auto;margin:0 0 12px;}
+  .view-frame .saved-mat{padding:18px 16px 16px;border-radius:16px;}
+  .view-frame .medallion{width:78px;height:98px;padding:3.5px;}
+  .view-frame .saved-quote{font-size:19.5px;line-height:1.7;margin-bottom:12px;}
+  .view-frame .saved-src{font-size:14px;}
+  .view-frame .saved-src-row{margin-bottom:14px;}
+  .view-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:12px;border-top:1px solid var(--line);}
+  .view-acts[hidden]{display:none;}
+  .view-acts .act{min-height:46px;font-size:14px;}
+  .view-acts .act--danger{grid-column:1 / -1;}
+  .view-card .sheet-close{flex:0 0 auto;}
+
   /* ---------- 토스트 ---------- */
   .toast{
     position:fixed;
@@ -848,13 +1013,21 @@
     .card-acts{grid-area:acts;gap:8px;}
     .card-acts .act{font-size:15px;padding:8px 8px;}
     .saved-acts .act{font-size:14px;}
-    .draw-btn{max-width:680px;margin:16px auto 0;min-height:60px;font-size:19px;}
+    .draw-btn{max-width:680px;margin:12px auto 0;min-height:60px;font-size:19px;}
     .hint{font-size:13.5px;}
     .saved-list,.saved-note,.saved-empty{max-width:680px;margin-left:auto;margin-right:auto;}
     .saved-list{gap:16px;}
-    .blog-link{max-width:680px;margin:0 auto;}
     .wall-oval-a{width:360px;right:-50px;top:-46px;}
     .wall-oval-b{width:300px;left:-50px;bottom:-56px;}
+    .streak{font-size:16.5px;}
+    .mat.mat--back{min-height:380px;padding:28px 24px;}
+    .back-oval{width:118px;height:148px;}
+    .back-title{font-size:24px;}
+    .back-hint{font-size:15.5px;}
+    .saved-acts{grid-template-columns:repeat(4,minmax(0,1fr));}
+    .view-card{max-width:440px;}
+    .view-frame .medallion{width:92px;height:115px;}
+    .view-frame .saved-quote{font-size:21px;}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
@@ -862,8 +1035,9 @@
   /* 아주 좁은 화면(360px 미만): 버튼을 2+1로 접어 글자 줄바꿈을 막는다 */
   @media (max-width:359px){
     .card-acts,.saved-acts{grid-template-columns:repeat(2,minmax(0,1fr));}
-    .act--img{grid-column:1 / -1;}
+    .card-acts .act--img{grid-column:1 / -1;}
     .act{font-size:13.5px;}
+    .streak{font-size:15px;padding:8px 14px 8px 11px;gap:7px;}
   }
 </style>
 </head>
@@ -923,6 +1097,21 @@
     <p class="sub">올리비아의 스튜디오 · 마음에 닿는 한 줄을 오늘 몫으로 뽑아 가세요</p>
   </header>
 
+  <div class="streak-wrap">
+    <div class="streak" id="streakBadge" role="status" aria-live="polite">
+      <svg class="streak-ic" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4.1" fill="#D9AE55"/>
+        <g stroke="#B8892F" stroke-width="1.7" stroke-linecap="round">
+          <path d="M12 2.6v2.5M12 18.9v2.5M2.6 12h2.5M18.9 12h2.5M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8"/>
+        </g>
+      </svg>
+      <span class="streak-text">
+        <span class="streak-main" id="streakMain">오늘부터 <span class="streak-n">1</span>일째</span>
+        <span class="streak-sub" id="streakSub"></span>
+      </span>
+    </div>
+  </div>
+
   <div class="tabs" role="tablist" aria-label="화면 전환">
     <button class="tab" id="tabDraw" type="button" role="tab" aria-selected="true" aria-controls="drawPanel">오늘의 뽑기</button>
     <button class="tab" id="tabSaved" type="button" role="tab" aria-selected="false" aria-controls="savedPanel">내가 모은 지혜 (<span class="num" id="savedCount">0</span>)</button>
@@ -935,57 +1124,76 @@
     </div>
 
     <div class="stage">
-      <article class="card" id="card" aria-live="polite">
-        <div class="mat">
-          <div class="top">
-            <div class="medallion" aria-hidden="true">
-              <img id="cardArt" class="medallion-art" alt="" draggable="false">
-            </div>
-            <div class="card-head">
-              <span class="art-no" id="cardNo">No. 01</span>
-              <span class="cat" id="cardCat">마음 다스리기</span>
-              <span class="kw" id="cardKw">화의 밑</span>
+      <div class="flip" id="flip">
+        <div class="flip-inner">
+          <!-- 봉투(뒷면): 처음에는 이 면이 보인다 -->
+          <div class="face face-back" id="cardBack" role="button" tabindex="0" aria-label="오늘의 지혜 카드 봉투 — 눌러서 열기">
+            <div class="card card--back">
+              <div class="mat mat--back">
+                <svg class="back-flap" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path d="M0 0 L150 156 L300 0 Z" fill="rgba(201,169,97,.10)"/>
+                  <path d="M0 0 L150 156 L300 0" fill="none" stroke="rgba(138,120,70,.34)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+                  <path d="M0 420 L150 264 L300 420" fill="none" stroke="rgba(138,120,70,.20)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+                </svg>
+                <div class="back-inner">
+                  <div class="back-oval" aria-hidden="true"><span class="seal" id="backSeal"></span></div>
+                  <p class="back-title">오늘의 한 줄 지혜</p>
+                  <div class="back-rule" aria-hidden="true"></div>
+                  <p class="back-hint">카드를 톡 눌러<br>오늘의 지혜를 꺼내 보세요</p>
+                  <span class="back-tap" aria-hidden="true">봉투 열기</span>
+                </div>
+              </div>
             </div>
           </div>
-          <blockquote class="quote" id="cardQuote"></blockquote>
-          <div class="src-row">
-            <p class="src" id="cardSrc"></p>
-            <span class="seal" id="cardSeal" aria-hidden="true"></span>
-          </div>
-          <div class="card-acts">
-            <button class="act" id="btnSave" type="button">⭐ 담아두기</button>
-            <button class="act" id="btnCopy" type="button">📋 문장 복사</button>
-            <button class="act act--img" id="btnImg" type="button">🖼️ 그림 저장</button>
+          <!-- 앞면: 뒤집으면 오늘의 지혜 문장과 명화가 나온다 -->
+          <div class="face face-front" id="faceFront" aria-hidden="true" inert>
+            <article class="card" id="card" aria-live="polite">
+              <div class="mat">
+                <div class="top">
+                  <div class="medallion" aria-hidden="true">
+                    <img id="cardArt" class="medallion-art" alt="" draggable="false">
+                  </div>
+                  <div class="card-head">
+                    <span class="art-no" id="cardNo">No. 01</span>
+                    <span class="cat" id="cardCat">마음 다스리기</span>
+                    <span class="kw" id="cardKw">화의 밑</span>
+                  </div>
+                </div>
+                <blockquote class="quote" id="cardQuote"></blockquote>
+                <div class="src-row">
+                  <p class="src" id="cardSrc"></p>
+                  <span class="seal" id="cardSeal" aria-hidden="true"></span>
+                </div>
+                <div class="card-acts">
+                  <button class="act" id="btnSave" type="button">♡ 담아두기</button>
+                  <button class="act" id="btnCopy" type="button">📋 문장 복사</button>
+                  <button class="act act--img" id="btnImg" type="button">🖼️ 그림 저장</button>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
-      </article>
+      </div>
     </div>
 
     <button class="draw-btn" id="btnDraw" type="button"><span class="spark" aria-hidden="true">✨</span>새 지혜 한 장 뽑기</button>
-    <p class="hint">카드를 눌러도 새 지혜가 나와요</p>
+    <p class="hint" id="cardHint">카드를 톡 누르면 오늘의 지혜가 열려요</p>
   </section>
 
   <!-- 내가 모은 지혜 -->
   <section class="panel" id="savedPanel" role="tabpanel" aria-labelledby="tabSaved" hidden>
-    <p class="saved-note">마음에 닿은 한 줄은 ⭐ 담아두기로 여기에 모아 둘 수 있어요.</p>
+    <p class="saved-note">마음에 닿은 한 줄은 ♡ 담아두기로 날짜와 함께 여기에 모아 둘 수 있어요.<br>카드를 누르면 크게 열어 다시 저장하거나 뺄 수 있어요.</p>
     <ul class="saved-list" id="savedList"></ul>
     <div class="saved-empty" id="savedEmpty" hidden>
       <div class="medallion medallion--empty" aria-hidden="true">
         <img id="emptyArt" alt="" draggable="false">
       </div>
-      <p><strong>아직 담아둔 지혜가 없어요.</strong><br>마음에 닿는 한 줄이 오면 ⭐ 담아두기로 남겨 보세요.</p>
+      <p><strong>아직 담아둔 지혜가 없어요.</strong><br>마음에 닿는 한 줄이 오면 ♡ 담아두기로 남겨 보세요.</p>
     </div>
   </section>
 
   <footer class="foot">
-    <a class="blog-link" href="https://blog.naver.com/lyrran0407" target="_blank" rel="noopener">
-      <span class="blog-text">
-        <span class="blog-title">올리비아의 스튜디오 블로그</span>
-        <span class="blog-sub">삶의 지혜와 마음의 글을 만나 보세요</span>
-      </span>
-      <span class="blog-arrow" aria-hidden="true">→</span>
-    </a>
-    <p class="foot-note">수록된 문장은 올리비아의 스튜디오 블로그 원고에서 골랐습니다.</p>
+    <p class="foot-note">수록된 문장은 《올리비아의 스튜디오》의 글에서 골랐습니다.</p>
   </footer>
 </div>
 
@@ -1020,6 +1228,45 @@
     </div>
     <p class="preview-note" id="imgFailNote">이 화면에서는 그림 파일 내보내기가 막혀 있어요. 위 카드를 휴대폰 화면 캡처로 저장하시면 돼요. 문장만 가져가시려면 ‘📋 문장 복사’를 눌러 주세요.</p>
     <button class="sheet-close" id="imgFailClose" type="button">닫기</button>
+  </div>
+</div>
+
+<div class="sheet sheet--center" id="viewSheet" hidden>
+  <div class="view-card" role="dialog" aria-modal="true" aria-labelledby="viewTitle" aria-describedby="viewMeta">
+    <div class="view-head">
+      <h2 id="viewTitle">보관한 지혜</h2>
+      <p class="preview-file" id="viewMeta"></p>
+    </div>
+    <div class="saved-card view-frame">
+      <div class="saved-mat">
+        <div class="saved-top">
+          <div class="medallion" aria-hidden="true"><img id="viewArt" alt="" draggable="false"></div>
+          <div class="saved-meta">
+            <span class="saved-no" id="viewNo"></span>
+            <span class="cat" id="viewCat"></span>
+            <span class="kw" id="viewKw"></span>
+          </div>
+        </div>
+        <p class="saved-quote" id="viewQuote"></p>
+        <div class="saved-src-row">
+          <p class="saved-src" id="viewSrc"></p>
+          <span class="seal" id="viewSeal" aria-hidden="true"></span>
+        </div>
+        <div class="view-acts" id="viewActs">
+          <button class="act act--img" id="viewImg" type="button">🖼️ 그림 저장</button>
+          <button class="act" id="viewCopy" type="button">📋 문장 복사</button>
+          <button class="act act--danger" id="viewRemove" type="button">보관함에서 빼기</button>
+        </div>
+        <div class="saved-confirm" id="viewConfirm" hidden>
+          <p>이 한 줄을 보관함에서 뺄까요?</p>
+          <div class="saved-confirm-btns">
+            <button class="act act--danger-solid" id="viewConfirmYes" type="button">빼기</button>
+            <button class="act" id="viewConfirmNo" type="button">그대로 두기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="sheet-close" id="viewClose" type="button">닫기</button>
   </div>
 </div>
 
@@ -1168,7 +1415,9 @@
   }
 
   var CATEGORIES = ["전체", "마음 다스리기", "인간관계", "비움과 여유", "나를 지키는 힘"];
-  var STORAGE_KEY = "olivia_wisdom_saved";
+  var STORAGE_KEY = "olivia_wisdom_saved";        /* 예전 형식: ["w27"] — 그대로 읽어 온다 */
+  var SAVED_PREFIX = "olivia_wisdom_saved_";     /* 새 형식: 한 줄마다 개별 키, 값은 {"id","date"} */
+  var DAY_PREFIX = "olivia_wisdom_day_";         /* 날짜별 뽑기 기록: olivia_wisdom_day_2026-12-22 → "w07" */
   var BY_ID = {};
   WISDOM.forEach(function(w){ BY_ID[w.id] = w; });
 
@@ -1180,32 +1429,158 @@
   var chipsEl = $("chips"), savedListEl = $("savedList"), savedEmptyEl = $("savedEmpty");
   var tabDraw = $("tabDraw"), tabSaved = $("tabSaved"), drawPanel = $("drawPanel"), savedPanel = $("savedPanel");
   var savedCountEl = $("savedCount"), toastEl = $("toast"), todayLabel = $("todayLabel");
+  var flipEl = $("flip"), cardBackEl = $("cardBack"), faceFrontEl = $("faceFront"), faceBackEl = $("cardBack");
+  var cardHint = $("cardHint"), backSeal = $("backSeal");
+  var streakBadge = $("streakBadge"), streakMain = $("streakMain"), streakSub = $("streakSub");
+  var viewSheet = $("viewSheet"), viewMeta = $("viewMeta"), viewArt = $("viewArt"), viewNo = $("viewNo");
+  var viewCat = $("viewCat"), viewKw = $("viewKw"), viewQuote = $("viewQuote"), viewSrc = $("viewSrc"), viewSeal = $("viewSeal");
+  var viewActs = $("viewActs"), viewConfirm = $("viewConfirm"), viewImg = $("viewImg"), viewCopy = $("viewCopy");
+  var viewRemove = $("viewRemove"), viewConfirmYes = $("viewConfirmYes"), viewConfirmNo = $("viewConfirmNo"), viewClose = $("viewClose");
 
   var currentCat = "전체";
   var current = null;
-  var saved = [];
+  var saved = [];            /* [{ id:"w07", date:"2026-12-19" }, ...] */
   var isDrawing = false;
   var toastTimer = null;
+  var revealed = false;      /* 카드 앞면이 보이는지 */
+  var confirmRemoveId = null;/* 보관함 인라인 확인 중인 id */
+  var viewId = null;         /* 크게 보기 시트에 열린 id */
 
-  /* ---------- 저장된 목록 읽기 (보기 전용·저장 불가 환경에서도 오류 없이) ---------- */
-  function loadSaved(){
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      var arr = JSON.parse(raw);
-      if (Array.isArray(arr)) {
-        var seen = {};
-        saved = arr.filter(function(id){
-          if (typeof id !== "string" || !BY_ID[id] || seen[id]) return false;
-          seen[id] = true;
-          return true;
-        });
-      }
-    } catch (e) { saved = []; }
+  /* ---------- 날짜 도우미 ---------- */
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function dateKeyOf(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function prevDate(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1); }
+  function prettyDate(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    if (!m) return "";
+    return m[1] + ". " + Number(m[2]) + ". " + Number(m[3]) + ".";
   }
-  function persistSaved(){
+  function cmpSaved(a, b){
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+  }
+
+  /* ---------- 날짜별 뽑기 기록 (하루에 키 하나 · 페이지가 열릴 때는 절대 쓰지 않는다) ---------- */
+  function dayRecord(dateStr){
+    try { return localStorage.getItem(DAY_PREFIX + dateStr) || ""; } catch (e) { return ""; }
+  }
+  function writeDayRecord(dateStr, id){
+    try { localStorage.setItem(DAY_PREFIX + dateStr, id); return true; } catch (e) { return false; }
+  }
+  function computeStreak(){
+    var today = new Date();
+    if (dayRecord(dateKeyOf(today))){
+      var n = 1, d = prevDate(today);
+      while (n < 3660 && dayRecord(dateKeyOf(d))) { n++; d = prevDate(d); }
+      return { today: true, count: n };
+    }
+    var y = prevDate(today);
+    if (dayRecord(dateKeyOf(y))){
+      var m = 1, p = prevDate(y);
+      while (m < 3660 && dayRecord(dateKeyOf(p))) { m++; p = prevDate(p); }
+      return { today: false, count: m };
+    }
+    return { today: false, count: 0 };
+  }
+  function renderStreak(highlight){
+    var s = computeStreak();
+    var main, sub;
+    if (s.today){
+      main = '오늘로 <span class="streak-n">' + s.count + '</span>일째';
+      sub = s.count > 1 ? (s.count + "일 연속, 오늘도 이어졌어요") : "오늘 첫 기록을 남겼어요";
+    } else if (s.count > 0){
+      main = '어제까지 <span class="streak-n">' + s.count + '</span>일째';
+      sub = "오늘 카드를 열면 " + (s.count + 1) + "일째";
+    } else {
+      main = '오늘부터 <span class="streak-n">1</span>일째';
+      sub = "카드를 열어 오늘의 지혜를 만나 보세요";
+    }
+    streakMain.innerHTML = main;
+    streakSub.textContent = sub;
+    streakBadge.classList.toggle("is-today", !!s.today);
+    if (highlight){
+      streakBadge.classList.remove("pop");
+      void streakBadge.offsetWidth;
+      streakBadge.classList.add("pop");
+    }
+  }
+  /* 사용자가 카드를 열거나 새로 뽑을 때만 부른다 (페이지 로드에서는 절대 부르지 않는다) */
+  function ensureTodayRecord(id){
+    if (!BY_ID[id]) return { ok: false, first: false };
+    var todayStr = dateKeyOf(new Date());
+    var had = !!dayRecord(todayStr);
+    var ok = writeDayRecord(todayStr, id);
+    renderStreak(ok && !had);
+    return { ok: ok, first: ok && !had };
+  }
+
+  /* ---------- 보관함(내 마음에 담은 한 줄) — 한 줄마다 개별 키 · 예전 한 키(["w27"])도 그대로 읽는다 ---------- */
+  function loadSaved(){
+    saved = [];
+    var map = {}, order = [];
+    function add(id, date){
+      if (!BY_ID[id] || map[id]) return;
+      map[id] = { id: id, date: date || "" };
+      order.push(id);
+    }
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      var i;
+      for (i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(SAVED_PREFIX) !== 0) continue;
+        var id = k.slice(SAVED_PREFIX.length);
+        if (!BY_ID[id]) continue;
+        var raw = localStorage.getItem(k) || "";
+        var date = "";
+        try {
+          var v = JSON.parse(raw);
+          if (v && typeof v === "object" && v.date) date = String(v.date);
+          else if (typeof v === "string") date = v;
+        } catch (e) {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) date = raw;
+        }
+        add(id, date);
+      }
+      var legacy = localStorage.getItem(STORAGE_KEY);
+      if (legacy){
+        var arr = JSON.parse(legacy);
+        if (Array.isArray(arr)){
+          arr.forEach(function(v){
+            var lid = typeof v === "string" ? v : (v && v.id);
+            var ldate = (v && typeof v === "object" && v.date) ? String(v.date) : "";
+            if (lid) add(lid, ldate);
+          });
+        }
+      }
+    } catch (e) { /* 읽지 못하면 빈 보관함으로 시작 */ }
+    saved = order.map(function(id){ return map[id]; });
+    saved.sort(cmpSaved);
+  }
+  function savedIndex(id){
+    for (var i = 0; i < saved.length; i++) if (saved[i].id === id) return i;
+    return -1;
+  }
+  function isSaved(id){ return savedIndex(id) >= 0; }
+  function writeSavedEntry(entry){
+    try {
+      localStorage.setItem(SAVED_PREFIX + entry.id, JSON.stringify({ id: entry.id, date: entry.date }));
+      return true;
+    } catch (e) { return false; }
+  }
+  function removeSavedEntry(id){
+    try {
+      if (localStorage.getItem(SAVED_PREFIX + id) !== null) localStorage.removeItem(SAVED_PREFIX + id);
+      var legacy = localStorage.getItem(STORAGE_KEY);
+      if (legacy !== null){
+        var arr = JSON.parse(legacy);
+        if (Array.isArray(arr)){
+          var next = arr.filter(function(v){ var vid = typeof v === "string" ? v : (v && v.id); return vid !== id; });
+          if (next.length !== arr.length){
+            if (next.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+            else localStorage.removeItem(STORAGE_KEY);
+          }
+        }
+      }
       return true;
     } catch (e) { return false; }
   }
@@ -1235,9 +1610,6 @@
     toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
   }
 
-  /* ---------- 색인 ---------- */
-  function savedIndex(id){ return saved.indexOf(id); }
-
   /* ---------- 카드 그리기 ---------- */
   function paintCard(w){
     current = w;
@@ -1247,10 +1619,10 @@
     srcEl.textContent = "— 올리비아의 스튜디오, 《" + w.source + "》";
     cardNo.textContent = "No. " + w.id.slice(1);
     cardArt.src = artSrcFor(w.category);
-    var isSaved = savedIndex(w.id) >= 0;
-    btnSave.textContent = isSaved ? "⭐ 담아둠" : "⭐ 담아두기";
-    btnSave.classList.toggle("is-saved", isSaved);
-    btnSave.setAttribute("aria-pressed", isSaved ? "true" : "false");
+    var alreadySaved = savedIndex(w.id) >= 0;
+    btnSave.textContent = alreadySaved ? "♥ 담아둠" : "♡ 담아두기";
+    btnSave.classList.toggle("is-saved", alreadySaved);
+    btnSave.setAttribute("aria-pressed", alreadySaved ? "true" : "false");
   }
 
   function poolFor(cat){
@@ -1268,6 +1640,48 @@
     return list[Math.floor(Math.random() * list.length)];
   }
 
+  /* ---------- 카드 뒤집기 (3D rotateY: 봉투 → 오늘의 지혜) ---------- */
+  function syncFaces(){
+    faceFrontEl.setAttribute("aria-hidden", revealed ? "false" : "true");
+    faceBackEl.setAttribute("aria-hidden", revealed ? "true" : "false");
+    if (revealed){
+      faceFrontEl.removeAttribute("inert");
+      faceBackEl.setAttribute("inert", "");
+      cardBackEl.setAttribute("tabindex", "-1");
+    } else {
+      faceFrontEl.setAttribute("inert", "");
+      faceBackEl.removeAttribute("inert");
+      cardBackEl.setAttribute("tabindex", "0");
+    }
+    if (cardHint){
+      cardHint.textContent = revealed
+        ? "카드를 다시 누르면 봉투로 뒤집혀요 · 새 한 줄은 아래 버튼으로"
+        : "카드를 톡 누르면 오늘의 지혜가 열려요";
+    }
+  }
+  function setRevealed(flag, instant){
+    revealed = !!flag;
+    if (instant){
+      flipEl.classList.add("no-anim");
+      flipEl.classList.toggle("is-revealed", revealed);
+      void flipEl.offsetWidth;
+      flipEl.classList.remove("no-anim");
+    } else {
+      flipEl.classList.toggle("is-revealed", revealed);
+    }
+    syncFaces();
+  }
+  function revealCard(){
+    if (revealed) return;
+    setRevealed(true);
+    if (current) ensureTodayRecord(current.id);
+  }
+  function toggleReveal(){
+    if (isDrawing) return;
+    if (!revealed) { revealCard(); return; }
+    setRevealed(false);
+  }
+
   function drawNew(){
     if (isDrawing) return;
     var pool = poolFor(currentCat);
@@ -1276,10 +1690,18 @@
     var next = randomOf(candidates);
     if (current && next.id === current.id) return;
 
+    if (!revealed) {
+      /* 봉투 상태에서 뽑으면: 카드를 바꿔 바로 뒤집어 보여 준다 */
+      paintCard(next);
+      setRevealed(true);
+      ensureTodayRecord(next.id);
+      return;
+    }
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       paintCard(next);
       restartPulse();
+      ensureTodayRecord(next.id);
       return;
     }
     isDrawing = true;
@@ -1292,6 +1714,7 @@
       void cardEl.offsetWidth;
       cardEl.classList.add("is-in");
       isDrawing = false;
+      ensureTodayRecord(next.id);
     }, 200);
   }
 
@@ -1301,20 +1724,28 @@
     cardEl.classList.add("is-in");
   }
 
-  /* ---------- 담아두기 ---------- */
+  /* ---------- 담아두기 (하트) ---------- */
   function toggleSave(id){
+    if (!BY_ID[id]) return;
     var i = savedIndex(id);
     var added = i < 0;
-    if (added) saved.push(id); else saved.splice(i, 1);
-    var persisted = persistSaved();
-    if (current && current.id === id) {
-      paintCard(current);
+    var persisted;
+    if (added) {
+      var entry = { id: id, date: dateKeyOf(new Date()) };
+      saved.push(entry);
+      saved.sort(cmpSaved);
+      persisted = writeSavedEntry(entry);
+    } else {
+      saved.splice(i, 1);
+      persisted = removeSavedEntry(id);
     }
+    if (confirmRemoveId === id) confirmRemoveId = null;
+    if (current && current.id === id) paintCard(current);
     renderSaved();
     if (added) {
-      toast(persisted ? "내가 모은 지혜에 담았어요 ⭐" : "담았어요. 다만 이 화면에서는 저장되지 않아요");
+      toast(persisted ? "마음에 담았어요 ♥ 내가 모은 지혜에서 볼 수 있어요" : "담았어요. 다만 이 화면에서는 저장되지 않아요");
     } else {
-      toast(persisted ? "담아둔 지혜에서 뺐어요" : "뺐어요. 다만 이 화면에서는 저장되지 않아요");
+      toast(persisted ? "보관함에서 뺐어요" : "뺐어요. 다만 이 화면에서는 저장되지 않아요");
     }
   }
 
@@ -1327,7 +1758,18 @@
     try { sheetText.focus(); sheetText.select(); sheetText.scrollTop = 0; } catch (e) {}
     toast("문장을 길게 눌러 복사해 주세요");
   }
-  function closeCopySheet(){ copySheet.hidden = true; }
+  function anySheetOpen(){
+    if (!copySheet.hidden) return true;
+    if (!imgSheet.hidden) return true;
+    if (imgFailSheet && !imgFailSheet.hidden) return true;
+    if (viewSheet && !viewSheet.hidden) return true;
+    return false;
+  }
+  function syncModalOpen(){
+    if (anySheetOpen()) document.documentElement.classList.add("modal-open");
+    else document.documentElement.classList.remove("modal-open");
+  }
+  function closeCopySheet(){ copySheet.hidden = true; syncModalOpen(); }
 
   /* ---------- 그림 카드 미리보기 시트 ---------- */
   var imgSheet = $("imgSheet"), imgSheetPreview = $("imgSheetPreview"), imgSheetFile = $("imgSheetFile"), imgSheetClose = $("imgSheetClose");
@@ -1345,8 +1787,7 @@
   function closeImageSheet(){
     if (imgSheet.hidden) return;
     imgSheet.hidden = true;
-    if (!copySheet.hidden) return;
-    document.documentElement.classList.remove("modal-open");
+    syncModalOpen();
     var t = previewReturnFocus;
     previewReturnFocus = null;
     if (t && t.focus && document.body.contains(t)) { try { t.focus(); } catch (e) {} }
@@ -1364,8 +1805,7 @@
   function closeImageFallback(){
     if (!imgFailSheet || imgFailSheet.hidden) return;
     imgFailSheet.hidden = true;
-    if (!copySheet.hidden || !imgSheet.hidden) return;
-    document.documentElement.classList.remove("modal-open");
+    syncModalOpen();
   }
   function dataUrlToBlob(dataUrl){
     var bin = atob(dataUrl.split(",")[1]);
@@ -1403,6 +1843,30 @@
   }
 
   /* ---------- 모은 지혜 그리기 ---------- */
+  function confirmRow(id){
+    var box = document.createElement("div");
+    box.className = "saved-confirm";
+    var p = document.createElement("p");
+    p.textContent = "이 한 줄을 보관함에서 뺄까요?";
+    var btns = document.createElement("div");
+    btns.className = "saved-confirm-btns";
+    var yes = document.createElement("button");
+    yes.type = "button";
+    yes.className = "act act--danger-solid";
+    yes.textContent = "빼기";
+    yes.addEventListener("click", function(e){ e.stopPropagation(); toggleSave(id); });
+    var no = document.createElement("button");
+    no.type = "button";
+    no.className = "act";
+    no.textContent = "그대로 두기";
+    no.addEventListener("click", function(e){ e.stopPropagation(); confirmRemoveId = null; renderSaved(); });
+    btns.appendChild(yes);
+    btns.appendChild(no);
+    box.appendChild(p);
+    box.appendChild(btns);
+    return box;
+  }
+
   function renderSaved(){
     savedCountEl.textContent = String(saved.length);
     savedListEl.textContent = "";
@@ -1411,11 +1875,16 @@
       return;
     }
     savedEmptyEl.hidden = true;
-    saved.forEach(function(id){
+    saved.forEach(function(en){
+      var id = en.id;
       var w = BY_ID[id];
       if (!w) return;
       var li = document.createElement("li");
       li.className = "saved-card";
+      li.addEventListener("click", function(e){
+        if (e.target && e.target.closest && e.target.closest("button")) return;
+        openView(id);
+      });
 
       var mat = document.createElement("div");
       mat.className = "saved-mat";
@@ -1438,6 +1907,9 @@
       var no = document.createElement("span");
       no.className = "saved-no";
       no.textContent = "No. " + w.id.slice(1);
+      var dt = document.createElement("span");
+      dt.className = "saved-date";
+      dt.textContent = en.date ? prettyDate(en.date) + " 담음" : "담아둔 지혜";
       var cat = document.createElement("span");
       cat.className = "cat";
       cat.textContent = w.category;
@@ -1445,6 +1917,7 @@
       kw.className = "kw";
       kw.textContent = w.keyword;
       meta.appendChild(no);
+      meta.appendChild(dt);
       meta.appendChild(cat);
       meta.appendChild(kw);
       top.appendChild(meta);
@@ -1457,43 +1930,88 @@
 
       var srow = document.createElement("div");
       srow.className = "saved-src-row";
-      var s = document.createElement("p");
-      s.className = "saved-src";
-      s.textContent = "— 올리비아의 스튜디오, 《" + w.source + "》";
+      var sr = document.createElement("p");
+      sr.className = "saved-src";
+      sr.textContent = "— 올리비아의 스튜디오, 《" + w.source + "》";
       var sseal = document.createElement("span");
       sseal.className = "seal";
       sseal.setAttribute("aria-hidden", "true");
       sseal.innerHTML = sealHTML();
-      srow.appendChild(s);
+      srow.appendChild(sr);
       srow.appendChild(sseal);
       mat.appendChild(srow);
 
-      var acts = document.createElement("div");
-      acts.className = "saved-acts";
-      var rm = document.createElement("button");
-      rm.type = "button";
-      rm.className = "act is-saved saved-remove";
-      rm.textContent = "⭐ 담아둠";
-      rm.setAttribute("aria-label", "담아둔 지혜에서 빼기");
-      rm.addEventListener("click", function(){ toggleSave(w.id); });
-      var cp = document.createElement("button");
-      cp.type = "button";
-      cp.className = "act";
-      cp.textContent = "📋 문장 복사";
-      cp.addEventListener("click", function(){ copyWisdom(w); });
-      var imgb = document.createElement("button");
-      imgb.type = "button";
-      imgb.className = "act act--img";
-      imgb.textContent = "🖼️ 그림 저장";
-      imgb.addEventListener("click", function(){ saveCardImage(w); });
-      acts.appendChild(rm);
-      acts.appendChild(cp);
-      acts.appendChild(imgb);
-      mat.appendChild(acts);
+      if (confirmRemoveId === id) {
+        mat.appendChild(confirmRow(id));
+      } else {
+        var acts = document.createElement("div");
+        acts.className = "saved-acts";
+        var vw = document.createElement("button");
+        vw.type = "button";
+        vw.className = "act";
+        vw.textContent = "🔍 크게 보기";
+        vw.addEventListener("click", function(e){ e.stopPropagation(); openView(id); });
+        var imgb = document.createElement("button");
+        imgb.type = "button";
+        imgb.className = "act act--img";
+        imgb.textContent = "🖼️ 그림 저장";
+        imgb.addEventListener("click", function(e){ e.stopPropagation(); saveCardImage(w); });
+        var cp = document.createElement("button");
+        cp.type = "button";
+        cp.className = "act";
+        cp.textContent = "📋 문장 복사";
+        cp.addEventListener("click", function(e){ e.stopPropagation(); copyWisdom(w); });
+        var rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "act act--danger";
+        rm.textContent = "빼기";
+        rm.setAttribute("aria-label", "보관함에서 빼기");
+        rm.addEventListener("click", function(e){ e.stopPropagation(); confirmRemoveId = id; renderSaved(); });
+        acts.appendChild(vw);
+        acts.appendChild(imgb);
+        acts.appendChild(cp);
+        acts.appendChild(rm);
+        mat.appendChild(acts);
+      }
 
       li.appendChild(mat);
       savedListEl.appendChild(li);
     });
+  }
+
+  /* ---------- 보관한 지혜 크게 보기 시트 ---------- */
+  var viewReturnFocus = null;
+  function openView(id){
+    var w = BY_ID[id];
+    if (!w || !isSaved(id)) return;
+    var idx = savedIndex(id);
+    var en = idx >= 0 ? saved[idx] : { date: "" };
+    viewId = id;
+    confirmRemoveId = null;
+    viewMeta.textContent = "No. " + w.id.slice(1) + (en.date ? " · " + prettyDate(en.date) + " 담음" : "");
+    viewArt.src = artSrcFor(w.category);
+    viewArt.alt = w.category + " 명화";
+    viewNo.textContent = "No. " + w.id.slice(1);
+    viewCat.textContent = w.category;
+    viewKw.textContent = w.keyword;
+    viewQuote.textContent = "“" + w.quote + "”";
+    viewSrc.textContent = "— 올리비아의 스튜디오, 《" + w.source + "》";
+    viewSeal.innerHTML = sealHTML();
+    viewActs.hidden = false;
+    viewConfirm.hidden = true;
+    viewReturnFocus = document.activeElement;
+    viewSheet.hidden = false;
+    document.documentElement.classList.add("modal-open");
+    try { viewClose.focus(); } catch (e) {}
+  }
+  function closeView(){
+    if (viewSheet.hidden) return;
+    viewSheet.hidden = true;
+    viewId = null;
+    syncModalOpen();
+    var t = viewReturnFocus;
+    viewReturnFocus = null;
+    if (t && t.focus && document.body.contains(t)) { try { t.focus(); } catch (e) {} }
   }
 
   /* ---------- 그림 카드 저장 (Canvas 1080×1350 + <a download>) ---------- */
@@ -1846,6 +2364,7 @@
     tabSaved.setAttribute("aria-selected", isDraw ? "false" : "true");
     drawPanel.hidden = !isDraw;
     savedPanel.hidden = isDraw;
+    if (isDraw) confirmRemoveId = null;
     if (!isDraw) renderSaved();
   }
 
@@ -1876,9 +2395,16 @@
   }
 
   function animateTo(next){
+    if (!revealed) {
+      /* 봉투 상태에서 갈래를 고르면: 그 갈래의 한 줄을 바로 뒤집어 보여 준다 */
+      paintCard(next);
+      setRevealed(true);
+      ensureTodayRecord(next.id);
+      return;
+    }
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || isDrawing) {
-      if (!isDrawing) paintCard(next);
+      if (!isDrawing) { paintCard(next); ensureTodayRecord(next.id); }
       return;
     }
     isDrawing = true;
@@ -1890,15 +2416,55 @@
       void cardEl.offsetWidth;
       cardEl.classList.add("is-in");
       isDrawing = false;
+      ensureTodayRecord(next.id);
     }, 200);
   }
 
   /* ---------- 이벤트 ---------- */
   btnDraw.addEventListener("click", drawNew);
+  /* 앞면을 누르면 봉투로 다시 뒤집힌다 (버튼은 제외) */
   cardEl.addEventListener("click", function(e){
+    if (isDrawing) return;
     if (e.target && e.target.closest && e.target.closest("button")) return;
-    drawNew();
+    if (revealed) setRevealed(false);
   });
+  /* 봉투(뒷면)를 누르면 오늘의 지혜가 열린다 */
+  cardBackEl.addEventListener("click", function(e){
+    if (isDrawing) return;
+    if (e.target && e.target.closest && e.target.closest("button")) return;
+    if (!revealed) revealCard();
+  });
+  cardBackEl.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+    e.preventDefault();
+    if (!revealed) revealCard();
+  });
+  /* 크게 보기 시트 */
+  viewImg.addEventListener("click", function(){
+    if (viewId && BY_ID[viewId]) saveCardImage(BY_ID[viewId]);
+  });
+  viewCopy.addEventListener("click", function(){
+    if (viewId && BY_ID[viewId]) copyWisdom(BY_ID[viewId]);
+  });
+  viewRemove.addEventListener("click", function(){
+    viewActs.hidden = true;
+    viewConfirm.hidden = false;
+    try { viewConfirmNo.focus(); } catch (e) {}
+  });
+  viewConfirmNo.addEventListener("click", function(){
+    viewConfirm.hidden = true;
+    viewActs.hidden = false;
+    try { viewRemove.focus(); } catch (e) {}
+  });
+  viewConfirmYes.addEventListener("click", function(){
+    var id = viewId;
+    if (!id) return;
+    confirmRemoveId = null;
+    toggleSave(id);
+    if (!viewSheet.hidden) closeView();
+  });
+  viewClose.addEventListener("click", closeView);
+  viewSheet.addEventListener("click", function(e){ if (e.target === viewSheet) closeView(); });
   btnSave.addEventListener("click", function(e){
     e.stopPropagation();
     if (current) toggleSave(current.id);
@@ -1923,18 +2489,32 @@
     if (e.key !== "Escape") return;
     if (imgFailSheet && !imgFailSheet.hidden) { closeImageFallback(); return; }
     if (!imgSheet.hidden) { closeImageSheet(); return; }
-    if (!copySheet.hidden) closeCopySheet();
+    if (!copySheet.hidden) { closeCopySheet(); return; }
+    if (viewSheet && !viewSheet.hidden) closeView();
   });
 
-  /* ---------- 시작 ---------- */
+  /* ---------- 시작 (여기서는 저장값을 절대 덮어쓰지 않는다 — 읽기만 한다) ---------- */
   todayLabel.textContent = todayText();
   loadSaved();
   var emptyArtEl = $("emptyArt");
   if (emptyArtEl) emptyArtEl.src = artSrcFor("비움과 여유");
   preloadArt();
   if (cardSeal) cardSeal.innerHTML = sealHTML();
+  if (backSeal) backSeal.innerHTML = sealHTML();
+  if (viewSeal) viewSeal.innerHTML = sealHTML();
   renderChips();
-  paintCard(pickDaily());
+
+  var todayRecordId = dayRecord(dateKeyOf(new Date()));
+  if (todayRecordId && BY_ID[todayRecordId]) {
+    /* 오늘 이미 뽑은 날: 그 카드를 펼친 채로 시작하고, 다시 눌러 뒤집을 수 있다 */
+    paintCard(BY_ID[todayRecordId]);
+    setRevealed(true, true);
+  } else {
+    /* 아직 오늘 뽑지 않은 날: 봉투가 놓여 있고, 누르면 오늘의 지혜가 열린다 */
+    paintCard(pickDaily());
+    setRevealed(false, true);
+  }
+  renderStreak(false);
   renderSaved();
 })();
 </script>
