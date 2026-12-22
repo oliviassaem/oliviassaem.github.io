@@ -764,6 +764,38 @@
 
   /* ---------- 꼬리말 ---------- */
   .foot{margin-top:24px;text-align:center;}
+  .foot-blog{
+    display:inline-block;
+    width:100%;
+    max-width:420px;
+    margin:0 auto 14px;
+    padding:15px 20px;
+    border-radius:999px;
+    border:1.6px solid #E7C47C;
+    background:linear-gradient(180deg,#FFFCF5 0%,#FBF0D8 100%);
+    color:#2B1B0E;
+    font-family:'Hahmlet','Pretendard',serif;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    line-height:1.4;
+    text-align:center;
+    text-decoration:none;
+    word-break:keep-all;
+    box-shadow:
+      inset 0 0 0 4px rgba(255,252,245,.55),
+      0 10px 22px -16px rgba(61,41,24,.5),
+      0 2px 6px -4px rgba(61,41,24,.22);
+    transition:background .16s ease,border-color .16s ease,transform .12s ease,box-shadow .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .foot-blog:hover{
+    border-color:#D9B061;
+    background:linear-gradient(180deg,#FFFCF5 0%,#F8E9C8 100%);
+  }
+  .foot-blog:active{transform:scale(.985);}
+  .foot-blog:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+  .foot-blog-arrow{color:#7A4E16;}
   .foot-note{
     margin:0;
     font-size:12.5px;
@@ -1039,6 +1071,7 @@
     .card-acts .act--img{grid-column:1 / -1;}
     .act{font-size:13.5px;}
     .streak{font-size:15px;padding:8px 14px 8px 11px;gap:7px;}
+    .foot-blog{font-size:14.5px;padding:13px 12px;}
   }
 </style>
 </head>
@@ -1194,6 +1227,7 @@
   </section>
 
   <footer class="foot">
+    <a class="foot-blog" href="https://blog.naver.com/lyrran0407" target="_blank" rel="noopener noreferrer">올리비아의 스튜디오 블로그 보러 가기 <span class="foot-blog-arrow" aria-hidden="true">→</span></a>
     <p class="foot-note">수록된 문장은 《올리비아의 스튜디오》의 글에서 골랐습니다.</p>
   </footer>
 </div>
