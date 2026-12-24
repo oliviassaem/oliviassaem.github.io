@@ -109,7 +109,7 @@
   main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 16px 36px;}
 
   /* ---------- 첫머리 ---------- */
-  .hero{text-align:center;padding:20px 0 4px;}
+  .hero{text-align:center;padding:12px 0 2px;}
   .orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 10px;color:var(--gold);}
   .orn span{display:block;height:1px;width:74px;background:linear-gradient(90deg,transparent,var(--gold));}
   .orn span:last-child{background:linear-gradient(90deg,var(--gold),transparent);}
@@ -151,7 +151,7 @@
   .ep-sub{margin:8px 0 0;font-size:14.5px;letter-spacing:.14em;color:#CDB88E;}
 
   /* ---------- 영상 액자 (9:16) ---------- */
-  .player{margin:18px auto 0;max-width:432px;}
+  .player{margin:14px auto 0;max-width:268px;}
   .frame{
     padding:6px;border-radius:20px;
     border:1px solid var(--line-strong);
@@ -169,7 +169,7 @@
   }
   .f-label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;letter-spacing:.18em;color:#5B3F1E;white-space:nowrap;}
   .f-label svg{width:12px;height:12px;}
-  .f-film{font-family:var(--serif);font-weight:400;font-size:clamp(8.6px,2.5vw,10px);letter-spacing:.2em;color:#7A5A28;white-space:nowrap;}
+  .f-film{font-family:var(--serif);font-weight:400;font-size:9px;letter-spacing:.14em;color:#7A5A28;white-space:nowrap;}
   .f-time{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:#5B3F1E;white-space:nowrap;}
   .f-time svg{width:12px;height:12px;}
   .screen{
@@ -181,13 +181,13 @@
   .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0B120D;}
   .play-btn{
     position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+    width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
     border:1px solid rgba(255,238,205,.92);cursor:pointer;color:var(--wine);
     background:radial-gradient(circle at 50% 38%, #FFFAEC 0%, #F2E3C2 70%, #E5D1A6 100%);
     box-shadow:0 8px 26px rgba(0,0,0,.45), inset 0 0 0 3px rgba(107,35,51,.16);
     transition:opacity .25s ease-out, transform .15s ease-out;
   }
-  .play-btn svg{width:32px;height:32px;fill:currentColor;margin-left:4px;}
+  .play-btn svg{width:26px;height:26px;fill:currentColor;margin-left:4px;}
   .play-btn:hover{transform:translate(-50%,-50%) scale(1.04);}
   .play-btn:active{transform:translate(-50%,-50%) scale(.97);}
   .screen.playing .play-btn{opacity:0;pointer-events:none;}
@@ -374,7 +374,7 @@
     .ep-title{font-size:32px;}
     .scene-list{grid-template-columns:repeat(4,minmax(0,1fr));}
     .quote-block{padding:34px 36px 24px;}
-    .player{max-width:432px;}
+    .player{max-width:308px;}
   }
   @media (max-width:340px){
     .q-seal{position:static;transform:none;margin-left:8px;flex:0 0 auto;}
@@ -443,7 +443,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
               영상
             </span>
-            <span class="f-film">OLIVIA EXHIBITION FILM</span>
+            <span class="f-film">OLIVIA STUDIO</span>
             <span class="f-time">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.9"/></svg>
               00:30
