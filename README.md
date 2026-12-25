@@ -86,6 +86,27 @@ videos/moonlight_flip_34.mp4   《달빛 아래 노란 드레스》 3:4 책넘�
 오늘의 복음 자리(`.today`)는 `#todayVideo` iframe의 `src`에 같은 주소를 넣습니다.
 mp4 파일을 지우면 저장소 용량도 그만큼 줄어듭니다.
 
+## 유튜브 쇼츠 보관실 (가벼운 링크 카드 · MP4 없음)
+
+`index.html`의 `#shorts` 섹션은 유튜브 쇼츠를 저장소에 파일로 넣지 않고,
+유튜브 공식 세로 썸네일(`https://i.ytimg.com/vi/{ID}/oar2.jpg`)과
+바로가기 링크(`https://youtube.com/shorts/{ID}`, 새 창)만으로 거는 카드입니다.
+
+```html
+<a class="yt-card" href="https://youtube.com/shorts/새ID" target="_blank" rel="noopener" aria-label="제목 — 유튜브 쇼츠에서 보기">
+  <span class="thumb">
+    <img src="https://i.ytimg.com/vi/새ID/oar2.jpg" alt="" loading="lazy" width="540" height="960">
+    <span class="date">2026.12.25</span>
+    <span class="play"><i>▶</i></span>
+  </span>
+  <b>제목</b>
+  <small>성경 완독 · 2요한~유다서</small>
+</a>
+```
+
+새 쇼츠는 이 그리드 맨 앞(최신순)에 한 장씩 더합니다. 저장소 용량은 늘지 않습니다.
+`data.js`의 복음 항목 `text` 끝에 ‘▶ 유튜브에서 크게 보기’ 링크를 달면 감상 창에서도 유튜브로 갈 수 있습니다.
+
 ## 배포 (사용자 승인 뒤에)
 
 사용자 사이트 주소가 `https://oliviassaem.github.io/`이므로 **저장소 이름은 반드시 `oliviassaem.github.io`**여야 합니다.
