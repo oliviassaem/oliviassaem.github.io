@@ -740,11 +740,13 @@
   "use strict";
 
   /* ---------- 영상 재생 ---------- */
+  var players = [];
   function bindPlayer(videoId, screenId, playBtnId, tapScreen){
     var video = document.getElementById(videoId);
     var screen = document.getElementById(screenId);
     var playBtn = document.getElementById(playBtnId);
     if (!video || !screen || !playBtn) return;
+    players.push(video);
     function paintVideo(){
       var playing = !video.paused && !video.ended;
       screen.classList.toggle("playing", playing);
@@ -761,7 +763,13 @@
     }
     playBtn.addEventListener("click", function(e){ e.stopPropagation(); toggleVideo(); });
     if (tapScreen) screen.addEventListener("click", function(){ toggleVideo(); });
-    video.addEventListener("play", paintVideo);
+    video.addEventListener("play", function(){
+      paintVideo();
+      /* 한 편이 재생되면 다른 편은 멈춰 소리가 겹치지 않게 */
+      for (var i = 0; i < players.length; i++) {
+        if (players[i] !== video && !players[i].paused) { try { players[i].pause(); } catch(e){} }
+      }
+    });
     video.addEventListener("pause", paintVideo);
     video.addEventListener("ended", paintVideo);
     paintVideo();
