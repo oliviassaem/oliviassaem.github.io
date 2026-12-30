@@ -175,6 +175,7 @@ h1{
 }
 .status.warn{ color:#8A2B12; }
 .status:empty{ display:none; }
+.hint{ margin:8px 0 0; font-size:17px; font-weight:700; line-height:1.5; color:var(--ink-3); word-break:keep-all; }
 .sfoot{
   position:relative; z-index:1; padding:6px 16px 34px; text-align:center;
   font-size:17px; line-height:1.6; color:var(--ink-3); word-break:keep-all;
@@ -450,6 +451,7 @@ h1{
   <div id="result" class="result" hidden>
     <label class="field" for="linkBox">완성된 링크</label>
     <textarea id="linkBox" class="linkbox" readonly rows="3" spellcheck="false"></textarea>
+    <p class="hint">주소에 <b>%EA…</b>처럼 보이는 건 한글 이름이 주소용으로 바뀐 것이라 정상이에요. 그대로 복사하시면 됩니다.</p>
     <div class="row2">
       <button id="copyBtn" class="btn primary" type="button">📋 링크 복사</button>
       <a id="openBtn" class="btn secondary" href="#" target="_blank" rel="noopener">열어 보기</a>
