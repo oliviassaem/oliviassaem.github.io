@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>올리비아의 그림 엽서 보내기 · 올리비아의 스튜디오</title>
+<meta name="description" content="올리비아의 시화 20장과 복음 성화 35장을 이름이 담긴 링크 엽서로 보내 보세요. 그림 고르기 → 이름 쓰기 → 링크를 복사해 카톡에 붙이면 끝!">
+<meta name="author" content="이용란 바울라 (올리비아)">
+<meta name="theme-color" content="#FAF6EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="올리비아의 스튜디오">
+<meta property="og:title" content="올리비아의 그림 엽서 보내기">
+<meta property="og:description" content="시화 20장과 복음 성화 35장을 이름이 담긴 링크 엽서로 보내 보세요.">
+<meta property="og:image" content="https://oliviassaem.github.io/images/poems/poem_03.jpg">
+<meta property="og:url" content="https://oliviassaem.github.io/post/">
+<link rel="canonical" href="https://oliviassaem.github.io/post/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAF6EE'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23C8A25A'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF6EE; --cream-2:#FFFCF6; --cream-3:#F5EDDD;
+  --ink:#1A120B; --ink-2:#3B2E23; --ink-3:#6C5A47;
+  --gold:#C8A25A; --gold-deep:#7E5F2C; --brown:#4E2F1B;
+  --line-gold:rgba(200,162,90,.55);
+  --serif:'Gowun Batang','MaruBuri','KoPub Batang','Nanum Myeongjo',serif;
+  --sans:'Nanum Gothic','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:var(--sans); font-size:18px; line-height:1.7;
+  letter-spacing:-.01em; -webkit-font-smoothing:antialiased;
+}
+body.locked{ overflow:hidden; }
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(58% 40% at 86% 0%, rgba(200,162,90,.16), transparent 70%),
+             radial-gradient(50% 34% at 4% 6%, rgba(217,107,67,.07), transparent 70%);
+}
+.wrap{ position:relative; z-index:1; max-width:920px; margin:0 auto; padding:0 16px; }
+.head{ padding:16px 0 8px; text-align:center; }
+.back{
+  display:inline-flex; align-items:center; min-height:48px; padding:8px 18px;
+  border-radius:999px; border:1px solid var(--line-gold); background:var(--cream-2);
+  color:var(--ink-2); font-size:17px; font-weight:800; text-decoration:none;
+  box-shadow:0 4px 14px rgba(74,52,22,.07);
+}
+h1{
+  margin:14px auto 8px; font-size:clamp(26px,6.4vw,36px); font-weight:800;
+  line-height:1.35; letter-spacing:-.03em; color:var(--ink);
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.guide{
+  margin:0 auto; max-width:36em; font-size:18px; font-weight:700;
+  color:var(--ink-2); line-height:1.65; word-break:keep-all; overflow-wrap:anywhere;
+}
+.tabs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:18px 0 16px; }
+.tab{
+  min-height:56px; border-radius:16px; border:2px solid var(--gold);
+  background:var(--cream-2); color:#2E1E12;
+  font-family:var(--sans); font-size:18px; font-weight:800; letter-spacing:-.01em;
+  cursor:pointer; box-shadow:0 4px 12px rgba(74,52,22,.07);
+  -webkit-tap-highlight-color:transparent;
+}
+.tab[aria-selected="true"]{
+  background:var(--brown); border-color:var(--brown); color:#FFF9EF;
+  box-shadow:0 8px 20px rgba(78,47,27,.22);
+}
+.tab:focus-visible{ outline:3px solid #8A5A1E; outline-offset:3px; }
+.grid{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px;
+  align-items:start; padding-bottom:26px;
+}
+.grid[hidden]{ display:none; }
+@media (min-width:640px){ .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 16px; } }
+@media (min-width:900px){ .grid{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.card{
+  display:flex; flex-direction:column; gap:8px; padding:0; margin:0; border:0;
+  background:transparent; font-family:var(--sans); text-align:left; color:var(--ink);
+  cursor:pointer; border-radius:16px; -webkit-tap-highlight-color:transparent;
+}
+.card .thumb{
+  display:block; border-radius:14px; overflow:hidden; border:1px solid var(--line-gold);
+  background:#EFE6D4; box-shadow:0 8px 20px rgba(74,52,22,.10); line-height:0;
+}
+.card .thumb img{ display:block; width:100%; height:auto; }
+.card .ctitle{
+  display:block; font-size:17px; font-weight:800; line-height:1.45; color:var(--ink);
+  letter-spacing:-.01em; word-break:keep-all; overflow-wrap:anywhere;
+}
+.card .ctitle .no{
+  display:block; font-size:17px; font-weight:800; line-height:1.4;
+  color:var(--gold-deep); margin-bottom:2px;
+}
+.card:active .thumb{ transform:scale(.985); }
+.card:focus-visible{ outline:3px solid #8A5A1E; outline-offset:4px; }
+.overlay{ position:fixed; inset:0; z-index:20; background:rgba(26,18,11,.5); }
+.overlay[hidden]{ display:none; }
+.sheet{
+  position:fixed; z-index:30; left:50%; bottom:0; transform:translateX(-50%);
+  width:min(100%,580px); max-height:94svh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  background:var(--cream-2); border:1px solid var(--line-gold); border-bottom:0;
+  border-radius:22px 22px 0 0;
+  padding:16px 18px calc(22px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -14px 44px rgba(40,26,10,.3);
+}
+.sheet[hidden]{ display:none; }
+.sheet-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.pick{ display:flex; gap:12px; align-items:flex-start; min-width:0; }
+.pick img{
+  width:66px; height:auto; border-radius:10px; border:1px solid var(--line-gold);
+  background:#EFE6D4; flex:0 0 auto; display:block;
+}
+.pick-kicker{
+  margin:0 0 2px; font-size:17px; font-weight:800; line-height:1.45;
+  color:var(--gold-deep); word-break:keep-all; overflow-wrap:anywhere;
+}
+.pick h2{
+  margin:0; font-size:20px; font-weight:800; line-height:1.4; letter-spacing:-.02em;
+  color:var(--ink); word-break:keep-all; overflow-wrap:anywhere;
+}
+.close{
+  flex:0 0 auto; min-height:48px; padding:6px 14px; border-radius:12px;
+  border:1px solid var(--line-gold); background:#F4ECDD; color:var(--ink-2);
+  font-family:var(--sans); font-size:17px; font-weight:800; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.close:focus-visible{ outline:3px solid #8A5A1E; outline-offset:3px; }
+.field{
+  display:block; margin:18px 0 8px; font-size:18px; font-weight:800;
+  color:var(--ink-2); line-height:1.5;
+}
+.opt{ display:block; font-size:17px; font-weight:700; color:var(--ink-3); }
+.name{
+  display:block; width:100%; min-height:58px; padding:10px 14px;
+  font-family:var(--sans); font-size:21px; font-weight:700; color:var(--ink);
+  background:#fff; border:2px solid var(--gold); border-radius:14px; letter-spacing:-.01em;
+}
+.name::placeholder{ color:#6C5A47; font-weight:700; }
+.name:focus{ outline:3px solid #8A5A1E; outline-offset:2px; }
+.btn{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  min-height:58px; padding:12px 14px; border-radius:16px;
+  font-family:var(--sans); font-size:19px; font-weight:800; line-height:1.4;
+  letter-spacing:-.01em; text-decoration:none; text-align:center; cursor:pointer;
+  border:2px solid transparent; -webkit-tap-highlight-color:transparent; word-break:keep-all;
+}
+.btn.primary{
+  background:var(--brown); color:#FFF9EF; border-color:var(--brown);
+  box-shadow:0 8px 20px rgba(78,47,27,.22);
+}
+.btn.secondary{
+  background:var(--cream-2); color:#2E1E12; border-color:var(--gold);
+  box-shadow:0 4px 14px rgba(74,52,22,.08);
+}
+.btn.wide{ width:100%; margin-top:14px; }
+.btn:active{ transform:translateY(1px); }
+.btn:focus-visible{ outline:3px solid #8A5A1E; outline-offset:3px; }
+.result{ margin-top:4px; }
+.result[hidden]{ display:none; }
+.linkbox{
+  display:block; width:100%; font-family:var(--sans); font-size:17px; line-height:1.6;
+  font-weight:700; color:var(--ink); background:#fff;
+  border:2px solid var(--line-gold); border-radius:14px; padding:12px 14px;
+  resize:none; word-break:break-all; overflow-wrap:anywhere;
+}
+.linkbox:focus{ outline:3px solid #8A5A1E; outline-offset:2px; }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+.status{
+  margin:12px 0 0; font-size:18px; font-weight:800; line-height:1.5; color:#1F5C2E;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.status.warn{ color:#8A2B12; }
+.status:empty{ display:none; }
+.sfoot{
+  position:relative; z-index:1; padding:6px 16px 34px; text-align:center;
+  font-size:17px; line-height:1.6; color:var(--ink-3); word-break:keep-all;
+}
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *{ animation:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap">
+    <a class="back" href="../">← 올리비아의 스튜디오</a>
+    <h1>올리비아의 그림 엽서 보내기</h1>
+    <p class="guide">그림 고르기 → 이름 쓰기 → 링크를 복사해 카톡에 붙여 보내면 끝!</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="그림 종류">
+    <button class="tab" id="tab-poem" role="tab" aria-selected="true" aria-controls="panel-poem" type="button">시화 20장</button>
+    <button class="tab" id="tab-gospel" role="tab" aria-selected="false" aria-controls="panel-gospel" type="button" tabindex="-1">복음 성화 35장</button>
+  </div>
+
+  <section class="grid" id="panel-poem" role="tabpanel" aria-labelledby="tab-poem">
+    <button class="card" type="button" data-group="poem" data-anchor="poem01" data-file="poem-01.html" data-full="《다시 태어나는 아침》" data-kicker="제1부 봄의 기도 · 01" data-img="../images/poems/poem_01.jpg" data-alt="다시 태어나는 아침">
+      <span class="thumb"><img src="../images/poems/poem_01.jpg" alt="다시 태어나는 아침" width="533" height="800" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 01</span>다시 태어나는 아침</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem02" data-file="poem-02.html" data-full="《작은 것들이 건네는 말》" data-kicker="제1부 봄의 기도 · 02" data-img="../images/poems/poem_02.jpg" data-alt="작은 것들이 건네는 말">
+      <span class="thumb"><img src="../images/poems/poem_02.jpg" alt="작은 것들이 건네는 말" width="532" height="799" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 02</span>작은 것들이 건네는 말</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem03" data-file="poem-03.html" data-full="《손끝으로 쓰는 봄》" data-kicker="제1부 봄의 기도 · 03" data-img="../images/poems/poem_03.jpg" data-alt="손끝으로 쓰는 봄">
+      <span class="thumb"><img src="../images/poems/poem_03.jpg" alt="손끝으로 쓰는 봄" width="532" height="799" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 03</span>손끝으로 쓰는 봄</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem04" data-file="poem-04.html" data-full="《성모님 발치에서 드리는 기도》" data-kicker="제1부 봄의 기도 · 04" data-img="../images/poems/poem_04.jpg" data-alt="성모님 발치에서 드리는 기도">
+      <span class="thumb"><img src="../images/poems/poem_04.jpg" alt="성모님 발치에서 드리는 기도" width="533" height="755" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 04</span>성모님 발치에서 드리는 기도</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem05" data-file="poem-05.html" data-full="《내 마음의 봄길을 걸으며》" data-kicker="제1부 봄의 기도 · 05" data-img="../images/poems/poem_05.jpg" data-alt="내 마음의 봄길을 걸으며">
+      <span class="thumb"><img src="../images/poems/poem_05.jpg" alt="내 마음의 봄길을 걸으며" width="532" height="799" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 05</span>내 마음의 봄길을 걸으며</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem06" data-file="poem-06.html" data-full="《푸른 물결 속의 기도》" data-kicker="제2부 여름의 기도 · 06" data-img="../images/poems/poem_06.jpg" data-alt="푸른 물결 속의 기도">
+      <span class="thumb"><img src="../images/poems/poem_06.jpg" alt="푸른 물결 속의 기도" width="533" height="800" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 06</span>푸른 물결 속의 기도</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem07" data-file="poem-07.html" data-full="《여름 비가 씻어 내리는 것들》" data-kicker="제2부 여름의 기도 · 07" data-img="../images/poems/poem_07.jpg" data-alt="여름 비가 씻어 내리는 것들">
+      <span class="thumb"><img src="../images/poems/poem_07.jpg" alt="여름 비가 씻어 내리는 것들" width="533" height="800" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 07</span>여름 비가 씻어 내리는 것들</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem08" data-file="poem-08.html" data-full="《한낮의 침묵》" data-kicker="제2부 여름의 기도 · 08" data-img="../images/poems/poem_08.jpg" data-alt="한낮의 침묵">
+      <span class="thumb"><img src="../images/poems/poem_08.jpg" alt="한낮의 침묵" width="533" height="800" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 08</span>한낮의 침묵</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem09" data-file="poem-09.html" data-full="《여름밤의 묵주 알》" data-kicker="제2부 여름의 기도 · 09" data-img="../images/poems/poem_09.jpg" data-alt="여름밤의 묵주 알">
+      <span class="thumb"><img src="../images/poems/poem_09.jpg" alt="여름밤의 묵주 알" width="532" height="799" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 09</span>여름밤의 묵주 알</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem10" data-file="poem-10.html" data-full="《이웃에게 드리는 그늘》" data-kicker="제2부 여름의 기도 · 10" data-img="../images/poems/poem_10.jpg" data-alt="이웃에게 드리는 그늘">
+      <span class="thumb"><img src="../images/poems/poem_10.jpg" alt="이웃에게 드리는 그늘" width="533" height="666" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 10</span>이웃에게 드리는 그늘</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem11" data-file="poem-11.html" data-full="《낙엽이 가르쳐 준 내려놓음》" data-kicker="제3부 가을의 기도 · 11" data-img="../images/poems/poem_11.jpg" data-alt="낙엽이 가르쳐 준 내려놓음">
+      <span class="thumb"><img src="../images/poems/poem_11.jpg" alt="낙엽이 가르쳐 준 내려놓음" width="532" height="799" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 11</span>낙엽이 가르쳐 준 내려놓음</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem12" data-file="poem-12.html" data-full="《가을 하늘을 우러러보며》" data-kicker="제3부 가을의 기도 · 12" data-img="../images/poems/poem_12.jpg" data-alt="가을 하늘을 우러러보며">
+      <span class="thumb"><img src="../images/poems/poem_12.jpg" alt="가을 하늘을 우러러보며" width="533" height="800" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 12</span>가을 하늘을 우러러보며</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem13" data-file="poem-13.html" data-full="《붉게 익은 홍시처럼》" data-kicker="제3부 가을의 기도 · 13" data-img="../images/poems/poem_13.jpg" data-alt="붉게 익은 홍시처럼">
+      <span class="thumb"><img src="../images/poems/poem_13.jpg" alt="붉게 익은 홍시처럼" width="533" height="800" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 13</span>붉게 익은 홍시처럼</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem14" data-file="poem-14.html" data-full="《묵주 기도의 성월》" data-kicker="제3부 가을의 기도 · 14" data-img="../images/poems/poem_14.jpg" data-alt="묵주 기도의 성월">
+      <span class="thumb"><img src="../images/poems/poem_14.jpg" alt="묵주 기도의 성월" width="533" height="800" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 14</span>묵주 기도의 성월</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem15" data-file="poem-15.html" data-full="《한 해의 결실 앞에서 드리는 감사》" data-kicker="제3부 가을의 기도 · 15" data-img="../images/poems/poem_15.jpg" data-alt="한 해의 결실 앞에서 드리는 감사">
+      <span class="thumb"><img src="../images/poems/poem_15.jpg" alt="한 해의 결실 앞에서 드리는 감사" width="532" height="799" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 15</span>한 해의 결실 앞에서 드리는 감사</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem16" data-file="poem-16.html" data-full="《첫눈을 기다리는 순결한 마음으로》" data-kicker="제4부 겨울의 기도 · 16" data-img="../images/poems/poem_16.jpg" data-alt="첫눈을 기다리는 순결한 마음으로">
+      <span class="thumb"><img src="../images/poems/poem_16.jpg" alt="첫눈을 기다리는 순결한 마음으로" width="532" height="799" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 16</span>첫눈을 기다리는 순결한 마음으로</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem17" data-file="poem-17.html" data-full="《대림초에 첫 불을 밝히며》" data-kicker="제4부 겨울의 기도 · 17" data-img="../images/poems/poem_17.jpg" data-alt="대림초에 첫 불을 밝히며">
+      <span class="thumb"><img src="../images/poems/poem_17.jpg" alt="대림초에 첫 불을 밝히며" width="533" height="800" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 17</span>대림초에 첫 불을 밝히며</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem18" data-file="poem-18.html" data-full="《마구간의 작은 평화》" data-kicker="제4부 겨울의 기도 · 18" data-img="../images/poems/poem_18.jpg" data-alt="마구간의 작은 평화">
+      <span class="thumb"><img src="../images/poems/poem_18.jpg" alt="마구간의 작은 평화" width="533" height="800" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 18</span>마구간의 작은 평화</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem19" data-file="poem-19.html" data-full="《잎 떨군 겨울나무의 고요》" data-kicker="제4부 겨울의 기도 · 19" data-img="../images/poems/poem_19.jpg" data-alt="잎 떨군 겨울나무의 고요">
+      <span class="thumb"><img src="../images/poems/poem_19.jpg" alt="잎 떨군 겨울나무의 고요" width="533" height="800" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 19</span>잎 떨군 겨울나무의 고요</span>
+    </button>
+    <button class="card" type="button" data-group="poem" data-anchor="poem20" data-file="poem-20.html" data-full="《묵은해를 보내며 바치는 감사 기도의 시》" data-kicker="제4부 겨울의 기도 · 20" data-img="../images/poems/poem_20.jpg" data-alt="묵은해를 보내며 바치는 감사 기도의 시">
+      <span class="thumb"><img src="../images/poems/poem_20.jpg" alt="묵은해를 보내며 바치는 감사 기도의 시" width="533" height="800" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">시화 20</span>묵은해를 보내며 바치는 감사 기도의 시</span>
+    </button>
+  </section>
+
+  <section class="grid" id="panel-gospel" role="tabpanel" aria-labelledby="tab-gospel" hidden>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke16779" data-file="gospel-luke16779.html" data-full="높은 곳에서 별이 우리를 찾아오셨다." data-kicker="2026.12.24 (목) · 루카 1,67-79" data-img="../images/gospel/luke16779.jpg" data-alt="높은 곳에서 별이 우리를 찾아오셨다.">
+      <span class="thumb"><img src="../images/gospel/luke16779.jpg" alt="높은 곳에서 별이 우리를 찾아오셨다." width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 1,67-79</span>높은 곳에서 별이 우리를 찾아오셨다.</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke15766" data-file="gospel-luke15766.html" data-full="세례자 요한의 탄생" data-kicker="2026.12.23 (수) · 루카 1,57-66" data-img="../images/gospel/luke15766.jpg" data-alt="세례자 요한의 탄생">
+      <span class="thumb"><img src="../images/gospel/luke15766.jpg" alt="세례자 요한의 탄생" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 1,57-66</span>세례자 요한의 탄생</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke14656" data-file="gospel-luke14656.html" data-full="전능하신 분께서 나에게 큰일을 하셨습니다." data-kicker="2026.12.22 (화) · 루카 1,46-56" data-img="../images/gospel/luke14656.jpg" data-alt="전능하신 분께서 나에게 큰일을 하셨습니다.">
+      <span class="thumb"><img src="../images/gospel/luke14656.jpg" alt="전능하신 분께서 나에게 큰일을 하셨습니다." width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 1,46-56</span>전능하신 분께서 나에게 큰일을 하셨습니다.</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke13945" data-file="gospel-luke13945.html" data-full="내 주님의 어머니께서 저에게 오시다니 어찌 된 일입니까?" data-kicker="2026.12.21 (월) · 루카 1,39-45" data-img="../images/gospel/luke13945.jpg" data-alt="내 주님의 어머니께서 저에게 오시다니 어찌 된 일입니까?">
+      <span class="thumb"><img src="../images/gospel/luke13945.jpg" alt="내 주님의 어머니께서 저에게 오시다니 어찌 된 일입니까?" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 1,39-45</span>내 주님의 어머니께서 저에게 오시다니 어찌 된 일입니까?</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke12638b" data-file="gospel-luke12638b.html" data-full="보라, 이제 네가 잉태하여 아들을 낳을 것이다" data-kicker="2026.12.20 (일) · 루카 1,26-38" data-img="../images/gospel/luke12638b.jpg" data-alt="보라, 이제 네가 잉태하여 아들을 낳을 것이다">
+      <span class="thumb"><img src="../images/gospel/luke12638b.jpg" alt="보라, 이제 네가 잉태하여 아들을 낳을 것이다" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 1,26-38</span>보라, 이제 네가 잉태하여 아들을 낳을 것이다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke1525" data-file="gospel-luke1525.html" data-full="두려워하지 마라, 즈카르야야" data-kicker="2026.12.19 (토) · 루카 1,5-25" data-img="../images/gospel/luke1525.jpg" data-alt="두려워하지 마라, 즈카르야야">
+      <span class="thumb"><img src="../images/gospel/luke1525.jpg" alt="두려워하지 마라, 즈카르야야" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 1,5-25</span>두려워하지 마라, 즈카르야야</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-matt11824" data-file="gospel-matt11824.html" data-full="의로운 요셉과 임마누엘" data-kicker="2026.12.18 (금) · 마태오 1,18-24" data-img="../images/gospel/matt11824.jpg" data-alt="의로운 요셉과 임마누엘">
+      <span class="thumb"><img src="../images/gospel/matt11824.jpg" alt="의로운 요셉과 임마누엘" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 1,18-24</span>의로운 요셉과 임마누엘</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-matt1117" data-file="gospel-matt1117.html" data-full="다윗의 자손이신 예수 그리스도의 족보" data-kicker="2026.12.17 (목) · 마태오 1,1-17" data-img="../images/gospel/matt1117.jpg" data-alt="다윗의 자손이신 예수 그리스도의 족보">
+      <span class="thumb"><img src="../images/gospel/matt1117.jpg" alt="다윗의 자손이신 예수 그리스도의 족보" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 1,1-17</span>다윗의 자손이신 예수 그리스도의 족보</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke71823" data-file="gospel-luke71823.html" data-full="요한에게 가서 너희가 보고 들은 것을 전하여라" data-kicker="2026.12.16 (수) · 루카 7,18ㄴ-23" data-img="../images/gospel/luke71823.jpg" data-alt="요한에게 가서 너희가 보고 들은 것을 전하여라">
+      <span class="thumb"><img src="../images/gospel/luke71823.jpg" alt="요한에게 가서 너희가 보고 들은 것을 전하여라" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 7,18ㄴ-23</span>요한에게 가서 너희가 보고 들은 것을 전하여라</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-matt212832" data-file="gospel-matt212832.html" data-full="요한이 왔을 때, 죄인들은 그를 믿었다" data-kicker="2026.12.15 (화) · 마태오 21,28-32" data-img="../images/gospel/matt212832.jpg" data-alt="요한이 왔을 때, 죄인들은 그를 믿었다">
+      <span class="thumb"><img src="../images/gospel/matt212832.jpg" alt="요한이 왔을 때, 죄인들은 그를 믿었다" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 21,28-32</span>요한이 왔을 때, 죄인들은 그를 믿었다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-matt212327" data-file="gospel-matt212327.html" data-full="이 권한은 어디에서 왔을까" data-kicker="2026.12.14 (월) · 마태오 21,23-27" data-img="../images/gospel/matt212327.jpg" data-alt="이 권한은 어디에서 왔을까">
+      <span class="thumb"><img src="../images/gospel/matt212327.jpg" alt="이 권한은 어디에서 왔을까" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 21,23-27</span>이 권한은 어디에서 왔을까</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-john1681928" data-file="gospel-john1681928.html" data-full="너희 가운데에는 너희가 모르는 분이 서 계신다" data-kicker="2026.12.13 (일) · 요한 1,6-8.19-28" data-img="../images/gospel/john1681928.jpg" data-alt="너희 가운데에는 너희가 모르는 분이 서 계신다">
+      <span class="thumb"><img src="../images/gospel/john1681928.jpg" alt="너희 가운데에는 너희가 모르는 분이 서 계신다" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 요한 1,6-8.19-28</span>너희 가운데에는 너희가 모르는 분이 서 계신다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke51726" data-file="gospel-luke51726.html" data-full="우리가 오늘 신기한 일을 보았다" data-kicker="2026.12.07 (월) · 루카 5,17-26" data-img="../images/gospel/luke51726.jpg" data-alt="우리가 오늘 신기한 일을 보았다">
+      <span class="thumb"><img src="../images/gospel/luke51726.jpg" alt="우리가 오늘 신기한 일을 보았다" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 5,17-26</span>우리가 오늘 신기한 일을 보았다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-matt171013" data-file="gospel-matt171013.html" data-full="엘리야는 이미 왔지만 사람들은 그를 알아보지 못하였다" data-kicker="2026.12.12 (토) · 마태오 17,10-13" data-img="../images/gospel/matt171013.jpg" data-alt="엘리야는 이미 왔지만 사람들은 그를 알아보지 못하였다">
+      <span class="thumb"><img src="../images/gospel/matt171013.jpg" alt="엘리야는 이미 왔지만 사람들은 그를 알아보지 못하였다" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 17,10-13</span>엘리야는 이미 왔지만 사람들은 그를 알아보지 못하였다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-matt111619" data-file="gospel-matt111619.html" data-full="그들은 요한의 말도 사람의 아들의 말도 듣지 않는다" data-kicker="2026.12.11 (금) · 마태오 11,16-19" data-img="../images/gospel/matt111619.jpg" data-alt="그들은 요한의 말도 사람의 아들의 말도 듣지 않는다">
+      <span class="thumb"><img src="../images/gospel/matt111619.jpg" alt="그들은 요한의 말도 사람의 아들의 말도 듣지 않는다" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 11,16-19</span>그들은 요한의 말도 사람의 아들의 말도 듣지 않는다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-matt111115" data-file="gospel-matt111115.html" data-full="세례자 요한보다 더 큰 인물은 나오지 않았다" data-kicker="2026.12.10 (목) · 마태오 11,11-15" data-img="../images/gospel/matt111115.jpg" data-alt="세례자 요한보다 더 큰 인물은 나오지 않았다">
+      <span class="thumb"><img src="../images/gospel/matt111115.jpg" alt="세례자 요한보다 더 큰 인물은 나오지 않았다" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 11,11-15</span>세례자 요한보다 더 큰 인물은 나오지 않았다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-matt112830" data-file="gospel-matt112830.html" data-full="내가 너희에게 안식을 주겠다" data-kicker="2026.12.09 (수) · 마태오 11,28-30" data-img="../images/gospel/matt112830.jpg" data-alt="내가 너희에게 안식을 주겠다">
+      <span class="thumb"><img src="../images/gospel/matt112830.jpg" alt="내가 너희에게 안식을 주겠다" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 11,28-30</span>내가 너희에게 안식을 주겠다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke12638" data-file="gospel-luke12638.html" data-full="은총이 가득한 이여, 기뻐하여라" data-kicker="2026.12.08 (화) · 루카 1,26-38" data-img="../images/gospel/luke12638.jpg" data-alt="은총이 가득한 이여, 기뻐하여라">
+      <span class="thumb"><img src="../images/gospel/luke12638.jpg" alt="은총이 가득한 이여, 기뻐하여라" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 1,26-38</span>은총이 가득한 이여, 기뻐하여라</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-matt9351008" data-file="gospel-matt9351008.html" data-full="목자 없는 양들을 보시고 가엾이 여기신 예수님" data-kicker="2026.12.05 (토) · 마태오 9,35-10,8" data-img="../images/gospel/matt9351008.jpg" data-alt="목자 없는 양들을 보시고 가엾이 여기신 예수님">
+      <span class="thumb"><img src="../images/gospel/matt9351008.jpg" alt="목자 없는 양들을 보시고 가엾이 여기신 예수님" width="540" height="960" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 9,35-10,8</span>목자 없는 양들을 보시고 가엾이 여기신 예수님</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-mt41822" data-file="gospel-mt41822.html" data-full="그물을 버리고" data-kicker="2026.11.30 (월) · 마태오 4,18-22" data-img="../images/gospel/mt41822.jpg" data-alt="그물을 버리고">
+      <span class="thumb"><img src="../images/gospel/mt41822.jpg" alt="그물을 버리고" width="540" height="958" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 4,18-22</span>그물을 버리고</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-mark133337" data-file="gospel-mark133337.html" data-full="깨어 있어라" data-kicker="2026.11.29 (일) · 마르코 13,33-37" data-img="../images/gospel/mark133337.jpg" data-alt="깨어 있어라">
+      <span class="thumb"><img src="../images/gospel/mark133337.jpg" alt="깨어 있어라" width="540" height="958" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마르코 13,33-37</span>깨어 있어라</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke213436" data-file="gospel-luke213436.html" data-full="깨어 있어라" data-kicker="2026.11.28 (토) · 루카 21,34-36" data-img="../images/gospel/luke213436.jpg" data-alt="깨어 있어라">
+      <span class="thumb"><img src="../images/gospel/luke213436.jpg" alt="깨어 있어라" width="540" height="958" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 21,34-36</span>깨어 있어라</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke212933" data-file="gospel-luke212933.html" data-full="하늘과 땅은 사라질지라도" data-kicker="2026.11.27 (금) · 루카 21,29-33" data-img="../images/gospel/luke212933.jpg" data-alt="하늘과 땅은 사라질지라도">
+      <span class="thumb"><img src="../images/gospel/luke212933.jpg" alt="하늘과 땅은 사라질지라도" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 21,29-33</span>하늘과 땅은 사라질지라도</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke212028" data-file="gospel-luke212028.html" data-full="허리를 펴고 머리를 들어라" data-kicker="2026.11.26 (목) · 루카 21,20-28" data-img="../images/gospel/luke212028.jpg" data-alt="허리를 펴고 머리를 들어라">
+      <span class="thumb"><img src="../images/gospel/luke212028.jpg" alt="허리를 펴고 머리를 들어라" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 21,20-28</span>허리를 펴고 머리를 들어라</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke211219" data-file="gospel-luke211219.html" data-full="너희는 인내로써 생명을 얻어라" data-kicker="2026.11.25 (수) · 루카 21,12-19" data-img="../images/gospel/luke211219.jpg" data-alt="너희는 인내로써 생명을 얻어라">
+      <span class="thumb"><img src="../images/gospel/luke211219.jpg" alt="너희는 인내로써 생명을 얻어라" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 21,12-19</span>너희는 인내로써 생명을 얻어라</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke2151" data-file="gospel-luke2151.html" data-full="돌 하나도 다른 돌 위에 남아 있지 않고" data-kicker="2026.11.24 (화) · 루카 21,5-11" data-img="../images/gospel/luke2151.jpg" data-alt="돌 하나도 다른 돌 위에 남아 있지 않고">
+      <span class="thumb"><img src="../images/gospel/luke2151.jpg" alt="돌 하나도 다른 돌 위에 남아 있지 않고" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 21,5-11</span>돌 하나도 다른 돌 위에 남아 있지 않고</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke2114" data-file="gospel-luke2114.html" data-full="저 과부는 생활비를 다 넣었기 때문이다" data-kicker="2026.11.23 (월) · 루카 21,1-4" data-img="../images/gospel/luke2114.jpg" data-alt="저 과부는 생활비를 다 넣었기 때문이다">
+      <span class="thumb"><img src="../images/gospel/luke2114.jpg" alt="저 과부는 생활비를 다 넣었기 때문이다" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 21,1-4</span>저 과부는 생활비를 다 넣었기 때문이다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-matt253146" data-file="gospel-matt253146.html" data-full="가장 작은 이에게 해 준 것이 나에게" data-kicker="2026.11.22 (일) · 마태오 25,31-46" data-img="../images/gospel/matt253146.jpg" data-alt="가장 작은 이에게 해 준 것이 나에게">
+      <span class="thumb"><img src="../images/gospel/matt253146.jpg" alt="가장 작은 이에게 해 준 것이 나에게" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 25,31-46</span>가장 작은 이에게 해 준 것이 나에게</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-matt124650" data-file="gospel-matt124650.html" data-full="이들이 내 어머니고 내 형제들이다" data-kicker="2026.11.21 (토) · 마태오 12,46-50" data-img="../images/gospel/matt124650.jpg" data-alt="이들이 내 어머니고 내 형제들이다">
+      <span class="thumb"><img src="../images/gospel/matt124650.jpg" alt="이들이 내 어머니고 내 형제들이다" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 마태오 12,46-50</span>이들이 내 어머니고 내 형제들이다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke194548" data-file="gospel-luke194548.html" data-full="강도들의 소굴로 만들어 버렸다" data-kicker="2026.11.20 (금) · 루카 19,45-48" data-img="../images/gospel/luke194548.jpg" data-alt="강도들의 소굴로 만들어 버렸다">
+      <span class="thumb"><img src="../images/gospel/luke194548.jpg" alt="강도들의 소굴로 만들어 버렸다" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 19,45-48</span>강도들의 소굴로 만들어 버렸다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke194144" data-file="gospel-luke194144.html" data-full="평화를 가져다주는 것이 무엇인지" data-kicker="2026.11.19 (목) · 루카 19,41-44" data-img="../images/gospel/luke194144.jpg" data-alt="평화를 가져다주는 것이 무엇인지">
+      <span class="thumb"><img src="../images/gospel/luke194144.jpg" alt="평화를 가져다주는 것이 무엇인지" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 19,41-44</span>평화를 가져다주는 것이 무엇인지</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke191128" data-file="gospel-luke191128.html" data-full="어찌하여 내 돈을 은행에 넣지 않았더냐" data-kicker="2026.11.18 (수) · 루카 19,11ㄴ-28" data-img="../images/gospel/luke191128.jpg" data-alt="어찌하여 내 돈을 은행에 넣지 않았더냐">
+      <span class="thumb"><img src="../images/gospel/luke191128.jpg" alt="어찌하여 내 돈을 은행에 넣지 않았더냐" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 19,11ㄴ-28</span>어찌하여 내 돈을 은행에 넣지 않았더냐</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke19" data-file="gospel-luke19.html" data-full="오늘 이 집에 구원이 내렸다" data-kicker="2026.11.17 (화) · 루카 19,1-10" data-img="../images/gospel/luke19.jpg" data-alt="오늘 이 집에 구원이 내렸다">
+      <span class="thumb"><img src="../images/gospel/luke19.jpg" alt="오늘 이 집에 구원이 내렸다" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 19,1-10</span>오늘 이 집에 구원이 내렸다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke18" data-file="gospel-luke18.html" data-full="네 믿음이 너를 구원하였다" data-kicker="2026.11.16 (월) · 루카 18,35-43" data-img="../images/gospel/luke18.jpg" data-alt="네 믿음이 너를 구원하였다">
+      <span class="thumb"><img src="../images/gospel/luke18.jpg" alt="네 믿음이 너를 구원하였다" width="520" height="924" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 18,35-43</span>네 믿음이 너를 구원하였다</span>
+    </button>
+    <button class="card" type="button" data-group="gospel" data-anchor="gospel-luke17" data-file="gospel-luke17.html" data-full="말씀을 품은 기다림" data-kicker="2026.11.13 (금) · 루카 17,33" data-img="../images/gospel/luke17.jpg" data-alt="말씀을 품은 기다림">
+      <span class="thumb"><img src="../images/gospel/luke17.jpg" alt="말씀을 품은 기다림" width="480" height="854" loading="lazy" decoding="async"></span>
+      <span class="ctitle"><span class="no">복음 · 루카 17,33</span>말씀을 품은 기다림</span>
+    </button>
+  </section>
+</main>
+<footer class="sfoot">그림과 글 © 이용란 바울라(올리비아) · 올리비아의 스튜디오</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-head">
+    <div class="pick">
+      <img id="pickImg" src="../images/poems/poem_01.jpg" alt="" width="66" height="99">
+      <div>
+        <p class="pick-kicker" id="pickKicker"></p>
+        <h2 id="sheetTitle"></h2>
+      </div>
+    </div>
+    <button class="close" id="closeBtn" type="button" aria-label="닫기">✕ 닫기</button>
+  </div>
+
+  <label class="field" for="nameInput">보내는 사람 이름
+    <span class="opt">(비우면 ‘올리비아가 보냅니다’로 보내져요)</span>
+  </label>
+  <input id="nameInput" class="name" type="text" maxlength="20" placeholder="예: 김영희" autocomplete="off" enterkeyhint="done">
+
+  <button id="makeBtn" class="btn primary wide" type="button">링크 만들기</button>
+
+  <div id="result" class="result" hidden>
+    <label class="field" for="linkBox">완성된 링크</label>
+    <textarea id="linkBox" class="linkbox" readonly rows="3" spellcheck="false"></textarea>
+    <div class="row2">
+      <button id="copyBtn" class="btn primary" type="button">📋 링크 복사</button>
+      <a id="openBtn" class="btn secondary" href="#" target="_blank" rel="noopener">열어 보기</a>
+    </div>
+    <p id="copyMsg" class="status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  var TOTAL = 55;
+  var byId = function(id){ return document.getElementById(id); };
+  var tabPoem = byId("tab-poem"), tabGospel = byId("tab-gospel");
+  var panelPoem = byId("panel-poem"), panelGospel = byId("panel-gospel");
+  var overlay = byId("overlay"), sheet = byId("sheet");
+  var nameInput = byId("nameInput"), makeBtn = byId("makeBtn");
+  var result = byId("result"), linkBox = byId("linkBox"), copyBtn = byId("copyBtn"), openBtn = byId("openBtn"), copyMsg = byId("copyMsg");
+  var pickImg = byId("pickImg"), pickKicker = byId("pickKicker"), sheetTitle = byId("sheetTitle");
+  var closeBtn = byId("closeBtn");
+
+  var current = null;
+  var lastFocus = null;
+  var lastCopied = false;
+
+  function showTab(group, moveFocus){
+    var isPoem = group === "poem";
+    tabPoem.setAttribute("aria-selected", isPoem ? "true" : "false");
+    tabGospel.setAttribute("aria-selected", isPoem ? "false" : "true");
+    tabPoem.tabIndex = isPoem ? 0 : -1;
+    tabGospel.tabIndex = isPoem ? -1 : 0;
+    panelPoem.hidden = !isPoem;
+    panelGospel.hidden = isPoem;
+    if (moveFocus) { (isPoem ? tabPoem : tabGospel).focus(); }
+  }
+  tabPoem.addEventListener("click", function(){ showTab("poem"); });
+  tabGospel.addEventListener("click", function(){ showTab("gospel"); });
+  [tabPoem, tabGospel].forEach(function(tab){
+    tab.addEventListener("keydown", function(ev){
+      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        showTab(tab === tabPoem ? "gospel" : "poem", true);
+      }
+    });
+  });
+
+  function openSheet(card){
+    current = {
+      file: card.getAttribute("data-file"),
+      group: card.getAttribute("data-group"),
+      full: card.getAttribute("data-full"),
+      kicker: card.getAttribute("data-kicker"),
+      img: card.getAttribute("data-img"),
+      alt: card.getAttribute("data-alt")
+    };
+    pickImg.src = current.img;
+    pickImg.alt = current.alt || "";
+    pickKicker.textContent = current.kicker;
+    sheetTitle.textContent = current.full;
+    nameInput.value = "";
+    result.hidden = true;
+    copyMsg.textContent = "";
+    copyMsg.classList.remove("warn");
+    linkBox.value = "";
+    openBtn.setAttribute("href", "#");
+    copyBtn.textContent = "📋 링크 복사";
+    lastCopied = false;
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    sheet.hidden = false;
+    document.body.classList.add("locked");
+    sheet.scrollTop = 0;
+    try { nameInput.focus({ preventScroll: true }); } catch (e) { nameInput.focus(); }
+  }
+
+  function closeSheet(){
+    sheet.hidden = true;
+    overlay.hidden = true;
+    document.body.classList.remove("locked");
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+    }
+    if (location.hash) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
+  }
+
+  document.querySelectorAll(".card").forEach(function(card){
+    card.addEventListener("click", function(){ openSheet(card); });
+  });
+  closeBtn.addEventListener("click", closeSheet);
+  overlay.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" && !sheet.hidden) { closeSheet(); }
+  });
+
+  function buildLink(){
+    if (!current) return;
+    var name = nameInput.value.replace(/\s+/g, " ").trim();
+    name = Array.from(name).slice(0, 20).join("");
+    var origin = (location.origin && location.origin !== "null") ? location.origin : "https://oliviassaem.github.io";
+    var url = origin + "/post/" + current.file + (name ? "?from=" + encodeURIComponent(name) : "");
+    linkBox.value = url;
+    openBtn.setAttribute("href", url);
+    result.hidden = false;
+    copyMsg.textContent = "";
+    copyMsg.classList.remove("warn");
+    copyBtn.textContent = "📋 링크 복사";
+    lastCopied = false;
+    try {
+      var need = result.offsetTop + result.offsetHeight - sheet.clientHeight + 16;
+      if (need > sheet.scrollTop) sheet.scrollTop = need;
+    } catch (e) {}
+  }
+  makeBtn.addEventListener("click", buildLink);
+  nameInput.addEventListener("keydown", function(ev){
+    if (ev.key === "Enter") { ev.preventDefault(); buildLink(); }
+  });
+
+  function setStatus(msg, warn){
+    copyMsg.textContent = msg;
+    copyMsg.classList.toggle("warn", !!warn);
+  }
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function copied(){
+    lastCopied = true;
+    copyBtn.textContent = "✅ 복사했어요";
+    setStatus("복사했어요! 카톡에 붙여 넣으면 끝!", false);
+  }
+
+  function copyFailed(){
+    try {
+      linkBox.focus();
+      linkBox.select();
+      linkBox.setSelectionRange(0, linkBox.value.length);
+    } catch (e) {}
+    setStatus("자동 복사가 안 됐어요. 위 링크를 길게 눌러 복사해 주세요.", true);
+  }
+
+  copyBtn.addEventListener("click", function(){
+    var text = linkBox.value;
+    if (!text) return;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){
+        copied();
+      }).catch(function(){
+        if (legacyCopy(text)) { copied(); } else { copyFailed(); }
+      });
+    } else {
+      if (legacyCopy(text)) { copied(); } else { copyFailed(); }
+    }
+  });
+
+  function cardByAnchor(anchor){
+    var cards = document.querySelectorAll(".card");
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute("data-anchor") === anchor) return cards[i];
+    }
+    return null;
+  }
+
+  function openFromHash(){
+    var h = "";
+    try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (e) { h = ""; }
+    if (!h) return false;
+    if (!/^(poem\d{2}|gospel-[a-z0-9]+)$/.test(h)) return false;
+    var card = cardByAnchor(h);
+    if (!card) return false;
+    showTab(card.getAttribute("data-group"));
+    openSheet(card);
+    return true;
+  }
+
+  window.addEventListener("hashchange", function(){
+    if (sheet.hidden) { openFromHash(); }
+  });
+
+  if (!openFromHash()) { showTab("poem"); }
+})();
+</script>
+</body>
+</html>
