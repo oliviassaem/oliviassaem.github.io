@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../images/poems/poem_20.jpg" fetchpriority="high">
 <style>
 :root{
   --cream:#FAF6EE; --cream-2:#FFFCF6; --cream-3:#F5EDDD;
@@ -97,6 +98,26 @@ h1{
 }
 .card:active .thumb{ transform:scale(.985); }
 .card:focus-visible{ outline:3px solid #8A5A1E; outline-offset:4px; }
+.rec{ margin:12px 0 0; }
+.rec-title{
+  margin:0 0 10px; text-align:center; font-size:19px; font-weight:800; line-height:1.4;
+  letter-spacing:-.02em; color:#5A3A16; word-break:keep-all; overflow-wrap:anywhere;
+}
+.rec-title::after{
+  content:""; display:block; width:64px; height:2px; margin:7px auto 0; border-radius:2px;
+  background:linear-gradient(90deg, rgba(200,162,90,0), var(--gold) 30%, var(--gold-deep) 50%, var(--gold) 70%, rgba(200,162,90,0));
+}
+.rec-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px; align-items:start; }
+.rec-grid .card{ gap:6px; }
+.rec-card .thumb{ position:relative; }
+.rec-card.lead .thumb{ box-shadow:0 0 0 2px var(--gold), 0 10px 26px rgba(126,95,44,.24); }
+.rec-badge{
+  position:absolute; top:8px; left:8px; display:block; padding:2px 10px 3px;
+  border-radius:999px; border:1px solid rgba(126,95,44,.45);
+  background:linear-gradient(180deg,#FDE9B5,#EBC878); color:#3F2711;
+  font-size:17px; font-weight:800; line-height:1.4; letter-spacing:-.01em;
+  box-shadow:0 3px 10px rgba(40,26,10,.3); white-space:nowrap;
+}
 .overlay{ position:fixed; inset:0; z-index:20; background:rgba(26,18,11,.5); }
 .overlay[hidden]{ display:none; }
 .sheet{
@@ -156,7 +177,7 @@ h1{
   background:var(--cream-2); color:#2E1E12; border-color:var(--gold);
   box-shadow:0 4px 14px rgba(74,52,22,.08);
 }
-.btn.wide{ width:100%; margin-top:14px; }
+.btn.wide{ width:100%; margin-top:12px; }
 .btn:active{ transform:translateY(1px); }
 .btn:focus-visible{ outline:3px solid #8A5A1E; outline-offset:3px; }
 .result{ margin-top:4px; }
@@ -168,7 +189,6 @@ h1{
   resize:none; word-break:break-all; overflow-wrap:anywhere;
 }
 .linkbox:focus{ outline:3px solid #8A5A1E; outline-offset:2px; }
-.row2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
 .status{
   margin:12px 0 0; font-size:18px; font-weight:800; line-height:1.5; color:#1F5C2E;
   word-break:keep-all; overflow-wrap:anywhere;
@@ -195,6 +215,20 @@ h1{
   </div>
 </header>
 <main class="wrap">
+  <section class="rec" aria-labelledby="recTitle">
+    <h2 class="rec-title" id="recTitle">🌅 지금 보내기 좋은 · 연말·새해 엽서</h2>
+    <div class="rec-grid">
+      <button class="card rec-card lead" type="button" data-group="poem" data-anchor="poem20" data-file="poem-20.html" data-full="《묵은해를 보내며 바치는 감사 기도의 시》" data-kicker="제4부 겨울의 기도 · 20" data-img="../images/poems/poem_20.jpg" data-alt="묵은해를 보내며 바치는 감사 기도의 시">
+        <span class="thumb"><img src="../images/poems/poem_20.jpg" alt="묵은해를 보내며 바치는 감사 기도의 시" width="533" height="800" loading="eager" fetchpriority="high" decoding="async"><span class="rec-badge">연말·새해 대표</span></span>
+        <span class="ctitle"><span class="no">시화 20</span>묵은해를 보내며 바치는 감사 기도의 시</span>
+      </button>
+      <button class="card rec-card" type="button" data-group="poem" data-anchor="poem19" data-file="poem-19.html" data-full="《잎 떨군 겨울나무의 고요》" data-kicker="제4부 겨울의 기도 · 19" data-img="../images/poems/poem_19.jpg" data-alt="잎 떨군 겨울나무의 고요">
+        <span class="thumb"><img src="../images/poems/poem_19.jpg" alt="잎 떨군 겨울나무의 고요" width="533" height="800" loading="eager" fetchpriority="high" decoding="async"><span class="rec-badge">겨울의 기도</span></span>
+        <span class="ctitle"><span class="no">시화 19</span>잎 떨군 겨울나무의 고요</span>
+      </button>
+    </div>
+  </section>
+
   <div class="tabs" role="tablist" aria-label="그림 종류">
     <button class="tab" id="tab-poem" role="tab" aria-selected="true" aria-controls="panel-poem" type="button">시화 20장</button>
     <button class="tab" id="tab-gospel" role="tab" aria-selected="false" aria-controls="panel-gospel" type="button" tabindex="-1">복음 성화 35장</button>
@@ -446,16 +480,12 @@ h1{
   </label>
   <input id="nameInput" class="name" type="text" maxlength="20" placeholder="예: 김영희" autocomplete="off" enterkeyhint="done">
 
-  <button id="makeBtn" class="btn primary wide" type="button">링크 만들기</button>
-
-  <div id="result" class="result" hidden>
-    <label class="field" for="linkBox">완성된 링크</label>
+  <div id="result" class="result">
+    <label class="field field-link" for="linkBox">완성된 링크</label>
     <textarea id="linkBox" class="linkbox" readonly rows="3" spellcheck="false"></textarea>
     <p class="hint">주소에 <b>%EA…</b>처럼 보이는 건 한글 이름이 주소용으로 바뀐 것이라 정상이에요. 그대로 복사하시면 됩니다.</p>
-    <div class="row2">
-      <button id="copyBtn" class="btn primary" type="button">📋 링크 복사</button>
-      <a id="openBtn" class="btn secondary" href="#" target="_blank" rel="noopener">열어 보기</a>
-    </div>
+    <button id="copyBtn" class="btn primary wide" type="button">📋 카톡용 링크 복사</button>
+    <a id="openBtn" class="btn secondary wide" href="#" target="_blank" rel="noopener">열어 보기</a>
     <p id="copyMsg" class="status" role="status" aria-live="polite"></p>
   </div>
 </section>
@@ -468,7 +498,7 @@ h1{
   var tabPoem = byId("tab-poem"), tabGospel = byId("tab-gospel");
   var panelPoem = byId("panel-poem"), panelGospel = byId("panel-gospel");
   var overlay = byId("overlay"), sheet = byId("sheet");
-  var nameInput = byId("nameInput"), makeBtn = byId("makeBtn");
+  var nameInput = byId("nameInput");
   var result = byId("result"), linkBox = byId("linkBox"), copyBtn = byId("copyBtn"), openBtn = byId("openBtn"), copyMsg = byId("copyMsg");
   var pickImg = byId("pickImg"), pickKicker = byId("pickKicker"), sheetTitle = byId("sheetTitle");
   var closeBtn = byId("closeBtn");
@@ -512,13 +542,13 @@ h1{
     pickKicker.textContent = current.kicker;
     sheetTitle.textContent = current.full;
     nameInput.value = "";
-    result.hidden = true;
     copyMsg.textContent = "";
     copyMsg.classList.remove("warn");
     linkBox.value = "";
     openBtn.setAttribute("href", "#");
-    copyBtn.textContent = "📋 링크 복사";
+    copyBtn.textContent = "📋 카톡용 링크 복사";
     lastCopied = false;
+    buildLink();
     lastFocus = document.activeElement;
     overlay.hidden = false;
     sheet.hidden = false;
@@ -556,17 +586,14 @@ h1{
     var url = origin + "/post/" + current.file + (name ? "?from=" + encodeURIComponent(name) : "");
     linkBox.value = url;
     openBtn.setAttribute("href", url);
-    result.hidden = false;
     copyMsg.textContent = "";
     copyMsg.classList.remove("warn");
-    copyBtn.textContent = "📋 링크 복사";
+    copyBtn.textContent = "📋 카톡용 링크 복사";
     lastCopied = false;
-    try {
-      var need = result.offsetTop + result.offsetHeight - sheet.clientHeight + 16;
-      if (need > sheet.scrollTop) sheet.scrollTop = need;
-    } catch (e) {}
   }
-  makeBtn.addEventListener("click", buildLink);
+  nameInput.addEventListener("input", buildLink);
+  nameInput.addEventListener("compositionend", buildLink);
+  nameInput.addEventListener("change", buildLink);
   nameInput.addEventListener("keydown", function(ev){
     if (ev.key === "Enter") { ev.preventDefault(); buildLink(); }
   });
@@ -625,7 +652,7 @@ h1{
   });
 
   function cardByAnchor(anchor){
-    var cards = document.querySelectorAll(".card");
+    var cards = document.querySelectorAll(".grid .card");
     for (var i = 0; i < cards.length; i++) {
       if (cards[i].getAttribute("data-anchor") === anchor) return cards[i];
     }
