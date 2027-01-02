@@ -1004,12 +1004,12 @@ footer{
   .yt-card:hover{ transform:none; }
 }
 
-/* ---------- 무료 피클 미니앱 모음 (2×2) ---------- */
+/* ---------- 무료 피클 미니앱 모음 (5장 카드 · 가운데 정렬 flex) ---------- */
 .miniapps{ padding:66px 0 30px; }
-.ma-grid{ display:grid; grid-template-columns:repeat(2,1fr); grid-auto-rows:1fr; gap:24px; align-items:stretch; }
+.ma-grid{ display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:24px; }
 .ma-card{
   position:relative; display:flex; flex-direction:column; align-items:center; text-align:center;
-  height:100%; padding:40px 30px 28px; border-radius:24px;
+  flex:1 1 280px; max-width:340px; padding:40px 26px 28px; border-radius:24px;
   background:linear-gradient(165deg,#FFFDF7 0%,#FFF6E4 62%,#FBEDD2 100%);
   border:1px solid rgba(200,162,90,.55);
   box-shadow:0 12px 28px rgba(154,123,69,.13), inset 0 1px 0 #fff;
@@ -1035,6 +1035,7 @@ footer{
   box-shadow:0 6px 16px rgba(154,123,69,.16);
 }
 .ma-orders .ma-ic{ background:linear-gradient(160deg,#FFF3EA,#FFD3B0); border-color:rgba(217,107,67,.6); }
+.ma-shrine .ma-ic{ background:linear-gradient(160deg,#F1F7FD,#D5E5F5); border-color:rgba(98,131,168,.45); }
 .ma-wisdom .ma-ic{ background:linear-gradient(160deg,#FFF8E3,#FFE5AD); border-color:rgba(200,162,90,.75); }
 .ma-bible .ma-ic{ background:linear-gradient(160deg,#F4FAEE,#D9EAC9); border-color:rgba(112,145,84,.5); }
 .ma-music .ma-ic{ background:linear-gradient(160deg,#FFF4EF,#F9D5C9); border-color:rgba(217,107,67,.45); }
@@ -1065,8 +1066,8 @@ footer{
 }
 @media (max-width:760px){
   .miniapps{ padding:46px 0 20px; }
-  .ma-grid{ grid-template-columns:1fr; gap:16px; }
-  .ma-card{ padding:34px 18px 24px; border-radius:20px; }
+  .ma-grid{ gap:16px; }
+  .ma-card{ flex:1 1 100%; max-width:none; padding:34px 18px 24px; border-radius:20px; }
   .ma-ic{ width:60px; height:60px; font-size:30px; margin-bottom:12px; }
   .ma-card h3{ font-size:20.5px; }
   .ma-card p{ font-size:15px; margin-bottom:20px; }
